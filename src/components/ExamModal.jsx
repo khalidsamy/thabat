@@ -5,10 +5,13 @@ import { pickTestAyah } from '../utils/ExamEngine';
 import api from '../services/api';
 import confetti from 'canvas-confetti';
 import BasePortal from './BasePortal';
+import { useToast } from '../context/ToastContext';
 
 const ExamModal = ({ isOpen, onClose, user, onResult }) => {
   const [phase, setPhase] = useState('loading'); // loading, question, verify, result
   const [testData, setTestData] = useState(null);
+  const { showError } = useToast();
+  const isArabic = typeof document !== 'undefined' && (localStorage.getItem('i18nextLng') || 'ar').toLowerCase().startsWith('ar');
   const audioRef = useRef(null);
   if (!audioRef.current) audioRef.current = new Audio();
 
@@ -24,6 +27,12 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
     try {
       const data = await pickTestAyah(user);
       if (!data) {
+        // Nothing to test from: say so instead of closing as if nothing happened.
+        showError(
+          isArabic
+            ? 'لا توجد آيات محفوظة لاختبارها بعد. سجّل ما حفظته أولًا ثم أعد المحاولة.'
+            : 'There is nothing memorized to test yet. Log what you have memorized first, then try again.',
+        );
         onClose();
         return;
       }
@@ -32,6 +41,11 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
       audioRef.current.src = data.prompt.audio;
     } catch (err) {
       console.error(err);
+      showError(
+        isArabic
+          ? 'تعذّر بدء الاختبار الآن. حاول مرة أخرى.'
+          : 'The test could not start. Please try again.',
+      );
       onClose();
     }
   };
