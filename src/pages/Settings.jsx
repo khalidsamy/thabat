@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Check, ClipboardList, MonitorCog, Moon, SunMedium } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useOutletContext } from 'react-router-dom';

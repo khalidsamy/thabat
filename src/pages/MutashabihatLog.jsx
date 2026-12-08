@@ -324,10 +324,10 @@ const MutashabihatLog = () => {
             )}
 
             <div className="mb-6">
-              <label htmlFor={`mnemonic-${index}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
+              <label htmlFor="mnemonic-note" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
                 العلامة الذهنية — Custom Mnemonic <span className="opacity-50">(optional)</span>
               </label>
-              <textarea id={`mnemonic-${index}`}
+              <textarea id="mnemonic-note"
                 value={customMnemonic}
                 onChange={(e) => setCustomMnemonic(e.target.value)}
                 placeholder="Personal trick to remember the difference..."
@@ -338,11 +338,11 @@ const MutashabihatLog = () => {
             </div>
 
             <div className="mb-8">
-              <label htmlFor={`category-${index}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
+              <label htmlFor="confusion-category" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
                 Category
               </label>
               <div className="relative">
-                <select id={`category-${index}`}
+                <select id="confusion-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full py-3.5 px-5 border border-white/5 rounded-2xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all appearance-none text-foreground font-bold"
