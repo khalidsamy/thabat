@@ -55,7 +55,7 @@ const Progress = (props) => {
       {/* Header with Export Action */}
       <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6 sm:p-8 rounded-[2rem] border-emerald-500/10 bg-gradient-to-r from-emerald-500/[0.02] to-transparent">
          <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">{t('dashboard.stats_overview') || (isArabic ? 'نظرة العامة' : 'Stats Overview')}</h1>
+            <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{t('dashboard.stats_overview') || (isArabic ? 'نظرة العامة' : 'Stats Overview')}</h1>
             <p className="text-sm font-bold text-slate-400 mt-1">{isArabic ? 'تتبع تقدمك في حفظ ومراجعة القرآن الكريم' : 'Track your Hifz & Revision journey patterns'}</p>
          </div>
          <button

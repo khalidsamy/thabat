@@ -47,7 +47,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
               </span>
               <div className="h-px w-8 bg-emerald-500/30"></div>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
               خارطة الثبات (Juz Stability)
             </h2>
           </div>
@@ -78,7 +78,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
               onMouseLeave={() => setTip(null)}
             >
               <div className={`aspect-square rounded-lg border flex flex-col items-center justify-center transition-all duration-300 ${getLevelColor(juz.level)}`}>
-                <span className={`text-[10px] font-black ${juz.level === 4 ? 'text-zinc-950' : 'text-white/60'}`}>
+                <span className={`text-[10px] font-black ${juz.level === 4 ? 'text-zinc-950' : 'text-foreground/70'}`}>
                     {juz.juzNum}
                 </span>
               </div>
@@ -89,7 +89,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
                 className={`absolute bottom-full mb-3 p-3 glass-assistive rounded-xl pointer-events-none transition-opacity duration-200 z-50 text-center shadow-2xl border-emerald-500/20 ${tip && tip.idx === idx ? 'opacity-100' : 'opacity-0 left-1/2 -translate-x-1/2 w-40'}`}
               >
                 <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1">Juz {juz.juzNum}</p>
-                <p className="text-[11px] font-bold text-white mb-2">{juz.status}</p>
+                <p className="text-[11px] font-bold text-foreground mb-2">{juz.status}</p>
                 <div className="h-px w-full bg-white/5 mb-2" />
                 <p className="text-[9px] font-medium text-slate-400">
                     {juz.reviewCount > 0 ? `${juz.reviewCount} Recitations Logged` : 'No recent recitations'}
