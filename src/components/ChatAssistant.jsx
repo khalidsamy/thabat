@@ -70,11 +70,6 @@ const ChatAssistant = () => {
 
   const { registerElement, unregisterElement } = useFloatingActionStack();
 
-  useEffect(() => {
-    registerElement('bottomLeft', 'chat-assistant', content);
-    return () => unregisterElement('bottomLeft', 'chat-assistant');
-  }, [registerElement, unregisterElement, content]);
-
   // --- RENDER ---
   const content = (
     <>
@@ -173,6 +168,11 @@ const ChatAssistant = () => {
       </AnimatePresence>
     </>
   );
+
+  useEffect(() => {
+    registerElement('bottomLeft', 'chat-assistant', content);
+    return () => unregisterElement('bottomLeft', 'chat-assistant');
+  }, [registerElement, unregisterElement, content]);
 
   if (!mounted) return null;
 
