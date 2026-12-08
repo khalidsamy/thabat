@@ -86,7 +86,7 @@ const Login = () => {
         const { token, user } = response.data;
         login(token, user);
         showSuccess(t('auth.welcome_back', { name: user?.name }));
-        navigate('/dashboard');
+        window.location.assign('/dashboard');
       }
     } catch (err) {
       showError(err.message);

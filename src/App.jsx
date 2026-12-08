@@ -27,6 +27,7 @@ import MutashabihatLog from './pages/MutashabihatLog';
 import MutashabihatReview from './pages/MutashabihatReview';
 import Settings from './pages/Settings';
 import ChatAssistant from './components/ChatAssistant';
+import HardRedirect from './components/HardRedirect';
 
 // Auth Guards
 import ProtectedRoute from './components/ProtectedRoute';
@@ -106,7 +107,7 @@ function App() {
 function RootRedirect() {
   const { token, loading } = useContext(AuthContext);
   if (loading) return null; // Avoid flickering during bootstrap
-  return token ? <Navigate to="/dashboard" replace /> : <Navigate to="/login" replace />;
+  return token ? <HardRedirect to="/dashboard" /> : <HardRedirect to="/login" />;
 }
 
 export default App;

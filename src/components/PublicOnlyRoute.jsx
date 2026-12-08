@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Navigate } from 'react-router-dom';
+import HardRedirect from './HardRedirect';
 import { AuthContext } from '../context/AuthContext';
 
 const PublicOnlyRoute = ({ children }) => {
@@ -9,7 +9,7 @@ const PublicOnlyRoute = ({ children }) => {
 
   // If already logged in, redirect them directly to the dashboard
   if (token) {
-    return <Navigate to="/dashboard" replace />;
+    return <HardRedirect to="/dashboard" />;
   }
 
   return children;
