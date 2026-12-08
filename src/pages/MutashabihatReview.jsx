@@ -9,7 +9,7 @@ const MASTERY_LABELS    = ['Confusing', 'Uncertain', 'Shaky', 'Usually Good', 'C
 
 // ── All-done screen ───────────────────────────────────────────────────────
 const AllDoneScreen = ({ reviewed }) => (
-  <div className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
+  <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/50 border-2 border-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-teal-950/50">
         <Sparkles className="h-12 w-12 text-teal-400" />
@@ -46,7 +46,7 @@ const AllDoneScreen = ({ reviewed }) => (
 
 // ── Nothing-due screen ────────────────────────────────────────────────────
 const NothingDueScreen = () => (
-  <div className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
+  <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/40 border-2 border-teal-600 rounded-full flex items-center justify-center mx-auto mb-6">
         <GitMerge className="h-10 w-10 text-teal-400" />
@@ -136,7 +136,7 @@ const MutashabihatReview = () => {
 
   if (isLoading) {
     return (
-      <div className="surface-dark min-h-screen bg-slate-950 flex items-center justify-center">
+      <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex items-center justify-center">
         <Loader2 className="h-10 w-10 text-teal-400 animate-spin" />
       </div>
     );
@@ -149,7 +149,7 @@ const MutashabihatReview = () => {
   const level   = current.srs.masteryLevel;
 
   return (
-    <div className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
+    <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
       
       {/* Background Accent */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 rounded-full blur-[120px] pointer-events-none" />
