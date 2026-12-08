@@ -3,9 +3,41 @@ import axios from 'axios';
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api',
   withCredentials: true,
-  timeout: 12000,
+  // The free backend sleeps after 15 minutes idle and needs up to a minute to wake.
+  timeout: 60000,
   headers: { 'Content-Type': 'application/json' },
 });
+
+// Tell the user when a request is slow because the free server is waking up.
+const WAKE_NOTICE_DELAY = 5000;
+
+const hideWakeNotice = () => {
+  document.getElementById('thabat-wake-notice')?.remove();
+};
+
+const showWakeNotice = () => {
+  if (typeof document === 'undefined' || document.getElementById('thabat-wake-notice')) return;
+  const el = document.createElement('div');
+  el.id = 'thabat-wake-notice';
+  el.setAttribute('role', 'status');
+  el.textContent = 'The server is waking up. The first request can take up to a minute.';
+  el.style.cssText =
+    'position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:24px;max-width:90vw;' +
+    'padding:10px 16px;border-radius:999px;background:#1f2937;color:#fff;' +
+    'font:14px/1.4 system-ui,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center;';
+  document.body.appendChild(el);
+};
+
+const startWakeTimer = (config) => {
+  clearTimeout(config._wakeTimer);
+  config._wakeTimer = setTimeout(showWakeNotice, WAKE_NOTICE_DELAY);
+};
+
+const stopWakeTimer = (config) => {
+  clearTimeout(config?._wakeTimer);
+  if (config) config._wakeTimer = null;
+  hideWakeNotice();
+};
 
 // Retry a failed request once after a short delay — handles cold Railway starts.
 const retryRequest = (config) =>
@@ -35,13 +67,18 @@ api.interceptors.request.use((config) => {
   const token = localStorage.getItem('thabat_token');
   config.headers = config.headers || {};
   if (token) config.headers.Authorization = `Bearer ${token}`;
+  startWakeTimer(config);
   return config;
 });
 
 api.interceptors.response.use(
-  (res) => res,
+  (res) => {
+    stopWakeTimer(res.config);
+    return res;
+  },
   async (error) => {
     if (axios.isCancel(error) || error.code === 'ERR_CANCELED') {
+      stopWakeTimer(error.config);
       return Promise.reject(error);
     }
 
@@ -53,9 +90,12 @@ api.interceptors.response.use(
       try {
         return await retryRequest(error.config);
       } catch (retryError) {
+        stopWakeTimer(retryError.config || error.config);
         return Promise.reject(retryError);
       }
     }
+
+    stopWakeTimer(error.config);
 
     if (status === 401) {
       localStorage.removeItem('thabat_token');
