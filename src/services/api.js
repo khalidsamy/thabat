@@ -3,8 +3,9 @@ import axios from 'axios';
 const api = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001/api',
   withCredentials: true,
-  // The free backend sleeps after 15 minutes idle and needs up to a minute to wake.
-  timeout: 60000,
+  // The free backend sleeps after 15 minutes idle and can take close to a minute
+  // to wake, so the first request after a quiet spell needs a generous timeout.
+  timeout: 90000,
   headers: { 'Content-Type': 'application/json' },
 });
 
@@ -15,12 +16,23 @@ const hideWakeNotice = () => {
   document.getElementById('thabat-wake-notice')?.remove();
 };
 
+const isArabicUi = () => {
+  try {
+    const stored = localStorage.getItem('i18nextLng') || document.documentElement.lang || 'ar';
+    return String(stored).toLowerCase().startsWith('ar');
+  } catch {
+    return true;
+  }
+};
+
 const showWakeNotice = () => {
   if (typeof document === 'undefined' || document.getElementById('thabat-wake-notice')) return;
   const el = document.createElement('div');
   el.id = 'thabat-wake-notice';
   el.setAttribute('role', 'status');
-  el.textContent = 'The server is waking up. The first request can take up to a minute.';
+  el.textContent = isArabicUi()
+    ? 'الخادم يستيقظ الآن. قد يستغرق أول طلب حتى دقيقة.'
+    : 'The server is waking up. The first request can take up to a minute.';
   el.style.cssText =
     'position:fixed;z-index:9999;left:50%;transform:translateX(-50%);bottom:24px;max-width:90vw;' +
     'padding:10px 16px;border-radius:999px;background:#1f2937;color:#fff;' +
@@ -106,7 +118,7 @@ api.interceptors.response.use(
     // Normalize error message so components can just call showError(err.message)
     error.message =
       error.response?.data?.message ||
-      (error.code === 'ECONNABORTED' ? 'Request timed out — server may be waking up, try again.' :
+      (error.code === 'ECONNABORTED' ? (isArabicUi() ? 'انتهت مهلة الطلب — قد يكون الخادم يستيقظ، حاول مرة أخرى.' : 'Request timed out — server may be waking up, try again.') :
       !error.response           ? 'Unable to connect to the server. Please check your connection.' :
                                   'Something went wrong. Please try again later.');
 
