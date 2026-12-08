@@ -142,7 +142,7 @@ const SetupWizard = ({ user, onComplete }) => {
                     }`}
                   >
                     <p className="font-black text-foreground">{opt.label}</p>
-                    <p className="text-xs text-slate-500 mt-1 font-bold">{opt.desc}</p>
+                    <p dir="ltr" className="text-xs text-slate-500 mt-1 font-bold">{opt.desc}</p>
                   </button>
                 ))}
               </div>

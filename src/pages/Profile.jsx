@@ -185,7 +185,7 @@ const Profile = () => {
                   className="appearance-none block w-full py-3.5 ps-11 pe-4 border rounded-xl shadow-sm bg-slate-700/50 text-foreground text-sm border-white/5 cursor-not-allowed opacity-70"
                 />
               </div>
-              <p className="mt-1.5 text-xs text-slate-500 opacity-70">
+              <p dir="ltr" className="mt-1.5 text-xs text-slate-500 opacity-70">
                 Email cannot be changed for security reasons.
               </p>
             </div>

@@ -340,7 +340,7 @@ const ErrorLog = () => {
           ) : errors.length === 0 ? (
             <div className="text-center py-24 bg-card/40 rounded-3xl border border-dashed border-white/10 shadow-sm">
               <BookOpen className="h-16 w-16 text-slate-700 mx-auto mb-4" />
-              <p className="text-foreground font-black text-lg">No active errors logged yet.</p>
+              <p dir="ltr" className="text-foreground font-black text-lg">No active errors logged yet.</p>
               <p className="text-sm text-slate-500 mt-2 max-w-sm mx-auto">Use the system above to log your first mistake — it's the first step to curing it!</p>
             </div>
           ) : (

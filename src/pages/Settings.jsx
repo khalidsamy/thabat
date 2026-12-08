@@ -99,7 +99,7 @@ const Settings = () => {
                     </div>
                     <div className="space-y-1">
                       <h3 className="text-lg font-black text-foreground">{option.title}</h3>
-                      <p className="text-sm text-[color:var(--theme-text-muted)]">{option.subtitle}</p>
+                      <p dir="ltr" className="text-sm text-[color:var(--theme-text-muted)]">{option.subtitle}</p>
                     </div>
                   </div>
                   <div className={`theme-option-check ${isActive ? 'theme-option-check--active' : ''}`}>

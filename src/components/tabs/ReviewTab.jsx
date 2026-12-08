@@ -50,7 +50,7 @@ const ReviewTab = ({ progress, itemVariants }) => {
                   </span>
                 </div>
               </div>
-              <p className="text-xs text-slate-500 leading-relaxed font-medium opacity-70">{task.desc}</p>
+              <p dir="ltr" className="text-xs text-slate-500 leading-relaxed font-medium opacity-70">{task.desc}</p>
             </div>
           ))}
         </div>

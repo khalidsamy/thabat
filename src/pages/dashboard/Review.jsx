@@ -61,7 +61,7 @@ const Review = (props) => {
                   </span>
                 </div>
               </div>
-              <p className="relative text-sm text-slate-500 leading-relaxed font-bold opacity-80">{task.desc}</p>
+              <p dir="ltr" className="relative text-sm text-slate-500 leading-relaxed font-bold opacity-80">{task.desc}</p>
             </div>
           ))}
         </div>

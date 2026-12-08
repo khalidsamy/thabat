@@ -208,7 +208,7 @@ const CommunityDashboard = (props) => {
              {stats.recentActivities?.length === 0 && (
                 <div className="col-span-full py-12 text-center opacity-30">
                    <Users className="h-10 w-10 mx-auto mb-3" />
-                   <p className="text-xs font-bold uppercase tracking-widest">Waiting for the first winner...</p>
+                   <p dir="ltr" className="text-xs font-bold uppercase tracking-widest">Waiting for the first winner...</p>
                 </div>
              )}
           </div>
