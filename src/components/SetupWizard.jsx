@@ -98,7 +98,7 @@ const SetupWizard = ({ user, onComplete }) => {
   );
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center p-4" dir="rtl">
+    <div className="min-h-[80vh] flex items-center justify-center p-4 pb-28" dir="rtl">
       <motion.div 
         layout
         className="glass-card w-full max-w-xl rounded-[2.5rem] p-6 sm:p-12 relative overflow-hidden"
