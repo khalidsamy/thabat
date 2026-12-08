@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { getJuzMasteryData } from '../utils/RevisionEngine';
 import { ShieldCheck, Info } from 'lucide-react';
@@ -7,6 +7,18 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
   const juzData = useMemo(() => {
     return getJuzMasteryData(user, progress);
   }, [user, progress]);
+
+  const [tip, setTip] = useState(null);
+
+  const showTip = (e, idx) => {
+    const cell = e.currentTarget.getBoundingClientRect();
+    const cardEl = e.currentTarget.closest('.glass-card') || e.currentTarget.parentElement;
+    const card = cardEl.getBoundingClientRect();
+    const tipW = Math.min(160, Math.max(120, card.width - 16));
+    let left = cell.left + cell.width / 2 - card.left - tipW / 2;
+    left = Math.max(8, Math.min(left, card.width - tipW - 8));
+    setTip({ idx, left, width: tipW });
+  };
 
   const getLevelColor = (level) => {
     switch (level) {
@@ -61,6 +73,8 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
               transition={{ delay: idx * 0.02 }}
               whileHover={{ scale: 1.1, zIndex: 20 }}
               className="group relative cursor-pointer"
+              onMouseEnter={(e) => showTip(e, idx)}
+              onMouseLeave={() => setTip(null)}
             >
               <div className={`aspect-square rounded-lg border flex flex-col items-center justify-center transition-all duration-300 ${getLevelColor(juz.level)}`}>
                 <span className={`text-[10px] font-black ${juz.level === 4 ? 'text-zinc-950' : 'text-white/60'}`}>
@@ -69,7 +83,10 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
               </div>
 
               {/* Tooltip */}
-              <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-40 p-3 glass-assistive rounded-xl opacity-0 group-hover:opacity-100 pointer-events-none transition-all duration-200 z-50 text-center shadow-2xl border-emerald-500/20">
+              <div
+                style={tip && tip.idx === idx ? { left: tip.left, width: tip.width, transform: 'none' } : undefined}
+                className={`absolute bottom-full mb-3 p-3 glass-assistive rounded-xl pointer-events-none transition-opacity duration-200 z-50 text-center shadow-2xl border-emerald-500/20 ${tip && tip.idx === idx ? 'opacity-100' : 'opacity-0 left-1/2 -translate-x-1/2 w-40'}`}
+              >
                 <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1">Juz {juz.juzNum}</p>
                 <p className="text-[11px] font-bold text-white mb-2">{juz.status}</p>
                 <div className="h-px w-full bg-white/5 mb-2" />
