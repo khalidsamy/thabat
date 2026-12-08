@@ -91,7 +91,32 @@
     "unlocked": "مفتوح",
     "progress": "التقدم",
     "next_milestone": "المركز القادم",
-    "keep_going": "استمر لمزيد من التقدم!"
+    "keep_going": "استمر لمزيد من التقدم!",
+    "requirement": "المطلوب",
+    "blessed_start": {
+      "name": "البداية المباركة",
+      "desc": "أتممت حفظ ٣ صفحات"
+    },
+    "steady_flame": {
+      "name": "اللهب الثابت",
+      "desc": "حافظت على سلسلة ٧ أيام متتالية"
+    },
+    "exam_veteran": {
+      "name": "خبير الاختبارات",
+      "desc": "اجتزت ٥ اختبارات"
+    },
+    "juz_explorer": {
+      "name": "مستكشف الأجزاء",
+      "desc": "حفظت ٥ أجزاء"
+    },
+    "listening_champion": {
+      "name": "بطل الاستماع",
+      "desc": "استمعت إلى ٢٠ سورة"
+    },
+    "connector": {
+      "name": "الواصل",
+      "desc": "ربطت ٥ متشابهات بنجاح"
+    }
   },
   "ranks": {
     "murabit": "المرابط",

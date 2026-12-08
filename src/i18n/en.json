@@ -91,7 +91,32 @@
     "unlocked": "Unlocked",
     "progress": "Progress",
     "next_milestone": "Next Milestone",
-    "keep_going": "Keep going to unlock!"
+    "keep_going": "Keep going to unlock!",
+    "requirement": "Requirement",
+    "blessed_start": {
+      "name": "Blessed Start",
+      "desc": "Memorize 3 pages"
+    },
+    "steady_flame": {
+      "name": "Steady Flame",
+      "desc": "Keep a 7-day streak"
+    },
+    "exam_veteran": {
+      "name": "Exam Veteran",
+      "desc": "Pass 5 tests"
+    },
+    "juz_explorer": {
+      "name": "Juz Explorer",
+      "desc": "Memorize 5 juz"
+    },
+    "listening_champion": {
+      "name": "Listening Champion",
+      "desc": "Listen to 20 surahs"
+    },
+    "connector": {
+      "name": "Connector",
+      "desc": "Link 5 similar passages successfully"
+    }
   },
   "ranks": {
     "murabit": "Murabit",
