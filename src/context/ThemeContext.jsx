@@ -1,4 +1,4 @@
-import React, { createContext, startTransition, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
 const THEME_STORAGE_KEY = 'thabat_theme';
 const VALID_THEMES = new Set(['dark', 'light']);
@@ -63,15 +63,11 @@ export const ThemeProvider = ({ children }) => {
 
   const setThemeMode = useCallback((nextTheme) => {
     if (!VALID_THEMES.has(nextTheme)) return;
-    startTransition(() => {
-      setTheme(nextTheme);
-    });
+    setTheme(nextTheme);
   }, []);
 
   const toggleTheme = useCallback(() => {
-    startTransition(() => {
-      setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
-    });
+    setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'));
   }, []);
 
   const value = useMemo(() => ({
