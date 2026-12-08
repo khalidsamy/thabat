@@ -333,7 +333,7 @@ const Profile = () => {
           
           <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-sky-900/10">
             <div className="p-3 bg-sky-900/40 rounded-2xl">
-              <Sparkles className="h-6 w-6 text-sky-400" />
+              <SparklesIcon className="h-6 w-6 text-sky-400" />
             </div>
             <div>
               <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Exam Readiness</h2>

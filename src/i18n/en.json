@@ -70,7 +70,17 @@
     "start_journey": "Start your journey!",
     "review_tools": "Review Tools",
     "syncing": "Syncing your data...",
-    "loading_subtitle": "Synchronizing your spiritual journey."
+    "loading_subtitle": "Synchronizing your spiritual journey.",
+    "active_streak_label": "Current streak",
+    "current_target_surah": "Target surah",
+    "floating_action": "Quick action",
+    "memorized": "Memorized",
+    "review_pacer_label": "Review pace",
+    "set_new_target": "Set a new target",
+    "stats_overview": "Your stats at a glance",
+    "surah_active": "Active surah",
+    "total_memorized_label": "Total memorized",
+    "visualize": "Visualize"
   },
   "chart": {
     "title": "Memorization History",
@@ -116,7 +126,7 @@
     "distant_review": "Distant Review",
     "weekly_review": "Weekly Review"
   },
-    "heart": {
+  "heart": {
     "title": "Message to Your Heart",
     "another_message": "Another Message"
   },
@@ -141,6 +151,16 @@
     "pray": "Du'a (🤲)",
     "prayed": "Prayed for!",
     "no_reflections": "Be the first to share a reflection today!",
-    "goal_required": "Complete your daily goal to share a reflection with others."
+    "goal_required": "Complete your daily goal to share a reflection with others.",
+    "post_success": "Your post is live"
+  },
+  "direction": "ltr",
+  "leaderboard": {
+    "days": "days",
+    "longest_streak": "Longest streak",
+    "no_records": "No records yet",
+    "pages": "pages",
+    "title": "Leaderboard",
+    "you": "You"
   }
 }

@@ -70,7 +70,17 @@
     "start_journey": "ابدأ رحلة الحفظ!",
     "review_tools": "أدوات المراجعة",
     "syncing": "جاري مزامنة بياناتك...",
-    "loading_subtitle": "نحن بصدد مزامنة رحلتك الروحية الآن."
+    "loading_subtitle": "نحن بصدد مزامنة رحلتك الروحية الآن.",
+    "active_streak_label": "السلسلة الحالية",
+    "current_target_surah": "السورة المستهدفة",
+    "floating_action": "إجراء سريع",
+    "memorized": "المحفوظ",
+    "review_pacer_label": "إيقاع المراجعة",
+    "set_new_target": "حدد هدفًا جديدًا",
+    "stats_overview": "نظرة عامة على إحصائياتك",
+    "surah_active": "السورة الحالية",
+    "total_memorized_label": "إجمالي المحفوظ",
+    "visualize": "اعرض الخريطة الذهنية"
   },
   "chart": {
     "title": "سجل الحفظ",
@@ -116,7 +126,7 @@
     "distant_review": "المراجعة البعيدة",
     "weekly_review": "مراجعة الأسبوع"
   },
-    "heart": {
+  "heart": {
     "title": "رسالة لقلبك",
     "another_message": "رسالة أخرى"
   },
@@ -141,6 +151,16 @@
     "pray": "دعاء (🤲)",
     "prayed": "تم الدعاء لك!",
     "no_reflections": "كن أول من يشارك خاطرة اليوم!",
-    "goal_required": "أتمم وردك اليوم لتشارك إخوانك خواطرك."
+    "goal_required": "أتمم وردك اليوم لتشارك إخوانك خواطرك.",
+    "post_success": "تم نشر المشاركة بنجاح"
+  },
+  "direction": "rtl",
+  "leaderboard": {
+    "days": "يوم",
+    "longest_streak": "أطول سلسلة",
+    "no_records": "لا توجد سجلات بعد",
+    "pages": "صفحة",
+    "title": "لوحة الصدارة",
+    "you": "أنت"
   }
 }
