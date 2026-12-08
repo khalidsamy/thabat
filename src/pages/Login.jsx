@@ -37,13 +37,13 @@ const HadithDisplay = () => {
   const h = HADITHS[current];
   return (
     <div className="text-center mb-6">
-      <p className="text-lg font-bold text-emerald-100 leading-loose mb-1" dir="rtl">{h.arabic}</p>
-      <p className="text-xs text-amber-300 font-semibold mb-1" dir="rtl">{h.reference}</p>
-      <p className="text-xs text-white/60 italic">{h.english}</p>
+      <p className="text-lg font-bold text-emerald-800 dark:text-emerald-100 leading-loose mb-1" dir="rtl">{h.arabic}</p>
+      <p className="text-xs text-amber-700 dark:text-amber-300 font-semibold mb-1" dir="rtl">{h.reference}</p>
+      <p className="text-xs text-slate-600 dark:text-white/60 italic">{h.english}</p>
       <div className="flex justify-center gap-1.5 mt-3">
         {HADITHS.map((_, i) => (
           <button key={i} onClick={() => setCurrent(i)}
-            className={`h-1.5 rounded-full transition-all duration-300 ${i === current ? 'w-5 bg-emerald-400' : 'w-1.5 bg-white/30'}`}
+            className={`h-1.5 rounded-full transition-all duration-300 ${i === current ? 'w-5 bg-emerald-500' : 'w-1.5 bg-emerald-900/20 dark:bg-white/30'}`}
           />
         ))}
       </div>
