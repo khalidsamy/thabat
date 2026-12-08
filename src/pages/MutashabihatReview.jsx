@@ -149,7 +149,7 @@ const MutashabihatReview = () => {
   const level   = current.srs.masteryLevel;
 
   return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
+    <div className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
       
       {/* Background Accent */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 rounded-full blur-[120px] pointer-events-none" />

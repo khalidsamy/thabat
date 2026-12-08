@@ -28,7 +28,7 @@ const VoiceChecker = ({
   const isIdle = phase === 'idle';
 
   return (
-    <div className="relative w-full min-h-[500px] bg-black rounded-[2.5rem] overflow-hidden flex flex-col items-center justify-between p-8 sm:p-12 border border-white/5 shadow-2xl">
+    <div className="surface-dark relative w-full min-h-[500px] bg-black rounded-[2.5rem] overflow-hidden flex flex-col items-center justify-between p-8 sm:p-12 border border-white/5 shadow-2xl">
       
       {/* --- CONTENT AREA --- */}
       <AnimatePresence mode="wait">

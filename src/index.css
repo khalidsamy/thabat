@@ -25,6 +25,14 @@
 }
 
 @layer base {
+  /* Numeric fields must read left-to-right even inside an RTL layout,
+     otherwise "1-114" displays as "114-1" and values look reversed. */
+  input[type="number"],
+  input[type="tel"] {
+    direction: ltr;
+    unicode-bidi: plaintext;
+  }
+
   #root {
     isolation: isolate;
   }
@@ -260,4 +268,19 @@
 
 .glow-pulse {
   animation: glow-pulse 3s infinite ease-in-out;
+}
+
+/* An explicitly dark surface, independent of the active theme.
+   Text inside keeps the light tokens so a dark panel never shows
+   theme-dark text on its own dark background. */
+@layer components {
+  .surface-dark {
+    --theme-text: #f8fafc;
+    --theme-text-muted: #94a3b8;
+    --theme-background: #0b1220;
+    --theme-background-elevated: #111a2b;
+    --theme-border: rgba(255, 255, 255, 0.08);
+    background-color: #0b1220;
+    color: var(--theme-text);
+  }
 }

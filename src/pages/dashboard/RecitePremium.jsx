@@ -240,8 +240,8 @@ const RecitePremium = (props) => {
                     {filteredSurahs.map(s => <option key={s.number} value={s.number}>{s.number}. {s.englishName}</option>)}
                   </select>
                   <div className="grid grid-cols-2 gap-3">
-                    <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-slate-500 px-1">From</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
-                    <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-slate-500 px-1">To</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
+                    <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-slate-500 px-1">{isArabic ? 'من' : 'From'}</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
+                    <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-slate-500 px-1">{isArabic ? 'إلى' : 'To'}</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                   </div>
                   <button onClick={loadVerses} disabled={isLoadingVerses} className="w-full h-12 bg-emerald-500 text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
                     {isLoadingVerses ? <RefreshCw className="h-5 w-5 animate-spin" /> : <><Sparkles className="h-4 w-4" /> {isArabic ? 'تحميل الآيات' : 'Load Ayahs'}</>}
@@ -272,7 +272,7 @@ const RecitePremium = (props) => {
                onReset={resetCorrection}
             />
           ) : (
-            <div className="glass-card flex min-h-[500px] flex-col items-center justify-center p-8 bg-black/40 rounded-[2.5rem] border border-white/5 text-center">
+            <div className="glass-card surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-[2.5rem] border border-white/5 text-center">
               <Mic className="h-16 w-16 text-emerald-500/20 mb-6" />
               <h3 className="text-xl font-black text-foreground">{isArabic ? 'اختر السورة للبدء' : 'Select a Surah to Start'}</h3>
               <p className="text-slate-500 text-sm mt-2">{isArabic ? 'لا يمكن عرض الآيات قبل الاختيار لضمان التثبيت.' : 'Select a range to begin your stealth recitation journey.'}</p>
