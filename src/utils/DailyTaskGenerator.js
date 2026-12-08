@@ -4,6 +4,7 @@
  */
 
 import { REVISION_PLANS } from './RevisionEngine';
+import { toLocalDayKey, dayKeyOfEntry } from './dateKey';
 
 export const detectMissedTasks = (progress) => {
   if (!progress || !progress.history) return false;
@@ -11,11 +12,11 @@ export const detectMissedTasks = (progress) => {
   const now = new Date();
   const yesterday = new Date(now);
   yesterday.setDate(now.getDate() - 1);
-  const yesterdayStr = yesterday.toISOString().split('T')[0];
+  const yesterdayStr = toLocalDayKey(yesterday);
 
   // Check if yesterday is logged in history
   const history = progress.history || [];
-  const yesterdayEntry = history.find(h => new Date(h.date).toISOString().split('T')[0] === yesterdayStr);
+  const yesterdayEntry = history.find((h) => dayKeyOfEntry(h) === yesterdayStr);
 
   // If no entry for yesterday, it's a potential miss
   if (!yesterdayEntry) return true;

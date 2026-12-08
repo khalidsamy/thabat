@@ -1,3 +1,5 @@
+import { toLocalDayKey, dayKeyOfEntry } from './dateKey';
+
 /**
  * RevisionEngine.js
  * 📖 MISSION: IMPLEMENT SHEIKH ALAA HAMED'S REVISION METHODOLOGY
@@ -96,11 +98,8 @@ export const getHeatmapData = (progress) => {
       const currentDate = new Date(startDate);
       currentDate.setDate(startDate.getDate() + (w * 7 + d));
       
-      const dateStr = currentDate.toISOString().split('T')[0];
-      const entry = history.find(h => {
-        const hDate = new Date(h.date).toISOString().split('T')[0];
-        return hDate === dateStr;
-      });
+      const dateStr = toLocalDayKey(currentDate);
+      const entry = history.find((h) => dayKeyOfEntry(h) === dateStr);
 
       let score = entry ? Math.min(entry.pages / 20, 1) : 0;
       if (score > 0 && score < 1) score += 0.2;

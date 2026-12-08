@@ -9,7 +9,8 @@ import BasePortal from './BasePortal';
 const ExamModal = ({ isOpen, onClose, user, onResult }) => {
   const [phase, setPhase] = useState('loading'); // loading, question, verify, result
   const [testData, setTestData] = useState(null);
-  const audioRef = useRef(new Audio());
+  const audioRef = useRef(null);
+  if (!audioRef.current) audioRef.current = new Audio();
 
   useEffect(() => {
     if (isOpen) {

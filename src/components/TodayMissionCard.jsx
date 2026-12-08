@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck, Zap, ArrowRight } from 'lucide-react';
+import { toLocalDayKey, dayKeyOfEntry } from '../utils/dateKey';
 
 const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
   const navigate = useNavigate();
@@ -21,8 +22,8 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
   const last7Days = Array(7).fill(false).map((_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - (6 - i));
-    const dStr = d.toISOString().split('T')[0];
-    const dayEntry = history.find(h => h.date.split('T')[0] === dStr);
+    const dStr = toLocalDayKey(d);
+    const dayEntry = history.find((h) => dayKeyOfEntry(h) === dStr);
     return dayEntry ? dayEntry.pages > 0 : false;
   });
 
