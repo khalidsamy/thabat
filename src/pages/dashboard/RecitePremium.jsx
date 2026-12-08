@@ -236,12 +236,12 @@ const RecitePremium = (props) => {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
                     <input type="text" value={surahSearch} onChange={e => setSurahSearch(e.target.value)} placeholder={isArabic ? 'ابحث عن سورة...' : 'Search Surah'} className="surface-input h-11 w-full rounded-xl pl-10 pr-3 text-sm outline-none" />
                   </div>
-                  <select value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
+                  <select aria-label="Select Surah" value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
                     {filteredSurahs.map(s => <option key={s.number} value={s.number}>{s.number}. {s.englishName}</option>)}
                   </select>
                   <div className="grid grid-cols-2 gap-3">
-                    <div><label className="text-[10px] font-black uppercase text-slate-500 px-1">From</label><input type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
-                    <div><label className="text-[10px] font-black uppercase text-slate-500 px-1">To</label><input type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
+                    <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-slate-500 px-1">From</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
+                    <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-slate-500 px-1">To</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                   </div>
                   <button onClick={loadVerses} disabled={isLoadingVerses} className="w-full h-12 bg-emerald-500 text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
                     {isLoadingVerses ? <RefreshCw className="h-5 w-5 animate-spin" /> : <><Sparkles className="h-4 w-4" /> {isArabic ? 'تحميل الآيات' : 'Load Ayahs'}</>}

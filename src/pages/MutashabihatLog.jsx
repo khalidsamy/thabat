@@ -111,10 +111,10 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <label className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
+          <label htmlFor={`surah-number-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
             Surah # <span className="text-rose-500">*</span>
           </label>
-          <input
+          <input id={`surah-number-${index}`}
             type="number"
             value={verse.surahNumber}
             onChange={(e) => onChange(index, 'surahNumber', e.target.value)}
@@ -124,10 +124,10 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
           />
         </div>
         <div>
-          <label className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
+          <label htmlFor={`ayah-number-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
             Ayah # <span className="text-rose-500">*</span>
           </label>
-          <input
+          <input id={`ayah-number-${index}`}
             type="number"
             value={verse.ayahNumber}
             onChange={(e) => onChange(index, 'ayahNumber', e.target.value)}
@@ -156,10 +156,10 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
       )}
 
       <div>
-        <label className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
+        <label htmlFor={`distinction-note-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
           Distinction Note <span className="text-slate-600 opacity-50">(optional)</span>
         </label>
-        <input
+        <input id={`distinction-note-${index}`}
           type="text"
           value={verse.distinctionNote}
           onChange={(e) => onChange(index, 'distinctionNote', e.target.value)}
@@ -324,10 +324,10 @@ const MutashabihatLog = () => {
             )}
 
             <div className="mb-6">
-              <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
+              <label htmlFor={`mnemonic-${index}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
                 العلامة الذهنية — Custom Mnemonic <span className="opacity-50">(optional)</span>
               </label>
-              <textarea
+              <textarea id={`mnemonic-${index}`}
                 value={customMnemonic}
                 onChange={(e) => setCustomMnemonic(e.target.value)}
                 placeholder="Personal trick to remember the difference..."
@@ -338,11 +338,11 @@ const MutashabihatLog = () => {
             </div>
 
             <div className="mb-8">
-              <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
+              <label htmlFor={`category-${index}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
                 Category
               </label>
               <div className="relative">
-                <select
+                <select id={`category-${index}`}
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
                   className="w-full py-3.5 px-5 border border-white/5 rounded-2xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all appearance-none text-foreground font-bold"

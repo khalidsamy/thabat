@@ -968,6 +968,7 @@ const ListeningStation = (props) => {
                   <div className="flex items-center gap-2 min-w-0">
                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                      <select 
+                        aria-label="Select Surah"
                         value={selectedSurahNumber} 
                         onChange={(e) => handleSelectSurah(Number(e.target.value))}
                         className="bg-transparent border-none text-[10px] font-black uppercase tracking-widest text-emerald-500 outline-none cursor-pointer truncate"

@@ -245,10 +245,10 @@ const ErrorLog = () => {
                 { name: 'juzNumber', label: 'Juz #', placeholder: '1–30' },
               ].map(({ name, label, placeholder, required }) => (
                 <div key={name}>
-                  <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                  <label htmlFor="errorlog-9811" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
                     {label}{required && <span className="text-rose-500 ms-1">*</span>}
                   </label>
-                  <input
+                  <input id="errorlog-9811"
                     type="number"
                     name={name}
                     value={form[name]}
@@ -279,10 +279,10 @@ const ErrorLog = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <div>
-                <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                <label htmlFor="errorlog-11493" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
                   Error Type <span className="text-rose-500 ms-1">*</span>
                 </label>
-                <select
+                <select id="errorlog-11493"
                   name="errorType"
                   value={form.errorType}
                   onChange={handleFormChange}
@@ -297,10 +297,10 @@ const ErrorLog = () => {
               </div>
 
               <div>
-                <label className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                <label htmlFor="errorlog-12325" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
                   Your Note
                 </label>
-                <input
+                <input id="errorlog-12325"
                   type="text"
                   name="note"
                   value={form.note}

@@ -154,6 +154,7 @@ const ChatAssistant = () => {
               <div className="relative flex items-center px-4 bg-slate-800/50 border border-white/10 rounded-2xl focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all">
                 <input
                   type="text"
+                  aria-label="Ask the assistant"
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="...اسأل مدربك الذكي"

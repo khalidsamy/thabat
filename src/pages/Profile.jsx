@@ -171,14 +171,14 @@ const Profile = () => {
             />
 
             <div className="mb-5">
-              <label className="block text-sm font-semibold tracking-wide text-foreground mb-1.5">
+              <label htmlFor="profile-7028" className="block text-sm font-semibold tracking-wide text-foreground mb-1.5">
                 Email Address
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-slate-500">
                   <Mail className="h-4 w-4" />
                 </div>
-                <input
+                <input id="profile-7028"
                   type="email"
                   value={email}
                   disabled

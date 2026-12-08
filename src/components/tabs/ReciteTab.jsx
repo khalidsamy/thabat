@@ -58,6 +58,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                         className="flex items-center gap-2 bg-slate-900 rounded-xl px-2"
                     >
                         <input 
+                            aria-label="Target ayah"
                             value={targetInput}
                             onChange={(e) => setTargetInput(e.target.value)}
                             className="bg-transparent border-none text-sm font-bold focus:ring-0 w-32 px-2 text-foreground"

@@ -281,6 +281,7 @@ const Recite = (props) => {
                 />
               </div>
               <select
+                aria-label="Select Surah"
                 value={selectedSurah} onChange={e => setSelectedSurah(parseInt(e.target.value))}
                 className="w-full h-12 bg-slate-900/60 border border-white/5 rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
               >
@@ -291,8 +292,8 @@ const Recite = (props) => {
               <div className="grid grid-cols-2 gap-3">
                 {[['من آية', ayahFrom, setAyahFrom], ['إلى آية', ayahTo, setAyahTo]].map(([label, val, setter]) => (
                   <div key={label}>
-                    <label className="text-[10px] font-black text-emerald-500/50 uppercase tracking-widest px-1 block mb-1">{label}</label>
-                    <input
+                    <label htmlFor="recite-11823" className="text-[10px] font-black text-emerald-500/50 uppercase tracking-widest px-1 block mb-1">{label}</label>
+                    <input id="recite-11823"
                       type="number" min="1" value={val}
                       onChange={e => setter(parseInt(e.target.value) || 1)}
                       className="w-full h-11 bg-slate-900/60 border border-white/5 rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none text-center"
