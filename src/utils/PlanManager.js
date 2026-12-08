@@ -16,6 +16,12 @@ export const THABAT_PLAN = {
 
 export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
   const isWeekend = new Date().getDay() === 6; // Saturday in JS is 6
+  const intensivePages = Math.min(totalMemorized, THABAT_PLAN.INTENSIVE_REVIEW_SIZE);
+  // The new portion is the pages after the last one memorized, so a one-page
+  // portion from page 1 is page 2 alone, not "page 2 to 3".
+  const newStart = currentPage + 1;
+  const newEnd = currentPage + THABAT_PLAN.DAILY_PORTION;
+  const newRange = newEnd > newStart ? `Page ${newStart} to ${newEnd}` : `Page ${newStart}`;
 
   if (isWeekend) {
     return [{
@@ -32,14 +38,16 @@ export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
       id: 'new_hifz',
       title: 'الحفظ الجديد (New Hifz)',
       pages: THABAT_PLAN.DAILY_PORTION,
-      desc: `Page ${currentPage + 1} to ${currentPage + 1 + THABAT_PLAN.DAILY_PORTION}`,
+      desc: newRange,
       icon: 'BookOpen',
     },
     {
       id: 'intensive_review',
       title: 'المراجعة القريبة (Intensive)',
-      pages: Math.min(totalMemorized, THABAT_PLAN.INTENSIVE_REVIEW_SIZE),
-      desc: 'Stabilizing the last 5 pages mastered.',
+      pages: intensivePages,
+      desc: intensivePages > 0
+        ? `Stabilizing the last ${intensivePages} ${intensivePages === 1 ? 'page' : 'pages'} mastered.`
+        : 'Stabilizing the pages you have mastered.',
       icon: 'Flame',
     },
     {
