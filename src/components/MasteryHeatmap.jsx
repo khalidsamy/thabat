@@ -15,9 +15,10 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
     const cardEl = e.currentTarget.closest('.glass-card') || e.currentTarget.parentElement;
     const card = cardEl.getBoundingClientRect();
     const tipW = Math.min(160, Math.max(120, card.width - 16));
-    let left = cell.left + cell.width / 2 - card.left - tipW / 2;
-    left = Math.max(8, Math.min(left, card.width - tipW - 8));
-    setTip({ idx, left, width: tipW });
+    let leftInCard = cell.left + cell.width / 2 - card.left - tipW / 2;
+    leftInCard = Math.max(8, Math.min(leftInCard, card.width - tipW - 8));
+    // the tooltip's offset parent is the cell, so convert from card coordinates
+    setTip({ idx, left: leftInCard + (card.left - cell.left), width: tipW });
   };
 
   const getLevelColor = (level) => {
