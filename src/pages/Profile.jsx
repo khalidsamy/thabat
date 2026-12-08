@@ -129,7 +129,7 @@ const Profile = () => {
           <h1 className="text-3xl font-black text-foreground tracking-tight mb-2">
             Account Settings
           </h1>
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
+          <p dir="ltr" className="text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
             Manage your personal data and Hifz commitment.
           </p>
         </div>
@@ -373,7 +373,7 @@ const Profile = () => {
               </div>
             ) : (
                 <div className="text-center py-4">
-                   <p className="text-xs font-bold text-slate-500">No exams taken yet. Test your stability on the Progress page!</p>
+                   <p dir="ltr" className="text-xs font-bold text-slate-500">No exams taken yet. Test your stability on the Progress page!</p>
                 </div>
             )}
           </div>

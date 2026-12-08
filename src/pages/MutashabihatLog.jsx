@@ -382,7 +382,7 @@ const MutashabihatLog = () => {
           ) : records.length === 0 ? (
             <div className="text-center py-20 bg-card/20 rounded-[2.5rem] border border-dashed border-white/10 backdrop-blur-sm">
               <GitMerge className="h-16 w-16 text-slate-700 mx-auto mb-4 opacity-30" />
-              <p className="text-slate-500 font-black uppercase tracking-widest text-xs">No Mutashabihat logged yet.</p>
+              <p dir="ltr" className="text-slate-500 font-black uppercase tracking-widest text-xs">No Mutashabihat logged yet.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6">

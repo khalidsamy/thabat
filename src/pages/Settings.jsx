@@ -53,7 +53,7 @@ const Settings = () => {
           <div className="space-y-2">
             <p className="eyebrow">Preferences</p>
             <h1 className="text-3xl font-black tracking-tight text-foreground">Settings</h1>
-            <p className="max-w-2xl text-sm text-[color:var(--theme-text-muted)]">
+            <p dir="ltr" className="max-w-2xl text-sm text-[color:var(--theme-text-muted)]">
               Fine-tune the visual environment for memorization, correction drills, and nightly review.
             </p>
           </div>
