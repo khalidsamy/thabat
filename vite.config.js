@@ -37,7 +37,13 @@ export default defineConfig({
       },
       workbox: {
         maximumFileSizeToCacheInBytes: 15 * 1024 * 1024, // 15MB
-        globPatterns: ['**/*.{js,css,html,ico,png,svg}']
+        // Never precache the HTML shell: a cached shell is what pinned old
+        // (and once broken) builds on returning visitors' screens.
+        globPatterns: ['**/*.{js,css,ico,png,svg,woff,woff2}'],
+        navigateFallback: null,
+        cleanupOutdatedCaches: true,
+        skipWaiting: true,
+        clientsClaim: true,
       }
     })
   ],

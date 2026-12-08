@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useFloatingActionStack } from '../context/FloatingActionContext';
 import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -11,6 +12,10 @@ import api from '../services/api';
  * Features mobile-responsive HUD and real-time history sanitization on the backend.
  */
 const ChatAssistant = () => {
+  const { pathname } = useLocation();
+  // The assistant belongs to signed-in screens; on the auth screens its
+  // floating button sat on top of the password field on small phones.
+  const isAuthRoute = pathname === '/login' || pathname === '/register';
   // --- STATE ---
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -170,9 +175,13 @@ const ChatAssistant = () => {
   );
 
   useEffect(() => {
+    if (isAuthRoute) {
+      unregisterElement('bottomLeft', 'chat-assistant');
+      return undefined;
+    }
     registerElement('bottomLeft', 'chat-assistant', content);
     return () => unregisterElement('bottomLeft', 'chat-assistant');
-  }, [registerElement, unregisterElement, content]);
+  }, [registerElement, unregisterElement, content, isAuthRoute]);
 
   if (!mounted) return null;
 

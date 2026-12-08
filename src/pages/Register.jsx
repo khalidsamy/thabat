@@ -87,16 +87,16 @@ const Register = () => {
             .elite-input input {
               height: 64px !important;
               border-radius: 20px !important;
-              background: #0f172a !important; /* Slate-900 */
-              border: 2px solid transparent !important;
+              background: var(--theme-surface-input) !important;
+              border: 2px solid var(--theme-border) !important;
               font-weight: 700 !important;
               font-size: 1rem !important;
-              color: #f8fafc !important;
+              color: var(--theme-text) !important;
               transition: all 0.3s ease !important;
             }
             .elite-input input:focus {
-              background: #1e293b !important; /* Slate-800 */
-              border-color: #10b981 !important;
+              background: var(--theme-surface-input) !important;
+              border-color: var(--theme-accent) !important;
               box-shadow: 0 10px 30px rgba(16,185,129,0.1) !important;
             }
             .elite-input label {
@@ -104,7 +104,7 @@ const Register = () => {
               font-size: 11px !important;
               text-transform: uppercase !important;
               letter-spacing: 0.1em !important;
-              color: #64748b !important;
+              color: var(--theme-text-muted) !important;
             }
           `}</style>
 

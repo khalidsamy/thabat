@@ -253,6 +253,11 @@ const Dashboard = () => {
 
   const { registerElement, unregisterElement } = useFloatingActionStack();
 
+  const isDashboardRoot = location.pathname === '/dashboard' || location.pathname === '/dashboard/';
+  const hasBottomPlayerRoute =
+    location.pathname.startsWith('/dashboard/recite') ||
+    location.pathname.startsWith('/dashboard/listen');
+
   const heartButton = (
     <motion.button
       whileHover={{ scale: 1.05 }}
@@ -279,11 +284,6 @@ const Dashboard = () => {
       </div>
     );
   }
-
-  const isDashboardRoot = location.pathname === '/dashboard' || location.pathname === '/dashboard/';
-  const hasBottomPlayerRoute =
-    location.pathname.startsWith('/dashboard/recite') ||
-    location.pathname.startsWith('/dashboard/listen');
 
   return (
     <div className="relative w-full h-full" style={{ isolation: 'isolate' }}>
