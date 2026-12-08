@@ -58,7 +58,7 @@ const NothingDueScreen = () => (
           to="/dashboard/mutashabihat"
           className="px-6 py-3 bg-teal-500 text-white rounded-xl font-semibold shadow-md hover:shadow-lg transition-all shadow-teal-900/20"
         >
-          Go to المتشابهات Log
+          Go to the Mutashabihat log
         </Link>
         <Link
           to="/dashboard"
