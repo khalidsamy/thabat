@@ -1,16 +1,43 @@
-# React + Vite
+# Thabat | ثبات
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Thabat is a Quran memorisation and revision-tracking application concept focused on helping learners organise memorisation and revision.
 
-Currently, two official plugins are available:
+## Project structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite/tree/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite/tree/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Frontend:** React 19, Vite, React Router, Tailwind CSS, and supporting UI/data libraries.
+- **Backend:** maintained in a separate repository: [thabat-backend](https://github.com/khalidsamy/thabat-backend).
 
-## React Compiler
+## Current status
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+The frontend is deployed and working: registration, sign-in, the dashboard, progress, review, listening, community and the assistant all load, and the assistant answers through the separate backend. It runs on Vercel at https://thabat-app-eight.vercel.app and talks to the API in the backend repository.
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Requirements: Node.js and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+To create a production build:
+
+```bash
+npm run build
+```
+
+## Tech stack
+
+- React 19
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router
+- Axios
+- Framer Motion
+- Recharts
+
+## Repository
+
+- Frontend: [khalidsamy/thabat](https://github.com/khalidsamy/thabat)
+- Backend: [khalidsamy/thabat-backend](https://github.com/khalidsamy/thabat-backend)
