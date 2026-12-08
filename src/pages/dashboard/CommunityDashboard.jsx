@@ -56,14 +56,12 @@ const CommunityDashboard = (props) => {
   const fetchData = useCallback(async () => {
     setIsLoading(true);
     try {
-      const [statsRes, leaderboardRes, reflectionsRes] = await Promise.all([
+      const [statsRes, reflectionsRes] = await Promise.all([
         api.get('/community/stats'),
-        api.get('/leaderboard'),
         api.get('/community')
       ]);
 
       if (statsRes.data.success) setStats(statsRes.data);
-      if (leaderboardRes.data.success) setLeaderboard(leaderboardRes.data.leaderboard);
       if (reflectionsRes.data.success) setReflections(reflectionsRes.data.data);
     } catch (err) {
       console.error('Failed to fetch community data:', err);
@@ -128,7 +126,7 @@ const CommunityDashboard = (props) => {
                 <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.3em] text-emerald-500 mb-2 block">
                   {isArabic ? 'تحدي الأمة الرمضاني' : 'Ummah Ramadan Challenge'}
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-black text-white leading-tight">
+                <h3 className="text-3xl sm:text-4xl font-black text-foreground leading-tight">
                   {isArabic ? 'هدف الـ 1,000 ختمة' : 'The 1,000 Khatma Goal'}
                 </h3>
               </div>
@@ -164,7 +162,7 @@ const CommunityDashboard = (props) => {
              <div className="w-10 h-10 bg-amber-500/10 rounded-2xl flex items-center justify-center border border-amber-500/20">
                 <Zap className="h-5 w-5 text-amber-500" />
              </div>
-             <h3 className="text-xl font-black text-white tracking-tight">{isArabic ? 'لوحة المباركات' : 'Encouragement Wall'}</h3>
+             <h3 className="text-xl font-black text-foreground tracking-tight">{isArabic ? 'لوحة المباركات' : 'Encouragement Wall'}</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -369,7 +367,7 @@ const CommunityDashboard = (props) => {
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.24em] text-amber-500">
               <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '2px solid rgba(16, 185, 129, 0.2)', paddingBottom: '30px', marginBottom: '40px'}}>
                 <div style={{flex: 1}}>
-                  <h1 style={{fontSize: '36px', fontWeight: 900, margin: 0, color: '#fff', letterSpacing: '-1px', textAlign: isArabic ? 'right' : 'left'}}>
+                  <h1 style={{fontSize: '36px', fontWeight: 900, margin: 0, color: 'var(--theme-text, #0f172a)', letterSpacing: '-1px', textAlign: isArabic ? 'right' : 'left'}}>
                     {isArabic ? 'تقارير الثبات' : 'THABAT REPORT'}
                   </h1>
                 </div>
@@ -377,7 +375,7 @@ const CommunityDashboard = (props) => {
               <Users className="h-4 w-4" />
               {isArabic ? 'المجتـــمع' : 'The Thabat Ummah'}
             </div>
-            <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl text-white">
+            <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
               {isArabic ? 'ساحة الصابتون' : 'The Believers Hub'}
             </h1>
             <p className="max-w-2xl text-sm leading-7 text-slate-400 sm:text-base">
@@ -393,7 +391,6 @@ const CommunityDashboard = (props) => {
       <div className="flex items-center justify-center gap-2 sm:gap-4">
          {[
            { id: 'overview', icon: Layout, label: isArabic ? 'نظرة عامة' : 'Overview' },
-           { id: 'leaderboard', icon: Trophy, label: isArabic ? 'الصابتون' : 'Sabitoon' },
            { id: 'reflections', icon: MessageCircle, label: isArabic ? 'تأملات' : 'Reflections' }
          ].map(tab => (
            <button
@@ -420,7 +417,6 @@ const CommunityDashboard = (props) => {
         ) : (
           <div className="space-y-12">
              {activeTab === 'overview' && renderOverview()}
-             {activeTab === 'leaderboard' && renderLeaderboard()}
              {activeTab === 'reflections' && renderReflections()}
           </div>
         )}
