@@ -275,7 +275,7 @@ const RecitePremium = (props) => {
             <div className="surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-[2.5rem] border border-white/5 text-center">
               <Mic className="h-16 w-16 text-emerald-500/20 mb-6" />
               <h3 className="text-xl font-black text-foreground">{isArabic ? 'اختر السورة للبدء' : 'Select a Surah to Start'}</h3>
-              <p className="text-slate-500 text-sm mt-2">{isArabic ? 'لا يمكن عرض الآيات قبل الاختيار لضمان التثبيت.' : 'Select a range to begin your stealth recitation journey.'}</p>
+              <p className="text-[color:var(--theme-text-muted)] text-sm mt-2">{isArabic ? 'لا يمكن عرض الآيات قبل الاختيار لضمان التثبيت.' : 'Select a range to begin your stealth recitation journey.'}</p>
             </div>
           )}
 

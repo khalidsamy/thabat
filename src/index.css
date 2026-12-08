@@ -280,7 +280,15 @@
     --theme-background: #0b1220;
     --theme-background-elevated: #111a2b;
     --theme-border: rgba(255, 255, 255, 0.08);
+    /* Tailwind colour tokens resolve at :root, so redeclare them here
+       or text-foreground keeps the light-theme value inside a dark panel. */
+    --color-foreground: #f8fafc;
+    --color-background: #0b1220;
+    --color-card: #111a2b;
+    --color-card-foreground: #f8fafc;
+    --color-secondary-foreground: #cbd5e1;
+    --color-border: rgba(255, 255, 255, 0.08);
     background-color: #0b1220;
-    color: var(--theme-text);
+    color: #f8fafc;
   }
 }
