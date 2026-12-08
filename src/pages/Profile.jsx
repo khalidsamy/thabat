@@ -9,6 +9,7 @@ import Button from '../components/Button';
 import { BADGES, getUnlockedBadges, getBadgeProgress } from '../utils/AchievementEngine';
 import { useTranslation } from 'react-i18next';
 import { generateProgressReport } from '../utils/ReportGenerator';
+import ExamHistoryModal from '../components/ExamHistoryModal';
 
 const Profile = () => {
   const { user: authUser, updateUser } = useContext(AuthContext);
@@ -19,6 +20,12 @@ const Profile = () => {
   const { showSuccess, showError } = useToast();
   const { t, i18n } = useTranslation();
   const [isExporting, setIsExporting] = useState(false);
+  const [isExamHistoryOpen, setIsExamHistoryOpen] = useState(false);
+  const isArabic = i18n.language === 'ar';
+  const examsPassed = user?.examStats?.passed || 0;
+  const examsFailed = user?.examStats?.failed || 0;
+  const examsTotal = examsPassed + examsFailed;
+  const examRate = examsTotal > 0 ? Math.round((examsPassed / examsTotal) * 100) : 0;
 
   const handleExportJourney = async () => {
     setIsExporting(true);
@@ -345,19 +352,28 @@ const Profile = () => {
             <div className="grid grid-cols-2 gap-6 mb-8">
                <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/5 text-center">
                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Total Tests</p>
-                  <p className="text-3xl font-black text-white">{user?.examStats?.passed + user?.examStats?.failed || 0}</p>
+                  <p className="text-3xl font-black text-white">{examsTotal}</p>
                </div>
                <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/5 text-center">
                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Success Rate</p>
                   <p className="text-3xl font-black text-emerald-400">
-                    {user?.examStats?.passed ? Math.round((user.examStats.passed / (user.examStats.passed + user.examStats.failed)) * 100) : 0}%
+                    {examRate}%
                   </p>
                </div>
             </div>
 
             {user?.examHistory?.length > 0 ? (
               <div className="space-y-3">
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-3">Recent Attempts</p>
+                <div className="mb-3 flex items-center justify-between">
+                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Recent Attempts</p>
+                  <button
+                    type="button"
+                    onClick={() => setIsExamHistoryOpen(true)}
+                    className="text-[10px] font-black uppercase tracking-widest text-emerald-400 transition hover:text-emerald-300"
+                  >
+                    {isArabic ? 'كل المحاولات' : 'View all'}
+                  </button>
+                </div>
                 {user.examHistory.slice(-3).reverse().map((exam, i) => (
                    <div key={i} className="flex items-center justify-between p-4 bg-white/[0.02] rounded-xl border border-white/5">
                       <div className="flex items-center gap-3">
@@ -374,6 +390,13 @@ const Profile = () => {
             ) : (
                 <div className="text-center py-4">
                    <p dir="ltr" className="text-xs font-bold text-slate-500">No exams taken yet. Test your stability on the Progress page!</p>
+                   <button
+                     type="button"
+                     onClick={() => setIsExamHistoryOpen(true)}
+                     className="mt-4 text-[10px] font-black uppercase tracking-widest text-emerald-400 transition hover:text-emerald-300"
+                   >
+                     {isArabic ? 'سجل الاختبارات' : 'Exam history'}
+                   </button>
                 </div>
             )}
           </div>
@@ -440,6 +463,14 @@ const Profile = () => {
         </div>
 
       </div>
+
+      <ExamHistoryModal
+        isOpen={isExamHistoryOpen}
+        onClose={() => setIsExamHistoryOpen(false)}
+        examHistory={user?.examHistory || []}
+        examStats={user?.examStats || {}}
+        isArabic={isArabic}
+      />
     </div>
   );
 };

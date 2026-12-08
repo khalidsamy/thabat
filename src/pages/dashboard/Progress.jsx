@@ -14,6 +14,8 @@ import { useState } from 'react';
 import { generateProgressReport } from '../../utils/ReportGenerator';
 import { useToast } from '../../context/ToastContext';
 import MasteryHeatmap from '../../components/MasteryHeatmap';
+import { generateShareCard } from '../../utils/ShareCard';
+import { Share2 } from 'lucide-react';
 
 const Progress = (props) => {
   const { t, i18n } = useTranslation();
@@ -28,6 +30,27 @@ const Progress = (props) => {
 
   const { showSuccess, showError } = useToast();
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
+
+  const handleShareCard = async () => {
+    setIsSharing(true);
+    try {
+      const result = await generateShareCard({
+        user,
+        progress,
+        isArabic: i18n.language === 'ar',
+        locale: i18n.language === 'ar' ? 'ar-EG' : 'en-GB',
+      });
+      if (result === 'downloaded') {
+        showSuccess(i18n.language === 'ar' ? 'تم حفظ البطاقة في جهازك' : 'Your card was saved');
+      }
+    } catch (e) {
+      console.error(e);
+      showError(i18n.language === 'ar' ? 'تعذّر إنشاء البطاقة' : 'Could not create the card');
+    } finally {
+      setIsSharing(false);
+    }
+  };
   
   const handleDownloadReport = async () => {
     setIsGenerating(true);
@@ -58,6 +81,24 @@ const Progress = (props) => {
             <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{t('dashboard.stats_overview') || (isArabic ? 'نظرة العامة' : 'Stats Overview')}</h1>
             <p className="text-sm font-bold text-slate-400 mt-1">{isArabic ? 'تتبع تقدمك في حفظ ومراجعة القرآن الكريم' : 'Track your Hifz & Revision journey patterns'}</p>
          </div>
+         <div className="flex flex-col gap-3 sm:flex-row">
+         <button
+            type="button"
+            onClick={handleShareCard}
+            disabled={isSharing}
+            className={`flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all active:scale-95 ${
+              isSharing
+                ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
+                : 'bg-white/5 text-white border border-white/10 hover:bg-white/10'
+            }`}
+         >
+            {isSharing ? (
+               <div className="h-4 w-4 border-2 border-slate-600 border-t-emerald-500 rounded-full animate-spin" />
+            ) : (
+               <Share2 className="h-4 w-4" />
+            )}
+            {isSharing ? (isArabic ? 'جاري الإنشاء...' : 'Creating...') : (isArabic ? 'بطاقة التقدم' : 'Share Card')}
+         </button>
          <button
             onClick={handleDownloadReport}
             disabled={isGenerating}
@@ -74,6 +115,7 @@ const Progress = (props) => {
             )}
             {isGenerating ? (isArabic ? 'جاري الاستخراج...' : 'Generating...') : (isArabic ? 'تحميل التقرير' : 'Download Report')}
          </button>
+         </div>
       </motion.div>
       {/* Mastery Heatmap - Priority 1 Visualization */}
       <MasteryHeatmap user={user} progress={progress} itemVariants={itemVariants} />
