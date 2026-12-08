@@ -121,8 +121,8 @@ const SetupWizard = ({ user, onComplete }) => {
                 <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
                   <Compass className="h-8 w-8 text-emerald-500" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">ما هو مقدار حفظك الحالي؟</h2>
-                <p className="text-sm text-slate-400 font-medium">أخبرنا بمدى إنجازك في حفظ القرآن الكريم حتى نتمكن من بناء خطتك.</p>
+                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">ما هو مقدار حفظك الحالي؟</h2>
+                <p className="text-sm text-[var(--theme-text-muted)] font-medium">أخبرنا بمدى إنجازك في حفظ القرآن الكريم حتى نتمكن من بناء خطتك.</p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -138,10 +138,10 @@ const SetupWizard = ({ user, onComplete }) => {
                     className={`text-right p-6 rounded-3xl border-2 transition-all active:scale-[0.98] ${
                       formData?.hifzStatus?.juzCount === opt.val 
                         ? 'border-emerald-500 bg-emerald-500/10 shadow-xl shadow-emerald-500/10' 
-                        : 'border-white/5 bg-white/5 hover:bg-white/10'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
                     }`}
                   >
-                    <p className="font-black text-white">{opt.label}</p>
+                    <p className="font-black text-foreground">{opt.label}</p>
                     <p className="text-xs text-slate-500 mt-1 font-bold">{opt.desc}</p>
                   </button>
                 ))}
@@ -162,8 +162,8 @@ const SetupWizard = ({ user, onComplete }) => {
                 <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
                   <ListRestart className="h-8 w-8 text-emerald-500" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">ما هو مسار حفظك المفضل؟</h2>
-                <p className="text-sm text-slate-400 font-medium">حدد الاتجاه الذي تتبعه في حفظك الجديد.</p>
+                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">ما هو مسار حفظك المفضل؟</h2>
+                <p className="text-sm text-[var(--theme-text-muted)] font-medium">حدد الاتجاه الذي تتبعه في حفظك الجديد.</p>
               </div>
 
               <div className="space-y-4">
@@ -177,14 +177,14 @@ const SetupWizard = ({ user, onComplete }) => {
                     className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-right ${
                       formData?.hifzDirection === id 
                         ? 'border-emerald-500 bg-emerald-500/10' 
-                        : 'border-white/5 bg-white/5 hover:bg-white/10'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[var(--theme-surface-muted)] rounded-2xl flex items-center justify-center">
                       <Icon className={`h-6 w-6 ${formData?.hifzDirection === id ? 'text-emerald-500' : 'text-slate-500'}`} />
                     </div>
                     <div>
-                      <p className="font-black text-white">{label}</p>
+                      <p className="font-black text-foreground">{label}</p>
                       <p className="text-sm text-slate-500 font-medium">{desc}</p>
                     </div>
                   </button>
@@ -206,8 +206,8 @@ const SetupWizard = ({ user, onComplete }) => {
                 <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
                   <Target className="h-8 w-8 text-emerald-500" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">ما هو هدفك الأساسي؟</h2>
-                <p className="text-sm text-slate-400 font-medium">اختر التركيز الرئيسي لجدولك في هذه المرحلة.</p>
+                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">ما هو هدفك الأساسي؟</h2>
+                <p className="text-sm text-[var(--theme-text-muted)] font-medium">اختر التركيز الرئيسي لجدولك في هذه المرحلة.</p>
               </div>
 
               <div className="space-y-4">
@@ -221,14 +221,14 @@ const SetupWizard = ({ user, onComplete }) => {
                     className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-right ${
                       formData?.currentGoal === id 
                         ? 'border-emerald-500 bg-emerald-500/10' 
-                        : 'border-white/5 bg-white/5 hover:bg-white/10'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-white/5 rounded-2xl flex items-center justify-center">
+                    <div className="w-12 h-12 bg-[var(--theme-surface-muted)] rounded-2xl flex items-center justify-center">
                       <Icon className={`h-6 w-6 ${formData?.currentGoal === id ? 'text-emerald-500' : 'text-slate-500'}`} />
                     </div>
                     <div>
-                      <p className="font-black text-white">{label}</p>
+                      <p className="font-black text-foreground">{label}</p>
                       <p className="text-sm text-slate-500 font-medium">{desc}</p>
                     </div>
                   </button>
@@ -250,8 +250,8 @@ const SetupWizard = ({ user, onComplete }) => {
                 <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
                   <Flame className="h-8 w-8 text-emerald-500" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white leading-tight">حدد وتيرة إنجازك</h2>
-                <p className="text-sm text-slate-400 font-medium">ما هو مقدار الورد الذي يمكنك الالتزام به يومياً في (المراجعة)؟</p>
+                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">حدد وتيرة إنجازك</h2>
+                <p className="text-sm text-[var(--theme-text-muted)] font-medium">ما هو مقدار الورد الذي يمكنك الالتزام به يومياً في (المراجعة)؟</p>
               </div>
 
               <div className="space-y-6">
@@ -260,7 +260,7 @@ const SetupWizard = ({ user, onComplete }) => {
                   <select 
                     value={formData?.revisionIntensity || 'HIZB'}
                     onChange={(e) => setFormData(d => ({ ...d, revisionIntensity: e.target.value }))}
-                    className="w-full bg-white/5 border-2 border-white/5 rounded-2xl p-5 text-white font-bold outline-none focus:border-emerald-500 transition-all cursor-pointer appearance-none"
+                    className="w-full bg-[var(--theme-surface-muted)] border-2 border-[var(--theme-border)] rounded-2xl p-5 text-foreground font-bold outline-none focus:border-emerald-500 transition-all cursor-pointer appearance-none"
                   >
                     <option value="HIZB" className="bg-slate-900">1 حزب / يوم (متوازن)</option>
                     <option value="1_JUZ" className="bg-slate-900">1 جزء / يوم (قوي)</option>
@@ -286,26 +286,26 @@ const SetupWizard = ({ user, onComplete }) => {
                 <div className="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald-500/20">
                   <Trophy className="h-10 w-10 text-emerald-500" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-white">الاستمرارية سر النجاح</h2>
-                <p className="text-sm text-slate-400 leading-relaxed font-medium">
+                <h2 className="text-2xl sm:text-3xl font-black text-foreground">الاستمرارية سر النجاح</h2>
+                <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed font-medium">
                   "أحب الأعمال إلى الله أدومها وإن قل."
                 </p>
               </div>
 
-              <div className="surface-inset p-8 rounded-[2rem] text-right border border-white/5 bg-white/[0.02]">
+              <div className="surface-inset p-8 rounded-[2rem] text-right border border-[var(--theme-border)] bg-white/[0.02]">
                 <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500/80 mb-6">ملخص خطتك الأولية</p>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
                     <Check className="h-5 w-5 text-emerald-500" />
-                    <span className="text-white font-bold">المحفوظ الحالي: {formData?.hifzStatus?.juzCount || 0} جزء.</span>
+                    <span className="text-foreground font-bold">المحفوظ الحالي: {formData?.hifzStatus?.juzCount || 0} جزء.</span>
                   </div>
                   <div className="flex items-center gap-4">
                     <Check className="h-5 w-5 text-emerald-500" />
-                    <span className="text-white font-bold">المسار: {formData?.hifzDirection === 'START_FROM_BEGINNING' ? 'من البداية' : 'من جزء عم'}.</span>
+                    <span className="text-foreground font-bold">المسار: {formData?.hifzDirection === 'START_FROM_BEGINNING' ? 'من البداية' : 'من جزء عم'}.</span>
                   </div>
                   <div className="flex items-center gap-4">
                     <Check className="h-5 w-5 text-emerald-500" />
-                    <span className="text-white font-bold">التركيز: {formData?.currentGoal === 'MEMORIZING_NEW' ? 'حفظ جديد' : 'تثبيت المراجعة'}.</span>
+                    <span className="text-foreground font-bold">التركيز: {formData?.currentGoal === 'MEMORIZING_NEW' ? 'حفظ جديد' : 'تثبيت المراجعة'}.</span>
                   </div>
                 </div>
               </div>
@@ -318,7 +318,7 @@ const SetupWizard = ({ user, onComplete }) => {
           <button
             onClick={handleNext}
             disabled={isSubmitting || !isStepValid()}
-            className={`flex-[2] py-5 rounded-2xl bg-emerald-500 text-white font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-3 ${isSubmitting || !isStepValid() ? 'opacity-40 grayscale-[0.5] pointer-events-none' : 'hover:bg-emerald-600'}`}
+            className={`flex-[2] py-5 rounded-2xl bg-emerald-500 text-foreground font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-3 ${isSubmitting || !isStepValid() ? 'opacity-40 grayscale-[0.5] pointer-events-none' : 'hover:bg-emerald-600'}`}
           >
             {isSubmitting ? (
               <span className="h-5 w-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -333,7 +333,7 @@ const SetupWizard = ({ user, onComplete }) => {
           {step > 1 && (
             <button
               onClick={handleBack}
-              className="flex-1 py-5 rounded-2xl bg-white/5 text-slate-400 font-black uppercase tracking-[0.2em] hover:bg-white/10 transition-all"
+              className="flex-1 py-5 rounded-2xl bg-[var(--theme-surface-muted)] text-[var(--theme-text-muted)] font-black uppercase tracking-[0.2em] hover:bg-white/10 transition-all"
             >
               رجوع
             </button>

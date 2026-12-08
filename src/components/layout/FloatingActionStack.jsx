@@ -29,7 +29,7 @@ const FloatingActionStack = () => {
 
       {/* Bottom Left Stack (The primary focus of the refactor) */}
       {elements.bottomLeft.length > 0 && (
-        <div className="absolute bottom-6 left-6 flex flex-col-reverse items-center gap-3">
+        <div className="absolute bottom-6 left-6 lg:left-[17.5rem] flex flex-col-reverse items-center gap-3">
           {renderCorner(elements.bottomLeft)}
         </div>
       )}
