@@ -245,10 +245,10 @@ const ErrorLog = () => {
                 { name: 'juzNumber', label: 'Juz #', placeholder: '1–30' },
               ].map(({ name, label, placeholder, required }) => (
                 <div key={name}>
-                  <label htmlFor="errorlog-9811" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                  <label htmlFor={`error-${name}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
                     {label}{required && <span className="text-rose-500 ms-1">*</span>}
                   </label>
-                  <input id="errorlog-9811"
+                  <input id={`error-${name}`}
                     type="number"
                     name={name}
                     value={form[name]}
