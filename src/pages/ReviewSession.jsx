@@ -73,7 +73,13 @@ const ReviewSession = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [reviewed, setReviewed] = useState(0);
+  // Answers are saved to the server one by one, so a reopened session only
+  // contains what is left. Keep today's running count so the end screen still
+  // shows the full total after an interruption.
+  const countKey = `thabat:review-count:${new Date().toISOString().slice(0, 10)}`;
+  const [reviewed, setReviewed] = useState(() => {
+    try { return Number(sessionStorage.getItem(countKey)) || 0; } catch { return 0; }
+  });
   const [sessionComplete, setSessionComplete] = useState(false);
   const [isSliding, setIsSliding] = useState(false);
   const slideTimerRef = useRef(null);
@@ -106,7 +112,11 @@ const ReviewSession = () => {
     setIsSubmitting(true);
     try {
       await api.put(`/errors/${current._id}/review`, { result });
-      setReviewed((n) => n + 1);
+      setReviewed((n) => {
+        const next = n + 1;
+        try { sessionStorage.setItem(countKey, String(next)); } catch { /* ignore */ }
+        return next;
+      });
       setIsSliding(true);
       if (slideTimerRef.current) {
         clearTimeout(slideTimerRef.current);
