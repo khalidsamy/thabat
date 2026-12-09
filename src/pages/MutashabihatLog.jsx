@@ -287,7 +287,7 @@ const MutashabihatLog = () => {
               <GitMerge className="h-7 w-7 text-teal-400" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-foreground tracking-tight">المتشابهات</h1>
+              <h1 className="text-3xl font-black text-foreground tracking-tight">{tr('Mutashabihat', 'المتشابهات')}</h1>
               <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">{tr('Mutashabihat Tracker', 'متتبع المتشابهات')}</p>
             </div>
           </div>

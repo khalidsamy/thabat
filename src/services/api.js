@@ -119,8 +119,8 @@ api.interceptors.response.use(
     error.message =
       error.response?.data?.message ||
       (error.code === 'ECONNABORTED' ? (isArabicUi() ? 'انتهت مهلة الطلب — قد يكون الخادم يستيقظ، حاول مرة أخرى.' : 'Request timed out — server may be waking up, try again.') :
-      !error.response           ? 'Unable to connect to the server. Please check your connection.' :
-                                  'Something went wrong. Please try again later.');
+      !error.response           ? (isArabicUi() ? 'تعذّر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.' : 'Unable to connect to the server. Please check your connection.') :
+                                  (isArabicUi() ? 'حدث خطأ ما. حاول مرة أخرى لاحقًا.' : 'Something went wrong. Please try again later.'));
 
     return Promise.reject(error);
   }

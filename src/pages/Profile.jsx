@@ -224,10 +224,10 @@ const Profile = () => {
           <div className="px-8 py-10 transition-all duration-300">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
               {[
-                { val: 'HIZB', label: 'Balanced (حزب/يوم)', labelAr: 'متوازن (حزب/يوم)', sub: '1/2 Juz Daily', subAr: 'نصف جزء يوميًا', color: 'emerald' },
-                { val: '1_JUZ', label: 'Strong (جزء/يوم)', labelAr: 'قوي (جزء/يوم)', sub: '1 Juz Daily', subAr: 'جزء يوميًا', color: 'blue' },
-                { val: '2_JUZ', label: 'Intensive (جزئين/يوم)', labelAr: 'مكثّف (جزئين/يوم)', sub: '2 Juz Daily', subAr: 'جزءان يوميًا', color: 'amber' },
-                { val: 'RUB_EL_HIZB', label: 'Light (ربع/يوم)', labelAr: 'خفيف (ربع/يوم)', sub: '1/4 Hizb Daily', subAr: 'ربع حزب يوميًا', color: 'slate' }
+                { val: 'HIZB', label: 'Balanced', labelAr: 'متوازن (حزب/يوم)', sub: '1/2 Juz Daily', subAr: 'نصف جزء يوميًا', color: 'emerald' },
+                { val: '1_JUZ', label: 'Strong', labelAr: 'قوي (جزء/يوم)', sub: '1 Juz Daily', subAr: 'جزء يوميًا', color: 'blue' },
+                { val: '2_JUZ', label: 'Intensive', labelAr: 'مكثّف (جزئين/يوم)', sub: '2 Juz Daily', subAr: 'جزءان يوميًا', color: 'amber' },
+                { val: 'RUB_EL_HIZB', label: 'Light', labelAr: 'خفيف (ربع/يوم)', sub: '1/4 Hizb Daily', subAr: 'ربع حزب يوميًا', color: 'slate' }
               ].map((plan) => (
                 <button
                   key={plan.val}

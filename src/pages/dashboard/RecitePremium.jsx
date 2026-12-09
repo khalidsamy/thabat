@@ -111,7 +111,8 @@ const RecitePremium = (props) => {
 
   const filteredSurahs = useMemo(
     () => surahs.filter((surah) =>
-      surah.englishName.toLowerCase().includes(surahSearch.toLowerCase()) ||
+      (surah.englishName || '').toLowerCase().includes(surahSearch.toLowerCase()) ||
+        (surah.name || '').includes(surahSearch) ||
       surah.number.toString().includes(surahSearch)
     ),
     [surahs, surahSearch]
@@ -255,7 +256,7 @@ const RecitePremium = (props) => {
                     <input type="text" value={surahSearch} onChange={e => setSurahSearch(e.target.value)} placeholder={isArabic ? 'ابحث عن سورة...' : 'Search Surah'} className="surface-input h-11 w-full rounded-xl pl-10 pr-3 text-sm outline-none" />
                   </div>
                   <select dir="ltr" aria-label={tr('Select Surah', 'اختر سورة')} value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
-                    {filteredSurahs.map(s => <option key={s.number} value={s.number} dir="ltr">{s.number}. {s.englishName}</option>)}
+                    {filteredSurahs.map(s => <option key={s.number} value={s.number} dir={isArabic ? 'rtl' : 'ltr'}>{s.number}. {isArabic ? (s.name || s.englishName) : s.englishName}</option>)}
                   </select>
                   <div className="grid grid-cols-2 gap-3">
                     <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-slate-500 px-1">{isArabic ? 'من' : 'From'}</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>

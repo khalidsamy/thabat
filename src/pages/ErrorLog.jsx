@@ -224,7 +224,7 @@ const ErrorLog = () => {
             </div>
             <div>
               <h1 className="text-3xl font-black text-foreground tracking-tight leading-none mb-1">
-                كراسة الأخطاء
+                {tr('Error Log', 'كراسة الأخطاء')}
               </h1>
               <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">{tr('Hifz Error Log', 'سجل أخطاء الحفظ')} — {tr('cure your mistakes', 'عالج أخطاءك')}</p>
             </div>
