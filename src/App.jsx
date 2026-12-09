@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { Suspense, lazy } from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ThemeProvider } from './context/ThemeContext';
@@ -15,18 +15,19 @@ import Register from './pages/Register';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/dashboard/Home';
-import Progress from './pages/dashboard/Progress';
-import Recite from './pages/dashboard/RecitePremium';
-import ListeningStation from './pages/dashboard/ListeningStation';
-import Community from './pages/dashboard/CommunityDashboard';
-import Review from './pages/dashboard/Review';
-import Profile from './pages/Profile';
-import ErrorLog from './pages/ErrorLog';
+const Progress = lazy(() => import('./pages/dashboard/Progress'));
+const Recite = lazy(() => import('./pages/dashboard/RecitePremium'));
+const ListeningStation = lazy(() => import('./pages/dashboard/ListeningStation'));
+const Community = lazy(() => import('./pages/dashboard/CommunityDashboard'));
+const Review = lazy(() => import('./pages/dashboard/Review'));
+const Profile = lazy(() => import('./pages/Profile'));
+const ErrorLog = lazy(() => import('./pages/ErrorLog'));
 import ReviewSession from './pages/ReviewSession';
-import MutashabihatLog from './pages/MutashabihatLog';
-import MutashabihatReview from './pages/MutashabihatReview';
-import Settings from './pages/Settings';
-import ChatAssistant from './components/ChatAssistant';
+const MutashabihatLog = lazy(() => import('./pages/MutashabihatLog'));
+const MutashabihatReview = lazy(() => import('./pages/MutashabihatReview'));
+const Settings = lazy(() => import('./pages/Settings'));
+import ErrorBoundary from './components/ErrorBoundary';
+import Splash from './components/Splash';
 import HardRedirect from './components/HardRedirect';
 
 // Auth Guards
@@ -45,7 +46,7 @@ function App() {
             <div className="min-h-screen bg-background">
               <FloatingActionStack />
               <Toast />
-              <ChatAssistant />
+              <RouteBoundary>
               <Routes>
               {/* Global Root Transition Logic */}
                 <Route path="/" element={<RootRedirect />} />
@@ -95,6 +96,7 @@ function App() {
 
                 <Route path="*" element={<Navigate to="/dashboard" replace />} />
               </Routes>
+              </RouteBoundary>
             </div>
           </Router>
         </AuthProvider>
@@ -104,9 +106,15 @@ function App() {
 );
 }
 
+// Resets the boundary on navigation so one failed screen does not stick.
+function RouteBoundary({ children }) {
+  const { pathname } = useLocation();
+  return <ErrorBoundary key={pathname}>{children}</ErrorBoundary>;
+}
+
 function RootRedirect() {
   const { token, loading } = useContext(AuthContext);
-  if (loading) return null; // Avoid flickering during bootstrap
+  if (loading) return <Splash />;
   return token ? <HardRedirect to="/dashboard" /> : <HardRedirect to="/login" />;
 }
 
