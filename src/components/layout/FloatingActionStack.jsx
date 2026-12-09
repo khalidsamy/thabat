@@ -29,7 +29,7 @@ const FloatingActionStack = () => {
 
       {/* Bottom Center Stack: toasts, away from page headings */}
       {elements.bottomCenter.length > 0 && (
-        <div className="absolute bottom-24 inset-x-4 flex flex-col items-center gap-3">
+        <div className="absolute bottom-40 inset-x-4 flex flex-col items-center gap-3">
           {renderCorner(elements.bottomCenter)}
         </div>
       )}
