@@ -157,12 +157,12 @@ const VoiceChecker = ({
             ) : isActive ? (
               <>
                 <MicOff className="h-8 w-8 text-white" />
-                <span className="text-[8px] font-bold uppercase tracking-widest mt-1 text-white/80">Stop</span>
+                <span className="text-[8px] font-bold uppercase tracking-widest mt-1 text-white/80">{tr('Stop', 'إيقاف')}</span>
               </>
             ) : (
               <>
                 <Mic className="h-8 w-8 text-white" />
-                <span className="text-[8px] font-bold uppercase tracking-widest mt-1 text-white/80">Start</span>
+                <span className="text-[8px] font-bold uppercase tracking-widest mt-1 text-white/80">{tr('Start', 'ابدأ')}</span>
               </>
             )}
           </motion.button>
