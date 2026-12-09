@@ -1,85 +1,93 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { Star, Mountain, Gem, Flame, Crown } from 'lucide-react';
 import { MILESTONES } from '../utils/rankManager';
 import { useTr } from '../i18n/tr';
+
+// One line icon per milestone, drawn from the icon set the rest of the app uses,
+// so a badge looks the same on every phone instead of borrowing the platform emoji.
+const BADGE_ICONS = {
+  juz_30: Star,
+  al_baqarah: Mountain,
+  juz_10: Gem,
+  juz_20: Flame,
+  full_quran: Crown,
+};
+
+// Short labels so five badges fit across a 390px phone without truncation.
+const BADGE_LABELS = {
+  juz_30: ['Juz 30', 'الجزء ٣٠'],
+  al_baqarah: ['Al-Baqarah', 'البقرة'],
+  juz_10: ['10 juz', '١٠ أجزاء'],
+  juz_20: ['20 juz', '٢٠ جزءًا'],
+  full_quran: ['The crown', 'الختم'],
+};
 
 const AchievementBadges = ({ pages = 0 }) => {
   const tr = useTr();
   const { t } = useTranslation();
+  const unlocked = MILESTONES.filter((m) => pages >= m.pages).length;
+
   return (
-    <div className="bg-card/40 border border-[color:var(--theme-border)] rounded-3xl p-8 shadow-xl shadow-black/40 transition-all duration-300">
-      <div className="flex items-center justify-between mb-8">
-        <h3 className="text-xl font-black text-foreground uppercase tracking-tight">
-          {t('achievements.title')}
-        </h3>
-        <p className="text-[10px] font-black text-slate-500 bg-[color:var(--theme-surface-muted)] px-4 py-2 rounded-full border border-[color:var(--theme-border)] uppercase tracking-widest">
-          {MILESTONES.filter(m => pages >= m.pages).length} / {MILESTONES.length} {t('achievements.unlocked')}
-        </p>
+    <section className="rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface)] p-4">
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="text-base font-bold text-foreground">{t('achievements.title')}</h3>
+        <span className="rounded-full border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] px-2.5 py-1 text-[11px] font-semibold text-[color:var(--theme-text-muted)]">
+          {unlocked} / {MILESTONES.length} {t('achievements.unlocked')}
+        </span>
       </div>
 
-      <div className="flex gap-6 overflow-x-auto pb-4 hide-scrollbar snap-x snap-mandatory">
+      <div className="grid grid-cols-5 gap-1.5">
         {MILESTONES.map((milestone) => {
           const isUnlocked = pages >= milestone.pages;
-          
+          const Icon = BADGE_ICONS[milestone.id] || Star;
+          const pct = Math.min(Math.round((pages / milestone.pages) * 100), 100);
+
           return (
             <motion.div
               key={milestone.id}
-              whileHover={{ scale: 1.05, y: -5 }}
-              whileTap={{ scale: 0.95 }}
-              className={`flex-shrink-0 w-44 snap-start p-6 rounded-3xl border transition-all duration-500 relative group ${
-                isUnlocked 
-                  ? 'bg-gradient-to-br from-slate-800 to-slate-900 border-amber-500/10 shadow-xl shadow-amber-500/5' 
-                  : 'bg-[color:var(--theme-surface-muted)] border-transparent opacity-50'
+              whileTap={{ scale: 0.97 }}
+              className={`min-w-0 overflow-hidden rounded-xl border px-1 py-2 text-center ${
+                isUnlocked
+                  ? 'border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-muted)]'
+                  : 'border-[color:var(--theme-border)] bg-transparent'
               }`}
             >
-              {isUnlocked && (
-                <motion.div 
-                  initial={{ x: '-100%', skewX: -20 }}
-                  animate={{ x: '200%' }}
-                  transition={{ duration: 3, repeat: Infinity, ease: 'linear', repeatDelay: 2 }}
-                  className="absolute inset-0 w-1/4 h-full bg-gradient-to-r from-transparent via-white/5 to-transparent z-10 pointer-events-none"
-                />
-              )}
-
-              <div className="flex flex-col items-center text-center gap-4 relative z-20">
-                <div className={`w-16 h-16 rounded-2xl flex items-center justify-center text-4xl shadow-inner ${
-                  isUnlocked 
-                    ? 'bg-amber-900/30' 
-                    : 'bg-slate-800 grayscale'
-                }`}>
-                  {milestone.icon}
-                </div>
-                <div>
-                  <h4 className={`text-sm font-bold truncate px-2 ${
-                    isUnlocked ? 'text-foreground' : 'text-slate-500'
-                  }`}>
-                    {tr(milestone.titleEn, milestone.title)}
-                  </h4>
-                  <p className="text-[10px] font-black text-amber-400 uppercase tracking-widest mt-1">
-                    {tr(milestone.surah, milestone.surahAr)}
-                  </p>
-                </div>
-                
-                {!isUnlocked && (
-                    <div className="w-full mt-2">
-                        <div className="flex justify-between text-[8px] mb-1 font-bold text-slate-500">
-                            <span>{t('achievements.progress')}</span>
-                            <span>{Math.round((pages / milestone.pages) * 100)}%</span>
-                        </div>
-                        <div className="h-1 w-full bg-slate-800 rounded-full overflow-hidden">
-                            <div 
-                                className="h-full bg-slate-500 transition-all duration-1000"
-                                style={{ width: `${Math.min((pages / milestone.pages) * 100, 100)}%` }}
-                             />
-                        </div>
-                    </div>
-                )}
+              <div
+                className={`mx-auto flex h-9 w-9 items-center justify-center rounded-lg ${
+                  isUnlocked
+                    ? 'bg-[color:var(--theme-accent-soft)] text-[color:var(--theme-accent)]'
+                    : 'bg-[color:var(--theme-surface-muted)] text-[color:var(--theme-text-muted)]'
+                }`}
+              >
+                <Icon className="h-4 w-4" strokeWidth={1.75} />
               </div>
+              <p
+                className={`mt-1.5 h-[22px] overflow-hidden text-[9px] font-semibold leading-[1.15] ${
+                  isUnlocked ? 'text-foreground' : 'text-[color:var(--theme-text-muted)]'
+                }`}
+              >
+                {BADGE_LABELS[milestone.id]
+                  ? tr(BADGE_LABELS[milestone.id][0], BADGE_LABELS[milestone.id][1])
+                  : tr(milestone.titleEn, milestone.title)}
+              </p>
+              {isUnlocked ? (
+                <p className="mt-1 text-[8px] font-semibold uppercase text-[color:var(--theme-accent)]">
+                  {t('achievements.unlocked')}
+                </p>
+              ) : (
+                <div className="mt-1.5 h-[3px] w-full overflow-hidden rounded-full bg-[color:var(--theme-border)]">
+                  <div
+                    className="h-full rounded-full bg-[color:var(--theme-accent)]"
+                    style={{ width: `${pct}%` }}
+                  />
+                </div>
+              )}
             </motion.div>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 };
 

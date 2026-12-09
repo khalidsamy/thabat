@@ -7,42 +7,36 @@ const StatCard = ({ title, value, icon, subtitle, className = "", variant = "gri
 
   return (
     <motion.div
-      whileHover={{
-        scale: 1.02,
-        backgroundColor: "rgba(30, 48, 80, 0.5)",
-        transition: { duration: 0.2 }
-      }}
-      className={`relative group overflow-hidden transition-all duration-300 inner-glow premium-shadow ${
+      whileTap={{ scale: 0.99 }}
+      className={`relative overflow-hidden border border-[color:var(--theme-border)] bg-[color:var(--theme-surface)] transition-colors ${
         isList
-          ? 'bg-[color:var(--theme-surface-muted)] rounded-xl p-4 flex items-center gap-4 border border-[color:var(--theme-border)]'
-          : 'bg-card/40 rounded-3xl p-6 flex flex-col justify-between border border-[color:var(--theme-border)]'
+          ? 'flex items-center gap-3 rounded-xl p-3'
+          : 'flex flex-col justify-between rounded-2xl p-4'
       } ${className}`}
     >
-      <div className={`flex items-center justify-center shrink-0 transition-all duration-300 ${
-        isList
-          ? 'w-12 h-12 bg-emerald-500/10 rounded-2xl text-emerald-400 group-hover:bg-emerald-500/20'
-          : 'p-3 bg-emerald-500/10 rounded-xl text-emerald-400 border border-emerald-500/20 mb-4 group-hover:shadow-[0_0_20px_rgba(52,211,153,0.2)]'
+      <div className={`flex shrink-0 items-center justify-center rounded-lg bg-[color:var(--theme-accent-soft)] text-[color:var(--theme-accent)] ${
+        isList ? 'h-9 w-9' : 'mb-3 h-9 w-9'
       }`}>
-        {icon && React.cloneElement(icon, { className: isList ? "h-5 w-5" : "h-6 w-6 stroke-[2.5]" })}
+        {icon && React.cloneElement(icon, { className: isList ? 'h-4 w-4' : 'h-4 w-4' })}
       </div>
 
-      <div className={`flex-1 ${isList ? 'flex items-center justify-between' : 'flex flex-col'}`}>
-        <div>
-          <h3 className={`font-black uppercase tracking-[0.3em] transition-colors ${
-            isList ? 'text-[9px] text-slate-500 mb-0.5' : 'text-[10px] text-emerald-500/80 mb-2'
+      <div className={`flex-1 ${isList ? 'flex items-center justify-between gap-2' : 'flex flex-col'}`}>
+        <div className="min-w-0">
+          <h3 className={`font-semibold text-[color:var(--theme-text-muted)] ${
+            isList ? 'mb-0.5 text-[10px]' : 'mb-1 text-[11px]'
           }`}>
             {title}
           </h3>
-          <p className={`${isList ? 'text-lg' : 'text-3xl'} font-black text-white leading-tight`}>
+          <p className={`${isList ? 'text-base' : 'text-2xl'} font-bold leading-tight text-foreground`}>
             {value !== undefined ? value : '--'}
           </p>
         </div>
 
         {isList ? (
-          <ChevronRight className="h-5 w-5 text-slate-700 group-hover:text-emerald-500 transition-colors" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-[color:var(--theme-text-muted)]" />
         ) : (
           subtitle && (
-            <p className="text-xs font-semibold text-slate-400/70 border-t border-[color:var(--theme-border)] pt-3 mt-4">
+            <p className="mt-3 border-t border-[color:var(--theme-border)] pt-2 text-[11px] text-[color:var(--theme-text-muted)]">
               {subtitle}
             </p>
           )
