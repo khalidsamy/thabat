@@ -2,9 +2,11 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Heart, Star, Trophy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { useTr } from '../i18n/tr';
 
 const DailyMotivationCard = ({ dailyVerse, itemVariants }) => {
   const { t, i18n } = useTranslation();
+  const tr = useTr();
 
   const fallbackArabic = i18n.language === 'ar' ? '«وَقُل رَّبِّ زِدْنِي عِلْمًا»' : '«And say, My Lord, increase me in knowledge»';
   const fallbackEnglish = i18n.language === 'ar' ? '«And say, My Lord, increase me in knowledge»' : 'And say, My Lord, increase me in knowledge';
@@ -41,7 +43,7 @@ const DailyMotivationCard = ({ dailyVerse, itemVariants }) => {
           </p>
           <div className="flex flex-col items-center sm:items-end gap-2">
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-500/80" dir="rtl">
-              — {dailyVerse?.reference || 'Taha: 114'}
+              — {dailyVerse?.reference || tr('Taha: 114', 'طه: ١١٤')}
             </p>
             <p className="text-sm sm:text-base font-medium italic leading-relaxed max-w-xl text-center sm:text-right text-[color:var(--theme-text-soft)]">
               {dailyVerse?.english || fallbackEnglish}
@@ -54,7 +56,7 @@ const DailyMotivationCard = ({ dailyVerse, itemVariants }) => {
           <div className="flex items-center justify-between sm:justify-start gap-4 sm:gap-6">
             <div className="flex flex-col max-sm:items-center">
               <span className="text-[9px] font-black uppercase tracking-widest mb-3 px-1 text-[color:var(--theme-text-muted)]">
-                {t('dashboard.spiritual_status') || 'Spiritual Status'}
+                {t('dashboard.spiritual_status') || tr('Spiritual Status', 'الحالة الإيمانية')}
               </span>
               <div className="flex items-center gap-3">
                 {[

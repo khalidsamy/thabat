@@ -2,6 +2,7 @@ import React from 'react';
 import { AreaChart, Area, ResponsiveContainer } from 'recharts';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useTr } from '../i18n/tr';
 
 const FALLBACK_DATA = [
   { value: 10 }, { value: 25 }, { value: 15 },
@@ -10,6 +11,7 @@ const FALLBACK_DATA = [
 
 const ReviewPacerCard = ({ data = [], itemVariants }) => {
   const { t } = useTranslation();
+  const tr = useTr();
   const chartData = data.length > 0 ? data : FALLBACK_DATA;
 
   return (
@@ -45,9 +47,9 @@ const ReviewPacerCard = ({ data = [], itemVariants }) => {
         <div className="flex items-center justify-between mt-auto pt-4">
           <div className="flex items-center gap-2">
             <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse" />
-            <span className="text-xs font-bold text-[color:var(--theme-text-muted)]">Live Pacer</span>
+            <span className="text-xs font-bold text-[color:var(--theme-text-muted)]">{tr('Live Pacer', 'وتيرة المراجعة')}</span>
           </div>
-          <span className="text-sm font-black text-foreground">30-min pacer</span>
+          <span className="text-sm font-black text-foreground">{tr('30-min pacer', 'وتيرة ٣٠ دقيقة')}</span>
         </div>
       </div>
     </motion.div>

@@ -1,9 +1,11 @@
 import { Sparkles } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { getStreakMood } from '../utils/streakMoods';
+import { useTr } from '../i18n/tr';
 
 const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday = true, history = [], onVisualize }) => {
   const { t, i18n } = useTranslation();
+  const tr = useTr();
   const mood = getStreakMood(streak, isCompletedToday, wasActiveYesterday);
 
   // Localization for mood labels
@@ -65,7 +67,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
                 <button 
                     onClick={onVisualize}
                     className="p-3 bg-slate-800 text-white rounded-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-xl shadow-black/5 border border-white/10 active:scale-95 group/btn"
-                    title="Visualize Surah"
+                    title={tr('Visualize Surah', 'تصوّر السورة')}
                 >
                     <Sparkles className="h-5 w-5 group-hover/btn:animate-spin" />
                 </button>
@@ -79,7 +81,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
                 onClick={onVisualize}
                 className="w-full bg-slate-900 border border-white/10 text-white font-black py-4 rounded-3xl shadow-xl shadow-black/20 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 active:scale-95"
             >
-                <span>{t('dashboard.visualize') || 'Visualize'}</span>
+                <span>{t('dashboard.visualize') || tr('Visualize', 'تصوّر')}</span>
             </button>
         </div>
       </div>

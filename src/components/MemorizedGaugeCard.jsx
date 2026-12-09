@@ -1,9 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
+import { useTr } from '../i18n/tr';
 
 const MemorizedGaugeCard = ({ percentage, itemVariants }) => {
   const { t } = useTranslation();
+  const tr = useTr();
   const radius = 60;
   const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
@@ -16,7 +18,7 @@ const MemorizedGaugeCard = ({ percentage, itemVariants }) => {
       <div className="glass-card rounded-3xl p-8 h-full min-h-[320px] flex flex-col justify-between transition-all duration-300 hover:shadow-emerald-500/10 inner-glow">
         <div className="flex flex-col">
           <span className="text-[10px] font-black text-emerald-500/40 uppercase tracking-[0.4em] mb-2 px-1">
-            {t('dashboard.total_memorized_label') || 'Hifz Progress'}
+            {t('dashboard.total_memorized_label') || tr('Hifz Progress', 'تقدم الحفظ')}
           </span>
         </div>
 
@@ -56,7 +58,7 @@ const MemorizedGaugeCard = ({ percentage, itemVariants }) => {
           <div className="absolute flex flex-col items-center z-20">
             <span className="text-5xl font-black text-foreground tracking-tighter">{percentage}%</span>
             <span className="text-[9px] font-black text-emerald-500/60 uppercase tracking-[0.2em] mt-1">
-               {t('dashboard.memorized') || 'Memorized'}
+               {t('dashboard.memorized') || tr('Memorized', 'المحفوظ')}
             </span>
           </div>
         </div>
@@ -64,7 +66,7 @@ const MemorizedGaugeCard = ({ percentage, itemVariants }) => {
         <div className="flex items-center justify-center mt-2 group-hover:scale-110 transition-transform">
             <div className="py-2 px-6 bg-emerald-500/10 rounded-full border border-emerald-500/20 shadow-[0_0_15px_rgba(16,185,129,0.1)]">
                 <span className="text-[10px] font-black text-emerald-400 uppercase tracking-widest leading-none">
-                  {percentage === 100 ? 'Khatm Complete' : 'Mission Active'}
+                  {percentage === 100 ? tr('Khatm Complete', 'ختمة مكتملة') : tr('Mission Active', 'المهمة جارية')}
                 </span>
             </div>
         </div>

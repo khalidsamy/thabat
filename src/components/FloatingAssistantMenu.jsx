@@ -7,6 +7,7 @@ import {
   Home, TrendingUp, Mic, Headphones, MessageCircle,
   BookOpen, BookMarked, UserCircle, Plus, X, GitMerge,
 } from 'lucide-react';
+import { useTr } from '../i18n/tr';
 
 const NAV_ITEMS = [
   { path: '/dashboard',                icon: Home,          label: 'الرئيسية',     exact: true },
@@ -22,6 +23,7 @@ const NAV_ITEMS = [
 
 const FloatingAssistantMenu = () => {
   const { i18n } = useTranslation();
+  const tr = useTr();
   const [isOpen, setIsOpen] = useState(false);
   const close = useCallback(() => setIsOpen(false), []);
   const isRtl = i18n.language === 'ar';
@@ -75,7 +77,7 @@ const FloatingAssistantMenu = () => {
         whileHover={{ scale: 1.07 }}
         whileTap={{ scale: 0.88 }}
         onClick={() => setIsOpen(v => !v)}
-        aria-label={isOpen ? 'Close navigation' : 'Open navigation'}
+        aria-label={isOpen ? tr('Close navigation', 'إغلاق القائمة') : tr('Open navigation', 'فتح القائمة')}
         aria-expanded={isOpen}
         className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-full border border-[color:var(--theme-border-strong)]"
         style={{

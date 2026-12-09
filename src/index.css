@@ -292,3 +292,10 @@
     color: #f8fafc;
   }
 }
+
+/* Arabic is a connected script: letter-spacing breaks the joins, and
+   uppercase has no meaning. Neutralise both whenever the UI is Arabic. */
+html[lang="ar"] * {
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}

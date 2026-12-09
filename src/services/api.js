@@ -18,7 +18,7 @@ const hideWakeNotice = () => {
 
 const isArabicUi = () => {
   try {
-    const stored = localStorage.getItem('i18nextLng') || document.documentElement.lang || 'ar';
+    const stored = localStorage.getItem('thabat_lang') || document.documentElement.lang || 'ar';
     return String(stored).toLowerCase().startsWith('ar');
   } catch {
     return true;

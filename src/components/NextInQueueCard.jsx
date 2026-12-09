@@ -2,8 +2,10 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Play, Lock, CheckCircle2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTr } from '../i18n/tr';
 
 const NextInQueueCard = ({ queue, isLocked, isCompleted, itemVariants }) => {
+  const tr = useTr();
   if (!queue && !isCompleted) return null;
 
   return (
@@ -29,12 +31,12 @@ const NextInQueueCard = ({ queue, isLocked, isCompleted, itemVariants }) => {
               {queue && !isCompleted && (
                 <p className="mt-2 text-sm font-bold text-[color:var(--theme-text-muted)] flex items-center gap-2">
                   <span className="text-foreground">{queue.planLabel}:</span>
-                  <span>Juz {Math.ceil(queue.startPage / 20)} • Pages {queue.startPage}-{queue.endPage}</span>
+                  <span>{tr('Juz', 'الجزء')} {Math.ceil(queue.startPage / 20)} • {tr('Pages', 'الصفحات')} {queue.startPage}-{queue.endPage}</span>
                 </p>
               )}
               {isCompleted && (
                 <p className="mt-2 text-sm font-bold text-emerald-500/80">
-                  You have completed your revision for today. The gate is open!
+                  {tr('You have completed your revision for today. The gate is open!', 'أتممت مراجعة اليوم. البوابة مفتوحة!')}
                 </p>
               )}
             </div>

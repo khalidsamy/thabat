@@ -3,9 +3,11 @@ import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 import { Sparkles, PlayCircle, Lock } from 'lucide-react';
+import { useTr } from '../i18n/tr';
 
 const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
   const { t } = useTranslation();
+  const tr = useTr();
   const navigate = useNavigate();
   const percentage = progress || 0;
 
@@ -22,10 +24,10 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
         {/* Header: Title */}
         <div className="relative">
             <span className="text-[10px] font-black uppercase tracking-[0.4em] mb-2 block text-[color:var(--theme-text-muted)]">
-              {t('dashboard.current_target_surah') || 'CURRENT TARGET SURAH'}
+              {t('dashboard.current_target_surah') || tr('CURRENT TARGET SURAH', 'السورة المستهدفة حاليًا')}
             </span>
           <h2 className="text-4xl lg:text-5xl font-black text-foreground tracking-tighter drop-shadow-sm break-words leading-tight" dir="rtl">
-            {surahName || 'Al-Baqarah'}
+            {surahName || tr('Al-Baqarah', 'البقرة')}
           </h2>
           <div className="flex items-center gap-2 mt-4">
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-[color:var(--theme-text-muted)]">
@@ -33,7 +35,7 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
             </p>
             {isLocked && (
                 <span className="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-amber-500/12 text-amber-500 text-[9px] font-black uppercase tracking-widest border border-amber-500/20">
-                    <Lock className="h-2.5 w-2.5" /> Locked
+                    <Lock className="h-2.5 w-2.5" /> {tr('Locked', 'مقفل')}
                 </span>
             )}
           </div>
@@ -53,12 +55,12 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
                 {isLocked ? (
                     <>
                         <Lock className="h-5 w-5 text-amber-500/40" />
-                        <span>Revision Required</span>
+                        <span>{tr('Revision Required', 'المراجعة مطلوبة')}</span>
                     </>
                 ) : (
                     <>
                         <PlayCircle className="h-5 w-5 text-rose-400 group-hover/btn:scale-110 transition-transform" />
-                        <span>Start Reciting</span>
+                        <span>{tr('Start Reciting', 'ابدأ التسميع')}</span>
                     </>
                 )}
             </button>
@@ -69,7 +71,7 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
           <div className="flex justify-between items-end mb-3">
              <div className="flex flex-col">
                 <span className="text-[9px] font-black uppercase tracking-widest leading-none mb-2 px-1 text-[color:var(--theme-text-muted)]">
-                    Mastery Accuracy
+                    {tr('Mastery Accuracy', 'دقة الإتقان')}
                 </span>
                 <span className="text-2xl font-black text-foreground">{percentage}%</span>
              </div>

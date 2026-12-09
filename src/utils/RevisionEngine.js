@@ -9,14 +9,17 @@ import { toLocalDayKey, dayKeyOfEntry } from './dateKey';
  */
 
 import api from '../services/api';
+import { trNow } from '../i18n/tr';
 import { fetchAyah } from '../services/quranApi';
 
 export const REVISION_PLANS = {
-  JUZ_1: { id: '1_JUZ', label: '1 Juz / Day', pages: 20 },
-  JUZ_2: { id: '2_JUZ', label: '2 Juz / Day', pages: 40 },
-  HIZB:  { id: 'HIZB', label: '1 Hizb / Day', pages: 10 },
-  RUB_EL_HIZB: { id: 'RUB_EL_HIZB', label: '1 Rub\' / Day', pages: 2.5 },
+  JUZ_1: { id: '1_JUZ', label: '1 Juz / Day', labelAr: 'جزء واحد يوميًا', pages: 20 },
+  JUZ_2: { id: '2_JUZ', label: '2 Juz / Day', labelAr: 'جزءان يوميًا', pages: 40 },
+  HIZB:  { id: 'HIZB', label: '1 Hizb / Day', labelAr: 'حزب واحد يوميًا', pages: 10 },
+  RUB_EL_HIZB: { id: 'RUB_EL_HIZB', label: '1 Rub\' / Day', labelAr: 'ربع حزب يوميًا', pages: 2.5 },
 };
+
+export const planLabelOf = (plan) => (plan ? trNow(plan.label, plan.labelAr || plan.label) : '');
 
 /**
  * Calculates the current revision queue based on user progress and plan.
@@ -40,7 +43,7 @@ export const getDailyQueue = async (progress) => {
     startPage,
     endPage,
     totalPages: Math.ceil(plan.pages),
-    planLabel: plan.label
+    planLabel: planLabelOf(plan)
   };
 };
 
@@ -149,19 +152,19 @@ export const getJuzMasteryData = (user, progress) => {
   return Array.from({ length: 30 }, (_, i) => {
     const juzNum = i + 1;
     let level = 0;
-    let status = 'Not started';
+    let status = trNow('Not started', 'لم يبدأ');
 
     // Phase 1: Basic Hifz Status
     if (juzNum <= juzCount) {
       level = 2;
-      status = 'Good Stability';
+      status = trNow('Good Stability', 'ثبات جيد');
     }
 
     // Phase 2: Weak Area Detection (Lower priority than mastery, higher than Hifz)
     const isWeak = weakSurahs.some(s => getJuzForSurah(s.surahName) === juzNum);
     if (isWeak) {
       level = 1;
-      status = 'Needs Stabilization';
+      status = trNow('Needs Stabilization', 'يحتاج إلى تثبيت');
     }
 
     // Phase 3: Qualitative Mastery (From Voice Recitation)
@@ -170,10 +173,10 @@ export const getJuzMasteryData = (user, progress) => {
       const avgScore = juzScores.reduce((a, b) => a + b.score, 0) / juzScores.length;
       if (avgScore >= 95) {
         level = 4;
-        status = 'Mastered (Excellent)';
+        status = trNow('Mastered (Excellent)', 'متقن (ممتاز)');
       } else if (avgScore >= 85) {
         level = 3;
-        status = 'Strong Stability';
+        status = trNow('Strong Stability', 'ثبات قوي');
       }
     }
 

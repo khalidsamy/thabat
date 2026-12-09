@@ -70,10 +70,10 @@ const Navbar = () => {
             <button 
               onClick={toggleLanguage} 
               className="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-xs font-black text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)] transition-all uppercase tracking-widest"
-              aria-label="Toggle Language"
+              aria-label={i18n.language === 'en' ? 'التبديل إلى العربية' : 'Switch to English'}
             >
               <Globe className="h-4 w-4 text-emerald-500" />
-              <span className="hidden sm:inline">{i18n.language === 'en' ? 'Arabic' : 'English'}</span>
+              <span className="hidden sm:inline">{i18n.language === 'en' ? 'العربية' : 'English'}</span>
             </button>
             
             <Link 

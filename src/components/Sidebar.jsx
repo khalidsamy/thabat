@@ -40,11 +40,11 @@ const Sidebar = () => {
     >
       <div className="p-6 flex items-center gap-4 overflow-hidden min-h-[80px]">
         <div className="shrink-0 group-hover:rotate-6 transition-transform">
-           <img src="/ThabatLogo.png" alt="Thabat Logo" className="h-10 w-auto object-contain" />
+           <img src="/ThabatLogo.png" alt="Thabat" className="h-10 w-auto object-contain" />
         </div>
         <div className="hidden lg:flex flex-col opacity-0 lg:opacity-100 transition-opacity duration-300">
            <span className="text-xl font-black text-foreground tracking-tighter uppercase leading-none">Thabat</span>
-           <span className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.2em] mt-1 leading-none">Holy Quran</span>
+           <span className="text-[10px] font-black text-emerald-400 uppercase tracking-[0.2em] mt-1 leading-none">{isArabic ? 'القرآن الكريم' : 'Holy Quran'}</span>
         </div>
       </div>
 

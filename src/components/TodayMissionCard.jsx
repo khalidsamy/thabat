@@ -3,8 +3,10 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck, Zap, ArrowRight } from 'lucide-react';
 import { toLocalDayKey, dayKeyOfEntry } from '../utils/dateKey';
+import { useTr } from '../i18n/tr';
 
 const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
+  const tr = useTr();
   const navigate = useNavigate();
   if (!mission) return null;
 
@@ -35,16 +37,16 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
           <div>
             <div className="flex items-center gap-3 mb-2">
-              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">Today's Mission</span>
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">{tr("Today's Mission", 'مهمة اليوم')}</span>
               <div className="h-px w-12 bg-emerald-500/30"></div>
             </div>
-            <h2 className="text-3xl font-black text-white tracking-tight">Your Spiritual Goals</h2>
+            <h2 className="text-3xl font-black text-white tracking-tight">{tr('Your Spiritual Goals', 'أهدافك الإيمانية')}</h2>
           </div>
           
           <div className="flex items-center gap-6">
             {/* Weekly Streak Dots */}
             <div className="flex flex-col items-center gap-2">
-              <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest leading-none">Weekly Streak</p>
+              <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest leading-none">{tr('Weekly Streak', 'سلسلة الأسبوع')}</p>
               <div className="flex gap-1.5">
                 {last7Days.map((active, i) => (
                   <div 
@@ -59,12 +61,12 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
 
             <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/5">
               <div className="px-4 py-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">Focus</p>
-                <p className="text-sm font-black text-emerald-400 capitalize">{mission.part2?.type.toLowerCase()}</p>
+                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">{tr('Focus', 'التركيز')}</p>
+                <p className="text-sm font-black text-emerald-400 capitalize">{({ new: tr('New hifz', 'حفظ جديد'), review: tr('Review', 'مراجعة'), stability: tr('Stability', 'تثبيت') }[mission.part2?.type.toLowerCase()] || mission.part2?.type)}</p>
               </div>
               <div className="px-4 py-2 hidden sm:block">
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">Level</p>
-                <p className="text-sm font-black text-white">{mission.part1?.tag || 'Balanced'}</p>
+                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">{tr('Level', 'المستوى')}</p>
+                <p className="text-sm font-black text-white">{mission.part1?.tag || tr('Balanced', 'متوازن')}</p>
               </div>
             </div>
           </div>
@@ -110,7 +112,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
                 <span className={`text-[10px] font-black uppercase tracking-[0.15em] ${
                   task.completed ? 'text-emerald-400' : 'text-slate-500'
                 }`}>
-                  {task.completed ? 'Completed' : 'Start Task'}
+                  {task.completed ? tr('Completed', 'مكتملة') : tr('Start Task', 'ابدأ المهمة')}
                 </span>
                 <ArrowRight className={`h-4 w-4 transition-transform ${
                   task.completed ? 'text-emerald-500' : 'text-slate-700 group-hover/task:translate-x-1 group-hover/task:text-emerald-500'
@@ -122,7 +124,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
 
         {!mission.part1 && !mission.part2 && (
           <div className="text-center py-12">
-            <p className="text-slate-500 font-bold">No tasks generated. Complete the setup wizard.</p>
+            <p className="text-slate-500 font-bold">{tr('No tasks generated. Complete the setup wizard.', 'لا توجد مهام بعد. أكمل معالج الإعداد.')}</p>
           </div>
         )}
       </div>

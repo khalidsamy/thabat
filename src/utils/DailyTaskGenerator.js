@@ -3,7 +3,8 @@
  * 📖 MISSION: GENERATE PERSONALIZED DAILY MISSIONS (Sheikh Alaa Hamed)
  */
 
-import { REVISION_PLANS } from './RevisionEngine';
+import { REVISION_PLANS, planLabelOf } from './RevisionEngine';
+import { trNow } from '../i18n/tr';
 import { toLocalDayKey, dayKeyOfEntry } from './dateKey';
 
 export const detectMissedTasks = (progress) => {
@@ -58,9 +59,9 @@ export const generateTodayMission = (user, progress) => {
       const endPage = Math.min(startPage + Math.ceil(dailyPages) - 1, 604);
       
       mission.part1 = {
-        title: mission.isCatchUp ? 'Intensive Review (Catch-up)' : 'Daily Review (الورد القديم)',
-        description: `Pages ${startPage} to ${endPage}`,
-        tag: mission.isCatchUp ? 'Double Wird' : plan.label,
+        title: mission.isCatchUp ? trNow('Intensive Review (Catch-up)', 'مراجعة مكثفة (تعويض)') : trNow('Daily Review (الورد القديم)', 'المراجعة اليومية (الورد القديم)'),
+        description: trNow(`Pages ${startPage} to ${endPage}`, `الصفحات ${startPage} إلى ${endPage}`),
+        tag: mission.isCatchUp ? trNow('Double Wird', 'ورد مضاعف') : planLabelOf(plan),
         completed: progress.revisionCompletedToday,
         type: 'REVIEW',
         id: 'review-task'
@@ -74,18 +75,18 @@ export const generateTodayMission = (user, progress) => {
     const currentPage = progress.currentPage || 1;
     
     mission.part2 = {
-      title: mission.isCatchUp ? 'Double Hifz (Catch-up)' : 'New Hifz (الورد الجديد)',
-      description: `Memorize ${dailyPages} page(s) starting from Page ${currentPage}`,
-      tag: mission.isCatchUp ? 'Enhanced Goal' : `${dailyPages} Page/Day`,
+      title: mission.isCatchUp ? trNow('Double Hifz (Catch-up)', 'حفظ مضاعف (تعويض)') : trNow('New Hifz (الورد الجديد)', 'الحفظ الجديد (الورد الجديد)'),
+      description: trNow(`Memorize ${dailyPages} page(s) starting from Page ${currentPage}`, `احفظ ${dailyPages} صفحة بدءًا من الصفحة ${currentPage}`),
+      tag: mission.isCatchUp ? trNow('Enhanced Goal', 'هدف مضاعف') : trNow(`${dailyPages} Page/Day`, `${dailyPages} صفحة يوميًا`),
       completed: progress.doneToday >= dailyPages,
       type: 'NEW',
       id: 'new-hifz-task'
     };
   } else {
     mission.part2 = {
-      title: 'Deep Fix (تثبيت الورد)',
-      description: 'Concentrate on your flagged weak areas today.',
-      tag: 'Stability Focus',
+      title: trNow('Deep Fix (تثبيت الورد)', 'التثبيت العميق (تثبيت الورد)'),
+      description: trNow('Concentrate on your flagged weak areas today.', 'ركّز اليوم على المواضع الضعيفة المسجلة لديك.'),
+      tag: trNow('Stability Focus', 'التركيز على التثبيت'),
       completed: progress.doneToday >= 1,
       type: 'STABILITY',
       id: 'stability-task'

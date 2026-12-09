@@ -4,7 +4,7 @@ import { initReactI18next } from 'react-i18next';
 import enTranslation from './en.json';
 import arTranslation from './ar.json';
 
-const savedLang = localStorage.getItem('thabat_lang') || 'en';
+const savedLang = localStorage.getItem('thabat_lang') || 'ar';
 
 i18n
   .use(initReactI18next)

@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, User, Loader2, Sparkles, Send, X } from 'lucide-react';
 import api from '../services/api';
+import { useTr } from '../i18n/tr';
 
 /**
  * Global AI Chat Assistant (Thabat Coach).
@@ -12,6 +13,7 @@ import api from '../services/api';
  * Features mobile-responsive HUD and real-time history sanitization on the backend.
  */
 const ChatAssistant = () => {
+  const tr = useTr();
   const { pathname } = useLocation();
   // The assistant belongs to signed-in screens; on the auth screens its
   // floating button sat on top of the password field on small phones.
@@ -154,7 +156,7 @@ const ChatAssistant = () => {
               <div className="relative flex items-center px-4 bg-slate-800/50 border border-white/10 rounded-2xl focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all">
                 <input
                   type="text"
-                  aria-label="Ask the assistant"
+                  aria-label={tr('Ask the assistant', 'اسأل المساعد')}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="...اسأل مدربك الذكي"

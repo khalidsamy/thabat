@@ -2,8 +2,10 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { getJuzMasteryData } from '../utils/RevisionEngine';
 import { ShieldCheck, Info } from 'lucide-react';
+import { useTr } from '../i18n/tr';
 
 const MasteryHeatmap = ({ user, progress, itemVariants }) => {
+  const tr = useTr();
   const juzData = useMemo(() => {
     return getJuzMasteryData(user, progress);
   }, [user, progress]);
@@ -43,12 +45,12 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">
-                Mastery Heatmap
+                {tr('Mastery Heatmap', 'خريطة الإتقان')}
               </span>
               <div className="h-px w-8 bg-emerald-500/30"></div>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-              خارطة الثبات (Juz Stability)
+              {tr('Juz Stability', 'ثبات الأجزاء')}
             </h2>
           </div>
 
@@ -59,7 +61,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
               ))}
             </div>
             <span className="text-[10px] font-black uppercase tracking-widest text-[color:var(--theme-text-muted)]">
-              Stability Levels
+              {tr('Stability Levels', 'مستويات الثبات')}
             </span>
           </div>
         </div>
@@ -88,11 +90,11 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
                 style={tip && tip.idx === idx ? { left: tip.left, width: tip.width, transform: 'none' } : undefined}
                 className={`absolute bottom-full mb-3 p-3 glass-assistive rounded-xl pointer-events-none transition-opacity duration-200 z-50 text-center shadow-2xl border-emerald-500/20 ${tip && tip.idx === idx ? 'opacity-100' : 'opacity-0 left-1/2 -translate-x-1/2 w-40'}`}
               >
-                <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1">Juz {juz.juzNum}</p>
+                <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1">{tr('Juz', 'الجزء')} {juz.juzNum}</p>
                 <p className="text-[11px] font-bold text-foreground mb-2">{juz.status}</p>
                 <div className="h-px w-full bg-white/5 mb-2" />
                 <p className="text-[9px] font-medium text-slate-400">
-                    {juz.reviewCount > 0 ? `${juz.reviewCount} Recitations Logged` : 'No recent recitations'}
+                    {juz.reviewCount > 0 ? tr(`${juz.reviewCount} Recitations Logged`, `${juz.reviewCount} تسميعات مسجلة`) : tr('No recent recitations', 'لا توجد تسميعات حديثة')}
                 </p>
                 <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-emerald-900/40" />
               </div>

@@ -2,8 +2,10 @@ import React, { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Trophy, Star, ShieldCheck } from 'lucide-react';
 import confetti from 'canvas-confetti';
+import { useTr } from '../i18n/tr';
 
-const SuccessCelebration = ({ isVisible, isStreakRepair, onClose }) => {
+const SuccessCelebration = ({ isVisible, isStreakRepair, onClose, achievement = null }) => {
+  const tr = useTr();
   useEffect(() => {
     if (isVisible) {
       // Fire confetti immediately
@@ -73,7 +75,7 @@ const SuccessCelebration = ({ isVisible, isStreakRepair, onClose }) => {
 
           <div className="space-y-2">
             <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
-              {achievement ? 'Honor Earned!' : 'Mission Done!'}
+              {achievement ? tr('Honor Earned!', 'نلتَ وسامًا!') : tr('Mission Done!', 'تمت المهمة!')}
             </h2>
             {achievement ? (
                <div className="flex flex-col items-center gap-3">
@@ -92,10 +94,10 @@ const SuccessCelebration = ({ isVisible, isStreakRepair, onClose }) => {
                 className="flex items-center justify-center gap-2 text-amber-500"
               >
                 <ShieldCheck className="h-5 w-5" />
-                <span className="font-black uppercase tracking-widest text-xs sm:text-sm">Streak Repaired!</span>
+                <span className="font-black uppercase tracking-widest text-xs sm:text-sm">{tr('Streak Repaired!', 'تم إصلاح السلسلة!')}</span>
               </motion.div>
             ) : (
-              <p className="text-emerald-400 font-bold uppercase tracking-widest text-[10px] sm:text-xs">One step closer to Thabat</p>
+              <p className="text-emerald-400 font-bold uppercase tracking-widest text-[10px] sm:text-xs">{tr('One step closer to Thabat', 'خطوة أقرب إلى الثبات')}</p>
             )}
           </div>
         </motion.div>

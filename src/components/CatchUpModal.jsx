@@ -2,8 +2,10 @@ import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AlertCircle, Zap, Calendar, ArrowRight } from 'lucide-react';
 import BasePortal from './BasePortal';
+import { useTr } from '../i18n/tr';
 
 const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
+  const tr = useTr();
   return (
     <BasePortal targetId="modal-portal">
       <AnimatePresence>
@@ -27,46 +29,46 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
                     <AlertCircle className="h-8 w-8" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-black text-white tracking-tight">Missed a day?</h2>
-                    <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Consistency is key</p>
+                    <h2 className="text-2xl font-black text-white tracking-tight">{tr('Missed a day?', 'فاتك يوم؟')}</h2>
+                    <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">{tr('Consistency is key', 'الاستمرار هو الأساس')}</p>
                   </div>
                 </div>
 
                 <p className="text-slate-300 leading-relaxed font-medium">
-                  We noticed you couldn't complete your hifz mission yesterday. Don't worry—life happens! How would you like to handle your progress?
+                  {tr("We noticed you couldn't complete your hifz mission yesterday. Don't worry, life happens! How would you like to handle your progress?", 'لاحظنا أنك لم تُكمل مهمة الحفظ أمس. لا تقلق، هذا يحدث. كيف تحب أن نتعامل مع تقدمك؟')}
                 </p>
 
                 <div className="space-y-4">
                   <button
                     onClick={onCatchUp}
-                    className="w-full group p-6 rounded-3xl bg-emerald-500/10 border-2 border-emerald-500/30 hover:bg-emerald-500/20 transition-all text-left flex items-center justify-between active:scale-[0.98]"
+                    className="w-full group p-6 rounded-3xl bg-emerald-500/10 border-2 border-emerald-500/30 hover:bg-emerald-500/20 transition-all text-start flex items-center justify-between active:scale-[0.98]"
                   >
                     <div className="flex items-center gap-5">
                       <div className="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
                         <Zap className="h-6 w-6" />
                       </div>
                       <div>
-                        <p className="font-black text-white">Start Catch-up</p>
-                        <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-tight">Double today's goal & repair your streak.</p>
+                        <p className="font-black text-white">{tr('Start Catch-up', 'ابدأ التعويض')}</p>
+                        <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-tight">{tr("Double today's goal & repair your streak.", 'ضاعف هدف اليوم وأصلح سلسلتك.')}</p>
                       </div>
                     </div>
-                    <ArrowRight className="h-5 w-5 text-emerald-500 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="h-5 w-5 rtl:-scale-x-100 text-emerald-500 group-hover:translate-x-1 transition-transform" />
                   </button>
 
                   <button
                     onClick={onReschedule}
-                    className="w-full group p-6 rounded-3xl bg-white/5 border-2 border-white/5 hover:bg-white/10 transition-all text-left flex items-center justify-between active:scale-[0.98]"
+                    className="w-full group p-6 rounded-3xl bg-white/5 border-2 border-white/5 hover:bg-white/10 transition-all text-start flex items-center justify-between active:scale-[0.98]"
                   >
                     <div className="flex items-center gap-5">
                       <div className="w-12 h-12 bg-white/10 text-white rounded-2xl flex items-center justify-center">
                         <Calendar className="h-6 w-6" />
                       </div>
                       <div>
-                        <p className="font-black text-white">Reschedule Plan</p>
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-tight">Shift the schedule forward (Streak resets).</p>
+                        <p className="font-black text-white">{tr('Reschedule Plan', 'أعد جدولة الخطة')}</p>
+                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-tight">{tr('Shift the schedule forward (Streak resets).', 'تأخير الجدول للأمام (تبدأ السلسلة من جديد).')}</p>
                       </div>
                     </div>
-                    <ArrowRight className="h-5 w-5 text-slate-500 group-hover:translate-x-1 transition-transform" />
+                    <ArrowRight className="h-5 w-5 rtl:-scale-x-100 text-slate-500 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
 
@@ -74,7 +76,7 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
                   onClick={onIgnore}
                   className="w-full py-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-600 hover:text-slate-400 transition-colors"
                 >
-                  Maybe later
+                  {tr('Maybe later', 'لاحقًا')}
                 </button>
               </div>
             </motion.div>
