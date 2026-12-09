@@ -71,6 +71,7 @@ const IslamicPattern = () => (
 
 const Login = () => {
   const { t } = useTranslation();
+  const tr = useTr();
   const navigate = useNavigate();
   const { login } = useContext(AuthContext);
   const { showSuccess, showError } = useToast();
@@ -184,9 +185,9 @@ const Login = () => {
 
           <div className="mt-6 text-center">
             <p className="text-sm font-bold text-slate-500 uppercase tracking-tight">
-              {t('auth.dont_have_account')}{' '}
+              {tr("Don't have an account?", 'ليس لديك حساب؟')}{' '}
               <Link to="/register"
-                className="font-black text-emerald-400 hover:text-emerald-300 transition-colors underline underline-offset-[6px] decoration-4 decoration-emerald-500/20">
+                className="font-black text-emerald-600 hover:text-emerald-500 transition-colors underline underline-offset-4 decoration-2 decoration-emerald-500/40">
                 {t('auth.create_account')}
               </Link>
             </p>

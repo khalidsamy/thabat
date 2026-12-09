@@ -1,6 +1,7 @@
 import React, { useContext, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { useTr } from '../i18n/tr';
 import { User, Mail, Lock } from 'lucide-react';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
@@ -32,6 +33,7 @@ const QURAN_VERSE = {
 
 const Register = () => {
   const { t } = useTranslation();
+  const tr = useTr();
   const navigate = useNavigate();
   const { login } = useContext(AuthContext);
   const { showSuccess, showError } = useToast();
@@ -98,10 +100,10 @@ const Register = () => {
         </div>
 
         <div className="text-center mb-6 p-4 bg-emerald-900/10 rounded-3xl border border-white/5">
-          <p className="text-xl font-black text-white leading-loose" dir="rtl">
+          <p className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-100 leading-relaxed" dir="rtl">
             {QURAN_VERSE.arabic}
           </p>
-          <p className="text-[10px] font-black text-amber-500 uppercase tracking-widest mt-2" dir="rtl">
+          <p className="text-[10px] font-black text-amber-700 dark:text-amber-300 uppercase tracking-widest mt-2" dir="rtl">
             {QURAN_VERSE.reference}
           </p>
         </div>
@@ -168,9 +170,9 @@ const Register = () => {
 
           <div className="mt-6 text-center">
             <p className="text-sm font-bold text-slate-500 uppercase tracking-tight">
-              {t('auth.already_have_account')}{' '}
+              {tr('Already have an account?', 'لديك حساب بالفعل؟')}{' '}
               <Link to="/login"
-                className="font-black text-emerald-400 hover:text-emerald-300 transition-colors underline underline-offset-[6px] decoration-4 decoration-emerald-500/20">
+                className="font-black text-emerald-600 hover:text-emerald-500 transition-colors underline underline-offset-4 decoration-2 decoration-emerald-500/40">
                 {t('auth.sign_in')}
               </Link>
             </p>
