@@ -30,7 +30,7 @@ const VoiceChecker = ({
   const isIdle = phase === 'idle';
 
   return (
-    <div dir="ltr" className="surface-dark relative w-full min-h-[500px] bg-black rounded-2xl overflow-hidden flex flex-col items-center justify-between p-8 sm:p-12 border border-[color:var(--theme-border)] shadow-2xl">
+    <div dir="ltr" className="surface-dark relative w-full min-h-[360px] bg-black rounded-2xl overflow-hidden flex flex-col items-center justify-between p-5 sm:min-h-[500px] sm:p-12 border border-[color:var(--theme-border)] shadow-2xl">
       
       {/* --- CONTENT AREA --- */}
       <AnimatePresence mode="wait">
@@ -64,11 +64,11 @@ const VoiceChecker = ({
             key="active"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="flex-1 w-full flex flex-col items-center justify-center gap-12"
+            className="flex-1 w-full flex flex-col items-center justify-center gap-6 sm:gap-12"
           >
             {/* Real-time word injection flow */}
             <div 
-              className="flex flex-wrap justify-center items-center gap-x-4 gap-y-6 max-w-2xl min-h-[120px]"
+              className="flex flex-wrap justify-center items-center gap-x-4 gap-y-3 max-w-2xl min-h-[96px] sm:gap-y-6 sm:min-h-[120px]"
               dir="rtl"
             >
               {revealedWords.length > 0 ? (
@@ -129,7 +129,7 @@ const VoiceChecker = ({
       </AnimatePresence>
 
       {/* --- CONTROLS --- */}
-      <div className="w-full flex flex-col items-center gap-6 mt-8">
+      <div className="w-full flex flex-col items-center gap-4 mt-4 sm:gap-6 sm:mt-8">
         <div className="flex items-center gap-6">
           {isActive && (
              <button

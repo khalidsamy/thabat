@@ -64,7 +64,27 @@ const RecitePremium = (props) => {
   const useBrowser = engine === 'browser';
   const isListening = useBrowser ? browserEngine.isListening : check.isRecording;
   const transcript = useBrowser ? browserEngine.transcript : '';
-  const words = useBrowser ? browserEngine.matches : (check.result?.words || []);
+  // The server aligns on a normalised (undiacritised) copy of the ayah, so its
+  // word tokens are not the text to display. Keep the Uthmani words the page
+  // already fetched and borrow only the status from each aligned token.
+  const uthmaniWords = useMemo(() => {
+    const tokens = targetVerses.flatMap((verse) =>
+      (verse.text || '').split(/\s+/).filter(Boolean),
+    );
+    const aligned = check.result?.words?.length || 0;
+    // alquran.cloud prefixes the basmala to the first ayah of every surah
+    // except Al-Fatiha, where it is ayah 1. The checker counts only the ayah,
+    // so when its token count is short by the basmala, drop it from the front.
+    const excess = tokens.length - aligned;
+    if (aligned && excess > 0 && excess <= 4) return tokens.slice(excess);
+    return tokens;
+  }, [targetVerses, check.result]);
+  const words = useBrowser
+    ? browserEngine.matches
+    : (check.result?.words || []).map((word, index) => ({
+        ...word,
+        text: uthmaniWords[index] || word.text,
+      }));
   const masteryScore = useBrowser ? browserEngine.masteryScore : (check.result?.score || 0);
   const verdict = useBrowser ? null : check.result?.verdict || null;
 
@@ -355,7 +375,7 @@ const RecitePremium = (props) => {
 
           <AnimatePresence>
             {masteryScore > 0 && !isListening && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center mt-8">
+              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center mt-4 sm:mt-8">
                 <button onClick={handleEndSession} className="bg-white text-black px-8 py-4 rounded-2xl font-black flex items-center gap-3 shadow-2xl hover:scale-105 active:scale-95 transition-all">
                   <Trophy className="h-5 w-5 text-emerald-500" /> {isArabic ? 'حفظ الجلسة' : 'Save Session'}
                 </button>
