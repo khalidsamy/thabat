@@ -161,7 +161,7 @@ const SetupWizard = ({ user, onComplete }) => {
                   <button
                     key={opt.val}
                     onClick={() => setJuzCount(opt.val)}
-                    className={`text-right p-6 rounded-3xl border-2 transition-all active:scale-[0.98] ${
+                    className={`text-start p-6 rounded-3xl border-2 transition-all active:scale-[0.98] ${
                       formData?.hifzStatus?.juzCount === opt.val 
                         ? 'border-emerald-500 bg-emerald-500/10 shadow-xl shadow-emerald-500/10' 
                         : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
@@ -200,7 +200,7 @@ const SetupWizard = ({ user, onComplete }) => {
                   <button
                     key={id}
                     onClick={() => setHifzDirection(id)}
-                    className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-right ${
+                    className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-start ${
                       formData?.hifzDirection === id 
                         ? 'border-emerald-500 bg-emerald-500/10' 
                         : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
@@ -244,7 +244,7 @@ const SetupWizard = ({ user, onComplete }) => {
                   <button
                     key={id}
                     onClick={() => setCurrentGoal(id)}
-                    className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-right ${
+                    className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-start ${
                       formData?.currentGoal === id 
                         ? 'border-emerald-500 bg-emerald-500/10' 
                         : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
@@ -318,7 +318,7 @@ const SetupWizard = ({ user, onComplete }) => {
                 </p>
               </div>
 
-              <div className="surface-inset p-8 rounded-[2rem] text-right border border-[var(--theme-border)] bg-white/[0.02]">
+              <div className="surface-inset p-8 rounded-[2rem] text-start border border-[var(--theme-border)] bg-white/[0.02]">
                 <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500/80 mb-6">{tr('Summary of your starting plan', 'ملخص خطتك الأولية')}</p>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
