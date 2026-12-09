@@ -8,6 +8,7 @@ export const FloatingActionProvider = ({ children }) => {
     bottomRight: [],
     topLeft: [],
     topRight: [],
+    bottomCenter: [],
   });
 
   const registerElement = useCallback((corner, id, element) => {

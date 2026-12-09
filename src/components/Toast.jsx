@@ -8,39 +8,41 @@ const ToastItem = ({ toast, removeToast }) => {
   let icon = null;
 
   if (toast.type === 'success') {
-    bgColor = 'bg-emerald-950/40 border-emerald-500/50 text-emerald-200';
-    icon = <CheckCircle className="h-5 w-5 text-emerald-500 mr-3" />;
+    bgColor = 'bg-slate-900 border-emerald-400 text-white';
+    icon = <CheckCircle className="h-5 w-5 text-emerald-400 me-3" />;
   } else if (toast.type === 'error') {
-    bgColor = 'bg-red-950/40 border-red-500/50 text-rose-200';
-    icon = <AlertCircle className="h-5 w-5 text-rose-500 mr-3" />;
+    bgColor = 'bg-slate-900 border-rose-400 text-white';
+    icon = <AlertCircle className="h-5 w-5 text-rose-400 me-3" />;
   } else {
-    bgColor = 'bg-blue-950/40 border-blue-500/50 text-blue-200';
-    icon = <Info className="h-5 w-5 text-blue-500 mr-3" />;
+    bgColor = 'bg-slate-900 border-sky-400 text-white';
+    icon = <Info className="h-5 w-5 text-sky-400 me-3" />;
   }
 
   return (
     <div
-      className={`flex items-center p-4 border-l-4 rounded-md shadow-lg pointer-events-auto transform transition-all duration-300 ease-in-out hover:shadow-xl backdrop-blur-md ${bgColor}`}
+      className={`flex items-center p-4 border-s-4 rounded-md w-full shadow-lg pointer-events-auto transform transition-all duration-300 ease-in-out hover:shadow-xl backdrop-blur-md ${bgColor}`}
       style={{ 
-        animation: 'slideInRight 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards' 
+        animation: 'toastRise 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards' 
       }}
     >
       <style>{`
-        @keyframes slideInRight {
-          from { transform: translateX(100%); opacity: 0; }
+        @keyframes toastRise {
+          from { transform: translateY(16px); opacity: 0; }
           to { transform: translateX(0); opacity: 1; }
         }
       `}</style>
       
       {icon}
       
-      <div className="flex-1 mr-4">
+      <div className="flex-1 me-4">
         <p className="text-sm font-semibold tracking-tight">{toast.message}</p>
       </div>
       
       <button
+        type="button"
+        aria-label="Close"
         onClick={() => removeToast(toast.id)}
-        className="flex-shrink-0 text-slate-500 hover:text-slate-200 transition-colors focus:outline-none p-1 rounded-full hover:bg-white/10"
+        className="flex-shrink-0 text-slate-300 hover:text-white transition-colors focus:outline-none p-1 rounded-full hover:bg-white/10"
       >
         <X className="h-4 w-4" />
       </button>
@@ -62,11 +64,11 @@ const Toast = () => {
 
   useEffect(() => {
     if (toasts.length > 0) {
-      registerElement('topRight', 'global-toasts', content);
+      registerElement('bottomCenter', 'global-toasts', content);
     } else {
-      unregisterElement('topRight', 'global-toasts');
+      unregisterElement('bottomCenter', 'global-toasts');
     }
-    return () => unregisterElement('topRight', 'global-toasts');
+    return () => unregisterElement('bottomCenter', 'global-toasts');
   }, [toasts, registerElement, unregisterElement, content]);
 
   return null;
