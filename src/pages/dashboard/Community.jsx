@@ -110,7 +110,7 @@ const Community = (props) => {
       </motion.section>
 
       <motion.section variants={itemVariants} className="max-w-2xl mx-auto w-full px-4 sm:px-0">
-        <div className={`bg-card/40 rounded-3xl border border-white/5 p-6 sm:p-10 shadow-xl shadow-black/20 transition-all duration-500 ${
+        <div className={`bg-card/40 rounded-2xl border border-[color:var(--theme-border)] p-6 sm:p-10  transition-all duration-500 ${
           canPost ? 'shadow-emerald-500/5' : 'bg-amber-500/5 opacity-90'
         }`}>
           {!canPost ? (
@@ -130,7 +130,7 @@ const Community = (props) => {
                 onChange={(e) => setNewReflection(e.target.value)}
                 placeholder={t('community.placeholder')}
                 maxLength={200}
-                className="w-full h-40 bg-slate-900 shadow-inner rounded-3xl p-6 text-foreground border-none focus:ring-4 focus:ring-emerald-500/10 transition-all resize-none font-bold text-xl leading-relaxed text-center"
+                className="w-full h-40 bg-[color:var(--theme-surface-muted)] shadow-inner rounded-2xl p-6 text-foreground border-none focus:ring-4 focus:ring-emerald-500/10 transition-all resize-none font-bold text-xl leading-relaxed text-center"
               />
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
@@ -140,7 +140,7 @@ const Community = (props) => {
                   type="submit" 
                   disabled={isPosting || !newReflection.trim()} 
                   isLoading={isPosting}
-                  className="h-14 px-10 rounded-2xl bg-white text-zinc-950 font-black uppercase tracking-widest shadow-xl shadow-black/20 active:scale-95 transition-all hover:bg-slate-100"
+                  className="h-14 px-10 rounded-2xl bg-white text-zinc-950 font-black uppercase tracking-widest  active:scale-95 transition-all hover:bg-slate-100"
                 >
                   <Send className="h-4 w-4 me-3" />
                   {t('community.post')}
@@ -169,7 +169,7 @@ const Community = (props) => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.05 }}
-                className="group bg-card/40 hover:bg-emerald-500/5 border border-white/5 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-emerald-500/20 transition-all"
+                className="group bg-card/40 hover:bg-emerald-500/5 border border-[color:var(--theme-border)] p-6 rounded-2xl shadow-sm hover:shadow-xl hover:border-emerald-500/20 transition-all"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">

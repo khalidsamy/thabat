@@ -130,12 +130,12 @@ const Profile = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background py-10 px-4 sm:px-6 lg:px-8 animate-fade-in">
+    <div className="bg-background pb-4 animate-fade-in">
       <div className="max-w-2xl mx-auto">
 
         {/* Page Header */}
-        <div className="mb-12">
-          <h1 className="text-3xl font-black text-foreground tracking-tight mb-2">
+        <div className="mb-4">
+          <h1 className="text-xl font-bold text-foreground tracking-tight mb-2">
             {tr('Account Settings', 'إعدادات الحساب')}
           </h1>
           <p className="text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
@@ -144,8 +144,8 @@ const Profile = () => {
         </div>
 
         {/* Basic Info */}
-        <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/40 mb-10 overflow-hidden transition-all duration-300">
-          <div className="flex items-center justify-between px-8 py-6 border-b border-white/5 bg-white/[0.02]">
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  mb-4 overflow-hidden transition-all duration-300">
+          <div className="flex items-center justify-between px-4 py-4 border-b border-[color:var(--theme-border)] bg-white/[0.02]">
             <div className="flex items-center gap-3">
               <div className="p-3 bg-emerald-500/10 rounded-2xl">
                 <SparklesIcon className="h-6 w-6 text-emerald-400" />
@@ -165,7 +165,7 @@ const Profile = () => {
             </button>
           </div>
 
-          <form onSubmit={handleProfileSave} className="px-8 py-10 space-y-4">
+          <form onSubmit={handleProfileSave} className="px-4 py-5 space-y-4">
             <Input
               label={tr('Full Name', 'الاسم الكامل')}
               id="name"
@@ -191,7 +191,7 @@ const Profile = () => {
                   type="email"
                   value={email}
                   disabled
-                  className="appearance-none block w-full py-3.5 ps-11 pe-4 border rounded-xl shadow-sm bg-slate-700/50 text-foreground text-sm border-white/5 cursor-not-allowed opacity-70"
+                  className="appearance-none block w-full py-3.5 ps-11 pe-4 border rounded-xl shadow-sm bg-[color:var(--theme-surface-muted)] text-foreground text-sm border-[color:var(--theme-border)] cursor-not-allowed opacity-70"
                 />
               </div>
               <p dir="ltr" className="mt-1.5 text-xs text-slate-500 opacity-70">
@@ -209,9 +209,9 @@ const Profile = () => {
         </div>
 
         {/* Revision Plan Selection - Sheikh Alaa methodology */}
-        <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/40 mb-10 overflow-hidden transition-all duration-300">
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  mb-4 overflow-hidden transition-all duration-300">
           
-          <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-emerald-900/10">
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-emerald-900/10">
             <div className="p-3 bg-emerald-900/40 rounded-2xl">
               <CalendarCheck className="h-6 w-6 text-emerald-400" />
             </div>
@@ -221,8 +221,8 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="px-8 py-10 transition-all duration-300">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+          <div className="px-4 py-5 transition-all duration-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
               {[
                 { val: 'HIZB', label: 'Balanced', labelAr: 'متوازن (حزب/يوم)', sub: '1/2 Juz Daily', subAr: 'نصف جزء يوميًا', color: 'emerald' },
                 { val: '1_JUZ', label: 'Strong', labelAr: 'قوي (جزء/يوم)', sub: '1 Juz Daily', subAr: 'جزء يوميًا', color: 'blue' },
@@ -235,8 +235,8 @@ const Profile = () => {
                   onClick={() => setRevisionIntensity(plan.val)}
                   className={`relative p-5 rounded-2xl border-2 text-start transition-all duration-300 group ${
                     revisionIntensity === plan.val 
-                      ? 'border-emerald-500 bg-emerald-900/20 shadow-lg' 
-                      : 'border-white/5 bg-white/5 hover:border-white/10'
+                      ? 'border-emerald-500 bg-[color:var(--theme-accent-soft)] shadow-lg' 
+                      : 'border-[color:var(--theme-border)] bg-white/5 hover:border-[color:var(--theme-border)]'
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -253,7 +253,7 @@ const Profile = () => {
             </div>
 
             <div className="pt-2">
-              <Button onClick={handleProfileSave} isLoading={isSavingProfile} disabled={isSavingProfile} className="h-16 px-10 bg-white text-zinc-950 rounded-3xl font-black shadow-xl shadow-black/20 transition-all active:scale-95 hover:bg-slate-100">
+              <Button onClick={handleProfileSave} isLoading={isSavingProfile} disabled={isSavingProfile} className="h-16 px-10 bg-white text-zinc-950 rounded-2xl font-black  transition-all active:scale-95 hover:bg-slate-100">
                 <Save className="h-5 w-5 me-3" />
                 {isSavingProfile ? tr('Saving Plan...', 'جارٍ حفظ الخطة...') : tr('Update Review Plan', 'حدّث خطة المراجعة')}
               </Button>
@@ -262,8 +262,8 @@ const Profile = () => {
         </div>
 
         {/* Hifz Mastery Achievements */}
-        <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/40 mb-10 overflow-hidden transition-all duration-300">
-          <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-amber-900/10">
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  mb-4 overflow-hidden transition-all duration-300">
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-amber-900/10">
             <div className="p-3 bg-amber-900/40 rounded-2xl">
               <TrophyIcon className="h-6 w-6 text-amber-400" />
             </div>
@@ -273,7 +273,7 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="px-8 py-10">
+          <div className="px-4 py-5">
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-6">
               {BADGES.map((badge) => {
                 const isUnlocked = badge.requirement(user, progress);
@@ -286,7 +286,7 @@ const Profile = () => {
                     <div className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center relative z-10 transition-all duration-700 ${
                       isUnlocked 
                         ? `bg-${badge.color}-500/20 border-2 border-${badge.color}-500 shadow-[0_0_20px_rgba(0,0,0,0.3)]` 
-                        : 'bg-white/5 border border-white/10 grayscale opacity-40'
+                        : 'bg-white/5 border border-[color:var(--theme-border)] grayscale opacity-40'
                     }`}>
                       <Icon className={`w-8 h-8 sm:w-10 sm:h-10 ${isUnlocked ? `text-${badge.color}-400` : 'text-slate-500'}`} />
                       
@@ -327,7 +327,7 @@ const Profile = () => {
 
                     {/* Locked Requirement Tooltip */}
                     {!isUnlocked && (
-                      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-zinc-900 border border-white/10 p-2 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 w-32 border-b-2 border-b-emerald-500">
+                      <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] p-2 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 w-32 border-b-2 border-b-emerald-500">
                         <p className="text-[9px] font-black text-emerald-500 uppercase mb-1">{tr('Requirement', 'المطلوب')}</p>
                         <p className="text-[10px] text-white font-medium">{tr(`${badge.goal - badge.current(user, progress)} more to go`, `باقي ${badge.goal - badge.current(user, progress)}`)}</p>
                       </div>
@@ -338,9 +338,9 @@ const Profile = () => {
             </div>
           </div>
         </div>
-        <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/40 mb-10 overflow-hidden transition-all duration-300">
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  mb-4 overflow-hidden transition-all duration-300">
           
-          <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-sky-900/10">
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-sky-900/10">
             <div className="p-3 bg-sky-900/40 rounded-2xl">
               <SparklesIcon className="h-6 w-6 text-sky-400" />
             </div>
@@ -350,15 +350,15 @@ const Profile = () => {
             </div>
           </div>
 
-          <div className="px-8 py-10">
+          <div className="px-4 py-5">
             <div className="grid grid-cols-2 gap-6 mb-8">
-               <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/5 text-center">
+               <div className="p-6 bg-white/[0.03] rounded-2xl border border-[color:var(--theme-border)] text-center">
                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{tr('Total Tests', 'إجمالي الاختبارات')}</p>
-                  <p className="text-3xl font-black text-white">{examsTotal}</p>
+                  <p className="text-xl font-bold text-white">{examsTotal}</p>
                </div>
-               <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/5 text-center">
+               <div className="p-6 bg-white/[0.03] rounded-2xl border border-[color:var(--theme-border)] text-center">
                   <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{tr('Success Rate', 'نسبة النجاح')}</p>
-                  <p className="text-3xl font-black text-emerald-400">
+                  <p className="text-xl font-bold text-emerald-400">
                     {examRate}%
                   </p>
                </div>
@@ -377,7 +377,7 @@ const Profile = () => {
                   </button>
                 </div>
                 {user.examHistory.slice(-3).reverse().map((exam, i) => (
-                   <div key={i} className="flex items-center justify-between p-4 bg-white/[0.02] rounded-xl border border-white/5">
+                   <div key={i} className="flex items-center justify-between p-4 bg-white/[0.02] rounded-xl border border-[color:var(--theme-border)]">
                       <div className="flex items-center gap-3">
                          <div className={`w-2 h-2 rounded-full ${exam.status === 'PASSED' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                          <span className="text-xs font-bold text-white">{exam.surah}</span>
@@ -405,9 +405,9 @@ const Profile = () => {
         </div>
 
         {/* Security Settings */}
-        <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/40 overflow-hidden transition-all duration-300">
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  overflow-hidden transition-all duration-300">
 
-          <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-amber-900/10">
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-amber-900/10">
             <div className="p-3 bg-amber-900/40 rounded-2xl">
               <KeyRound className="h-6 w-6 text-amber-400" />
             </div>
@@ -417,7 +417,7 @@ const Profile = () => {
             </div>
           </div>
 
-          <form onSubmit={handlePasswordChange} className="px-8 py-10 space-y-4">
+          <form onSubmit={handlePasswordChange} className="px-4 py-5 space-y-4">
             <Input
               label={tr('Current Password', 'كلمة المرور الحالية')}
               id="currentPassword"
@@ -456,7 +456,7 @@ const Profile = () => {
             />
 
             <div className="pt-2">
-              <Button type="submit" isLoading={isChangingPassword} disabled={isChangingPassword} className="h-16 px-10 bg-white text-zinc-950 rounded-3xl font-black shadow-xl shadow-black/20 transition-all active:scale-95 hover:bg-slate-100">
+              <Button type="submit" isLoading={isChangingPassword} disabled={isChangingPassword} className="h-16 px-10 bg-white text-zinc-950 rounded-2xl font-black  transition-all active:scale-95 hover:bg-slate-100">
                 <KeyRound className="h-5 w-5 me-3" />
                 {isChangingPassword ? tr('Changing...', 'جارٍ التغيير...') : tr('Change Password', 'تغيير كلمة المرور')}
               </Button>

@@ -96,7 +96,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
   }, [index, onChange, verse.ayahNumber, verse.surahNumber]);
 
   return (
-    <div className="relative bg-teal-950/20 rounded-2xl border border-white/5 p-5 mb-4 backdrop-blur-sm">
+    <div className="relative bg-teal-950/20 rounded-2xl border border-[color:var(--theme-border)] p-5 mb-4 backdrop-blur-sm">
       <div className="flex items-center justify-between mb-4">
         <span className="text-[10px] font-black text-teal-400 uppercase tracking-widest">
           {tr('Verse', 'الآية')} {index + 1}
@@ -123,7 +123,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
             onChange={(e) => onChange(index, 'surahNumber', e.target.value)}
             placeholder="1–114"
             min={1} max={114}
-            className="w-full py-3 px-4 border border-white/5 rounded-xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground"
+            className="w-full py-3 px-4 border border-[color:var(--theme-border)] rounded-xl bg-[color:var(--theme-surface-muted)] text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground"
           />
         </div>
         <div>
@@ -136,13 +136,13 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
             onChange={(e) => onChange(index, 'ayahNumber', e.target.value)}
             placeholder={tr('e.g., 5', 'مثال: 5')}
             min={1}
-            className="w-full py-3 px-4 border border-white/5 rounded-xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground"
+            className="w-full py-3 px-4 border border-[color:var(--theme-border)] rounded-xl bg-[color:var(--theme-surface-muted)] text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground"
           />
         </div>
       </div>
 
       {(verse._fetching || verse._resolved) && (
-        <div className="mb-4 p-4 bg-slate-950 rounded-xl border border-emerald-500/20 min-h-[50px] flex items-center">
+        <div className="mb-4 p-4 bg-[color:var(--theme-background)] rounded-xl border border-emerald-500/20 min-h-[50px] flex items-center">
           {verse._fetching ? (
             <Loader2 className="h-5 w-5 text-emerald-500 animate-spin mx-auto" />
           ) : (
@@ -168,7 +168,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
           onChange={(e) => onChange(index, 'distinctionNote', e.target.value)}
           placeholder={`e.g., "This verse in Al-Baqarah starts with وَ"`}
           maxLength={300}
-          className="w-full py-3 px-4 border border-white/5 rounded-xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground italic"
+          className="w-full py-3 px-4 border border-[color:var(--theme-border)] rounded-xl bg-[color:var(--theme-surface-muted)] text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground italic"
         />
       </div>
     </div>
@@ -275,36 +275,36 @@ const MutashabihatLog = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 py-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <div className="bg-[color:var(--theme-background)] pb-4 relative overflow-hidden">
       {/* Background Accent */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-teal-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-4xl mx-auto relative z-10">
 
-        <div className="mb-10 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-teal-500/10 rounded-2xl border border-teal-500/20 shadow-lg shadow-teal-500/5">
               <GitMerge className="h-7 w-7 text-teal-400" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-foreground tracking-tight">{tr('Mutashabihat', 'المتشابهات')}</h1>
+              <h1 className="text-xl font-bold text-foreground tracking-tight">{tr('Mutashabihat', 'المتشابهات')}</h1>
               <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">{tr('Mutashabihat Tracker', 'متتبع المتشابهات')}</p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-full border border-white/5">
+          <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-[color:var(--theme-surface-muted)] rounded-full border border-[color:var(--theme-border)]">
              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
              <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{tr('Mastery System Active', 'نظام الإتقان مفعّل')}</span>
           </div>
         </div>
 
         {/* ── LOG FORM ─────────────────────────────────────────── */}
-        <div className="bg-card/40 backdrop-blur-md rounded-2xl border border-white/5 shadow-2xl mb-12 overflow-hidden">
-          <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-teal-500/5">
+        <div className="bg-card/40 backdrop-blur-md rounded-2xl border border-[color:var(--theme-border)] shadow-2xl mb-4 overflow-hidden">
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-teal-500/5">
             <PlusCircle className="h-5 w-5 text-teal-400" />
             <h2 className="text-base font-black text-foreground uppercase tracking-tight">{tr('Log a New Mutashabih Group', 'سجّل مجموعة متشابهة جديدة')}</h2>
           </div>
 
-          <form onSubmit={handleSubmit} className="px-8 py-8">
+          <form onSubmit={handleSubmit} className="px-4 py-4">
             {verses.map((verse, i) => (
               <VerseBlock
                 key={i}
@@ -320,7 +320,7 @@ const MutashabihatLog = () => {
               <button
                 type="button"
                 onClick={addVerse}
-                className="w-full py-4 mb-6 border-2 border-dashed border-white/10 text-slate-400 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-teal-500/40 hover:text-teal-400 hover:bg-teal-500/5 transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 mb-6 border-2 border-dashed border-[color:var(--theme-border)] text-slate-400 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-teal-500/40 hover:text-teal-400 hover:bg-teal-500/5 transition-all flex items-center justify-center gap-2"
               >
                 <PlusCircle className="h-4 w-4" />
                 {tr(`Add another Ayah (${verses.length}/${MAX_VERSES})`, `أضف آية أخرى (${verses.length}/${MAX_VERSES})`)}
@@ -337,7 +337,7 @@ const MutashabihatLog = () => {
                 placeholder={tr('Personal trick to remember the difference...', 'حيلة شخصية لتذكر الفرق...')}
                 rows={3}
                 maxLength={1000}
-                className="w-full py-4 px-5 border border-white/5 rounded-2xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all resize-none text-foreground font-medium"
+                className="w-full py-4 px-5 border border-[color:var(--theme-border)] rounded-2xl bg-[color:var(--theme-surface-muted)] text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all resize-none text-foreground font-medium"
               />
             </div>
 
@@ -349,10 +349,10 @@ const MutashabihatLog = () => {
                 <select id="confusion-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full py-3.5 px-5 border border-white/5 rounded-2xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all appearance-none text-foreground font-bold"
+                  className="w-full py-3.5 px-5 border border-[color:var(--theme-border)] rounded-2xl bg-[color:var(--theme-surface-muted)] text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all appearance-none text-foreground font-bold"
                 >
                   {CATEGORIES.map((c) => (
-                    <option key={c.value} value={c.value} className="bg-slate-900 text-foreground">
+                    <option key={c.value} value={c.value} className="bg-[color:var(--theme-surface-muted)] text-foreground">
                       {tr(c.label, c.labelAr)}
                     </option>
                   ))}
@@ -361,7 +361,7 @@ const MutashabihatLog = () => {
               </div>
             </div>
 
-            <Button type="submit" isLoading={isSubmitting} className="w-full sm:w-auto px-10 h-14 bg-white text-zinc-950 font-black hover:bg-slate-100 rounded-2xl shadow-xl shadow-black/20">
+            <Button type="submit" isLoading={isSubmitting} className="w-full sm:w-auto px-10 h-14 bg-white text-zinc-950 font-black hover:bg-slate-100 rounded-2xl ">
               <CheckCircle2 className="h-5 w-5 me-2" />
               {isSubmitting ? tr('Logging...', 'جارٍ التسجيل...') : tr('Log This Group', 'سجّل هذه المجموعة')}
             </Button>
@@ -384,7 +384,7 @@ const MutashabihatLog = () => {
               <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
             </div>
           ) : records.length === 0 ? (
-            <div className="text-center py-20 bg-card/20 rounded-2xl border border-dashed border-white/10 backdrop-blur-sm">
+            <div className="text-center py-20 bg-card/20 rounded-2xl border border-dashed border-[color:var(--theme-border)] backdrop-blur-sm">
               <GitMerge className="h-16 w-16 text-slate-700 mx-auto mb-4 opacity-30" />
               <p className="text-slate-500 font-black uppercase tracking-widest text-xs">{tr('No Mutashabihat logged yet.', 'لا توجد متشابهات مسجلة بعد.')}</p>
             </div>
@@ -394,7 +394,7 @@ const MutashabihatLog = () => {
                 const due = formatDue(rec.srs.nextReviewDate);
                 const level = rec.srs.masteryLevel;
                 return (
-                  <div key={rec._id} className="bg-card/40 backdrop-blur-md rounded-2xl border border-white/5 shadow-xl p-6 transition-all hover:shadow-2xl hover:border-white/10 group">
+                  <div key={rec._id} className="bg-card/40 backdrop-blur-md rounded-2xl border border-[color:var(--theme-border)] shadow-xl p-6 transition-all hover:shadow-2xl hover:border-[color:var(--theme-border)] group">
                     <div className="flex items-center justify-between mb-5">
                       <span className={`text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest shadow-lg ${MASTERY_COLORS[level]}`}>
                         {tr(MASTERY_LABELS[level], MASTERY_LABELS_AR[level])}
@@ -415,7 +415,7 @@ const MutashabihatLog = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
                       {rec.verses.map((v, i) => (
-                        <div key={i} className="bg-slate-900/60 rounded-2xl p-4 border border-white/5 hover:border-teal-500/20 transition-colors">
+                        <div key={i} className="bg-[color:var(--theme-surface-muted)] rounded-2xl p-4 border border-[color:var(--theme-border)] hover:border-teal-500/20 transition-colors">
                           <p className="text-[10px] text-teal-400 font-black uppercase mb-2 tracking-tighter">
                             {v.surahName} : {v.ayahNumber}
                           </p>
@@ -425,7 +425,7 @@ const MutashabihatLog = () => {
                             </p>
                           )}
                           {v.distinctionNote && (
-                            <p className="text-[11px] text-slate-500 italic mt-3 border-t border-white/5 pt-2">
+                            <p className="text-[11px] text-slate-500 italic mt-3 border-t border-[color:var(--theme-border)] pt-2">
                               {v.distinctionNote}
                             </p>
                           )}

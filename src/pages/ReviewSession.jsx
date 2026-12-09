@@ -7,12 +7,12 @@ import ErrorTypeBadge from '../components/ErrorTypeBadge';
 
 // ── Celebration screen ────────────────────────────────────────────────────
 const AllDoneScreen = ({ reviewed }) => (
-  <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 text-center">
+  <div className="bg-background flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-emerald-900/40 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-emerald-950/40">
         <Sparkles className="h-12 w-12 text-emerald-400" />
       </div>
-      <h2 className="text-3xl font-black text-foreground mb-2">مبارك! 🎉</h2>
+      <h2 className="text-xl font-bold text-foreground mb-2">مبارك! 🎉</h2>
       <p className="text-lg font-bold text-emerald-400 mb-2">
         تمت مراجعة جميع الأخطاء لهذا اليوم
       </p>
@@ -26,7 +26,7 @@ const AllDoneScreen = ({ reviewed }) => (
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
           to="/dashboard/errors"
-          className="flex items-center gap-2 px-6 py-3 bg-card border border-white/5 text-foreground rounded-2xl font-bold hover:bg-white/5 transition-colors"
+          className="flex items-center gap-2 px-6 py-3 bg-card border border-[color:var(--theme-border)] text-foreground rounded-2xl font-bold hover:bg-white/5 transition-colors"
         >
           <RotateCcw className="h-4 w-4" />
           كراسة الأخطاء
@@ -45,7 +45,7 @@ const AllDoneScreen = ({ reviewed }) => (
 
 // ── Empty queue screen ────────────────────────────────────────────────────
 const NothingDueScreen = () => (
-  <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 text-center">
+  <div className="bg-background flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-emerald-900/30 rounded-full flex items-center justify-center mx-auto mb-6">
         <CheckCircle2 className="h-12 w-12 text-emerald-400" />
@@ -58,7 +58,7 @@ const NothingDueScreen = () => (
         <Link to="/dashboard/errors" className="px-6 py-3 bg-emerald-500 text-white rounded-2xl font-bold shadow-md hover:bg-emerald-600 transition-all">
           كراسة الأخطاء
         </Link>
-        <Link to="/dashboard" className="px-6 py-3 bg-card border border-white/5 text-foreground rounded-2xl font-bold hover:bg-white/5 transition-colors">
+        <Link to="/dashboard" className="px-6 py-3 bg-card border border-[color:var(--theme-border)] text-foreground rounded-2xl font-bold hover:bg-white/5 transition-colors">
           لوحة التحكم
         </Link>
       </div>
@@ -139,7 +139,7 @@ const ReviewSession = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center">
+      <div className="bg-background flex items-center justify-center">
         <Loader2 className="h-10 w-10 text-emerald-400 animate-spin" />
       </div>
     );
@@ -152,7 +152,7 @@ const ReviewSession = () => {
   const progress = Math.round(((currentIndex + 1) / queue.length) * 100);
 
   return (
-    <div className="min-h-screen bg-background flex flex-col items-center justify-center px-4 py-10">
+    <div className="bg-background flex flex-col items-center justify-center px-4 py-10">
 
       {/* Sheikh Alaa Hamed methodology banner */}
       <div className="w-full max-w-xl mb-5 flex items-center gap-3 bg-amber-950/30 border border-amber-500/20 rounded-2xl px-4 py-3">
@@ -182,10 +182,10 @@ const ReviewSession = () => {
           isSliding ? 'opacity-0 scale-95 -translate-y-1' : 'opacity-100 scale-100 translate-y-0'
         }`}
       >
-        <div className="bg-card border border-white/5 rounded-3xl shadow-2xl shadow-black/40 overflow-hidden">
+        <div className="bg-card border border-[color:var(--theme-border)] rounded-2xl shadow-2xl shadow-black/40 overflow-hidden">
 
           {/* Location header */}
-          <div className="bg-emerald-900/60 px-6 py-4 border-b border-white/5">
+          <div className="bg-emerald-900/60 px-6 py-4 border-b border-[color:var(--theme-border)]">
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-emerald-300/60 text-xs font-black uppercase tracking-widest">
@@ -211,7 +211,7 @@ const ReviewSession = () => {
           </div>
 
           {/* Ayah text */}
-          <div className="px-6 py-6 border-b border-white/5 bg-amber-950/10 min-h-[96px] flex items-center justify-center">
+          <div className="px-6 py-6 border-b border-[color:var(--theme-border)] bg-amber-950/10 min-h-[96px] flex items-center justify-center">
             {current.ayahText ? (
               <p className="font-quran text-3xl text-white text-center leading-loose" dir="rtl">
                 {current.ayahText}
@@ -233,7 +233,7 @@ const ReviewSession = () => {
               <ErrorTypeBadge value={current.errorType} lang="en" />
             </div>
             {current.note && (
-              <p className="text-sm text-zinc-400 mt-2 bg-white/5 rounded-xl px-3 py-2 border border-white/5 italic">
+              <p className="text-sm text-zinc-400 mt-2 bg-white/5 rounded-xl px-3 py-2 border border-[color:var(--theme-border)] italic">
                 "{current.note}"
               </p>
             )}

@@ -287,11 +287,11 @@ const SetupWizard = ({ user, onComplete }) => {
                     onChange={(e) => setFormData(d => ({ ...d, revisionIntensity: e.target.value }))}
                     className="w-full bg-[var(--theme-surface-muted)] border-2 border-[var(--theme-border)] rounded-xl p-3 text-foreground font-semibold outline-none focus:border-emerald-500 transition-all cursor-pointer appearance-none"
                   >
-                    <option value="HIZB" className="bg-slate-900">{tr('1 hizb a day (balanced)', '1 حزب / يوم (متوازن)')}</option>
-                    <option value="1_JUZ" className="bg-slate-900">{tr('1 juz a day (strong)', '1 جزء / يوم (قوي)')}</option>
-                    <option value="2_JUZ" className="bg-slate-900">{tr('2 juz a day (intensive)', '2 جزء / يوم (مكثف)')}</option>
-                    <option value="RUB_EL_HIZB" className="bg-slate-900">{tr('1 quarter a day (light)', '1 ربع / يوم (خفيف)')}</option>
-                    <option value="NONE" className="bg-slate-900">{tr('No revision plan (not recommended)', 'لا يوجد خطة مراجعة (غير مستحسن)')}</option>
+                    <option value="HIZB" className="bg-[color:var(--theme-surface-muted)]">{tr('1 hizb a day (balanced)', '1 حزب / يوم (متوازن)')}</option>
+                    <option value="1_JUZ" className="bg-[color:var(--theme-surface-muted)]">{tr('1 juz a day (strong)', '1 جزء / يوم (قوي)')}</option>
+                    <option value="2_JUZ" className="bg-[color:var(--theme-surface-muted)]">{tr('2 juz a day (intensive)', '2 جزء / يوم (مكثف)')}</option>
+                    <option value="RUB_EL_HIZB" className="bg-[color:var(--theme-surface-muted)]">{tr('1 quarter a day (light)', '1 ربع / يوم (خفيف)')}</option>
+                    <option value="NONE" className="bg-[color:var(--theme-surface-muted)]">{tr('No revision plan (not recommended)', 'لا يوجد خطة مراجعة (غير مستحسن)')}</option>
                   </select>
                 </div>
               </div>

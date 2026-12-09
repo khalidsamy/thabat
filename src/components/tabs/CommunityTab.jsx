@@ -94,7 +94,7 @@ const CommunityTab = ({ progress, itemVariants }) => {
                 onChange={(e) => setNewReflection(e.target.value)}
                 placeholder={t('community.placeholder')}
                 maxLength={200}
-                className="w-full h-32 bg-slate-900 shadow-inner rounded-2xl p-4 text-foreground border-none focus:ring-2 focus:ring-emerald-500 transition-all resize-none font-medium"
+                className="w-full h-32 bg-[color:var(--theme-surface-muted)] shadow-inner rounded-2xl p-4 text-foreground border-none focus:ring-2 focus:ring-emerald-500 transition-all resize-none font-medium"
               />
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500">
@@ -134,7 +134,7 @@ const CommunityTab = ({ progress, itemVariants }) => {
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: index * 0.05 }}
-                className="group bg-card/40 hover:bg-emerald-500/5 border border-white/5 p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-emerald-500/20 transition-all backdrop-blur-md"
+                className="group bg-card/40 hover:bg-emerald-500/5 border border-[color:var(--theme-border)] p-6 rounded-3xl shadow-sm hover:shadow-xl hover:border-emerald-500/20 transition-all backdrop-blur-md"
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">

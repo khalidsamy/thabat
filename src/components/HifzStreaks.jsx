@@ -42,7 +42,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
 
   return (
     <div className="lg:col-span-4 group h-full">
-      <div className="bg-card/40 border border-white/5 rounded-3xl p-8 shadow-xl shadow-black/5 h-full min-h-[320px] flex flex-col justify-between transition-all duration-300 hover:shadow-emerald-500/10 backdrop-blur-md relative overflow-hidden group">
+      <div className="bg-card/40 border border-[color:var(--theme-border)] rounded-3xl p-8 shadow-xl shadow-black/5 h-full min-h-[320px] flex flex-col justify-between transition-all duration-300 hover:shadow-emerald-500/10 backdrop-blur-md relative overflow-hidden group">
         {/* Dynamic Background Glow Based on Mood */}
         <div className={`absolute top-0 right-0 w-64 h-64 -mr-32 -mt-32 blur-3xl opacity-20 transition-colors duration-1000 ${
           mood.bgColor.replace('/10', '/30')
@@ -66,7 +66,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
             {onVisualize && (
                 <button 
                     onClick={onVisualize}
-                    className="p-3 bg-slate-800 text-white rounded-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-xl shadow-black/5 border border-white/10 active:scale-95 group/btn"
+                    className="p-3 bg-slate-800 text-white rounded-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-xl shadow-black/5 border border-[color:var(--theme-border)] active:scale-95 group/btn"
                     title={tr('Visualize Surah', 'تصوّر السورة')}
                 >
                     <Sparkles className="h-5 w-5 group-hover/btn:animate-spin" />
@@ -79,7 +79,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
         <div className="relative mt-auto">
             <button
                 onClick={onVisualize}
-                className="w-full bg-slate-900 border border-white/10 text-white font-black py-4 rounded-3xl shadow-xl shadow-black/20 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 active:scale-95"
+                className="w-full bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-white font-black py-4 rounded-3xl shadow-xl shadow-black/20 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 active:scale-95"
             >
                 <span>{t('dashboard.visualize') || tr('Visualize', 'تصوّر')}</span>
             </button>

@@ -50,7 +50,7 @@ const Review = (props) => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {(getDailyTasks(progress?.totalMemorized || 0, progress?.currentPage || 1) || []).map((task) => (
-            <div key={task.id} className="bg-card/40 border border-white/5 rounded-3xl p-8 hover:shadow-2xl hover:border-amber-500/30 transition-all duration-300 group shadow-xl shadow-black/40 relative overflow-hidden">
+            <div key={task.id} className="bg-card/40 border border-[color:var(--theme-border)] rounded-3xl p-8 hover:shadow-2xl hover:border-amber-500/30 transition-all duration-300 group shadow-xl shadow-black/40 relative overflow-hidden">
                <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:scale-150 transition-transform duration-1000"></div>
               
               <div className="relative flex items-center gap-5 mb-6">
@@ -84,7 +84,7 @@ const Review = (props) => {
                 <Link 
                     key={tool.title} 
                     to={tool.path}
-                    className="flex flex-col items-center justify-center p-12 bg-card/40 border border-white/10 rounded-3xl shadow-xl shadow-black/40 hover:scale-[1.03] hover:shadow-2xl transition-all text-center group relative overflow-hidden"
+                    className="flex flex-col items-center justify-center p-12 bg-card/40 border border-[color:var(--theme-border)] rounded-3xl shadow-xl shadow-black/40 hover:scale-[1.03] hover:shadow-2xl transition-all text-center group relative overflow-hidden"
                 >
                     <div className="absolute inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/[0.02] transition-colors duration-500"></div>
                     <div className={`p-6 rounded-3xl mb-6 transition-all duration-500 group-hover:scale-110 shadow-lg ${tool.color}`}>

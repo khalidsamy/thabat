@@ -21,7 +21,7 @@ const Node = ({ x, y, label, subLabel, isCenter, delay = 0, isArabic }) => (
       width={isCenter ? 160 : 120}
       height={isCenter ? 70 : 50}
       rx={isCenter ? 20 : 14}
-      className={`${isCenter ? 'fill-emerald-500 shadow-xl' : 'fill-[#18181b] border border-white/10'} shadow-2xl transition-all hover:brightness-110`}
+      className={`${isCenter ? 'fill-emerald-500 shadow-xl' : 'fill-[#18181b] border border-[color:var(--theme-border)]'} shadow-2xl transition-all hover:brightness-110`}
       style={{ filter: 'drop-shadow(0 10px 15px rgba(0,0,0,0.3))' }}
     />
     <text
@@ -124,10 +124,10 @@ const MindMapModal = ({ isOpen, onClose, pageNumber = 1 }) => {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-5xl aspect-[4/3] max-h-[90vh] glass-card rounded-2xl overflow-hidden flex flex-col border border-white/5"
+              className="relative w-full max-w-5xl aspect-[4/3] max-h-[90vh] glass-card rounded-2xl overflow-hidden flex flex-col border border-[color:var(--theme-border)]"
             >
               {/* Header */}
-              <div className="flex items-center justify-between p-6 sm:p-8 border-b border-white/5 bg-white/[0.02]">
+              <div className="flex items-center justify-between p-6 sm:p-8 border-b border-[color:var(--theme-border)] bg-white/[0.02]">
                 <div className="flex items-center gap-4">
                   <div className="w-12 h-12 bg-emerald-500/10 rounded-2xl flex items-center justify-center border border-emerald-500/20">
                     <Layout className="h-6 w-6 text-emerald-400" />
@@ -224,7 +224,7 @@ const MindMapModal = ({ isOpen, onClose, pageNumber = 1 }) => {
                             animate={{ opacity: 1, y: 0 }}
                             className="absolute bottom-8 left-1/2 -translate-x-1/2 w-full max-w-lg px-4"
                         >
-                            <div className="bg-[#18181b]/80 backdrop-blur-xl border border-white/10 p-5 rounded-3xl shadow-2xl flex items-start gap-4">
+                            <div className="bg-[#18181b]/80 backdrop-blur-xl border border-[color:var(--theme-border)] p-5 rounded-3xl shadow-2xl flex items-start gap-4">
                                 <div className="w-10 h-10 shrink-0 bg-amber-500/10 rounded-xl flex items-center justify-center border border-amber-500/20">
                                     <Info className="h-5 w-5 text-amber-400" />
                                 </div>

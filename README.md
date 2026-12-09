@@ -1,41 +1,58 @@
 # Thabat | ثبات
 
-Thabat is a Quran memorisation and revision-tracking application concept focused on helping learners organise memorisation and revision.
+Thabat is a Quran memorisation (hifz) companion. It tracks what you have memorised, plans your revision, and listens to you recite to check your recall. Arabic and English, dark and light, built mobile-first for a 390px phone.
 
-## Project structure
+Live: https://thabat-app-eight.vercel.app
+API: https://thabat-backend-ifhu.onrender.com/api (separate repo: [thabat-backend](https://github.com/khalidsamy/thabat-backend))
 
-- **Frontend:** React 19, Vite, React Router, Tailwind CSS, and supporting UI/data libraries.
-- **Backend:** maintained in a separate repository: [thabat-backend](https://github.com/khalidsamy/thabat-backend).
+## What the app does
 
-## Current status
+- **Dashboard** - today's mission, memorised-page gauge, streak and heart, catch-up card, daily verse, achievement badges.
+- **Recite** - the recitation check. You pick a surah and range and recite aloud; the browser's Arabic speech recognition transcribes you, the transcript is normalised (diacritics and hamza variants folded) and diffed word by word against the target ayahs with a Levenshtein similarity score. You get a mastery score, the words you missed, and correction reps for the ones you stumbled on. Finishing a session logs the pages and updates your progress.
+- **Listen** - surah library with a reciter picker and a docked audio player, so you can hear a passage before reciting it.
+- **Progress** - pages memorised over time (chart), mastery heatmap per juz, exam history and results, weak areas.
+- **Review** - spaced revision queue, review sessions, error log (mistakes with their type and ayah), mutashabihat log (similar-sounding passages you confuse, with a dedicated review mode).
+- **Community** - shared progress, leaderboard.
+- **Profile / Settings** - goal, daily capacity, revision intensity, review pace, language, theme, account.
+- **Assistant** - a chat sheet that answers from the backend.
 
-The frontend is deployed and working: registration, sign-in, the dashboard, progress, review, listening, community and the assistant all load, and the assistant answers through the separate backend. It runs on Vercel at https://thabat-app-eight.vercel.app and talks to the API in the backend repository.
+## Recitation check
+
+Everything runs in the browser on the Web Speech API (`SpeechRecognition`, `ar-SA`); no audio is uploaded. `src/hooks/useSmartRecitationEngine.js` owns recognition restarts and the similarity threshold, `src/hooks/useVoiceCorrection.js` does the normalisation, word-level diff and mastery score, and `src/hooks/useVoiceRecognition.js` wraps the raw API. Chrome or Safari on a device with a microphone is required for the check; everything else works without it.
+
+## Stack
+
+- React 19, Vite, JavaScript
+- React Router
+- Tailwind CSS v4 (tokens in `src/index.css` and `src/styles/theme.css`)
+- Framer Motion, Recharts, lucide-react
+- i18next / react-i18next (Arabic + English)
+- axios, jsPDF, html2canvas (progress export), canvas-confetti
+- vite-plugin-pwa (installable, offline shell)
+- Backend: Express API in [thabat-backend](https://github.com/khalidsamy/thabat-backend), deployed on Render
+
+## Design system
+
+The UI follows one direction: a quiet mushaf margin. Paper surfaces, hairline rules, one green ink for anything active, amber kept for the heart and streak only. No glass, no glow, no gradients, flat cards, one radius scale, one type scale. Colour, radius, spacing and shadow come from CSS variables in `src/index.css` (with dark and light mappings in `src/styles/theme.css`) so screens never hardcode palette values. Navigation on a phone is a single docked tab bar (Home, Recite, Listen, Progress, More); there are no floating action buttons.
 
 ## Run locally
 
-Requirements: Node.js and npm.
+Requirements: Node.js 18+ and npm.
 
 ```bash
 npm install
 npm run dev
 ```
 
-To create a production build:
+The API base defaults to `http://localhost:3001/api`. Point it elsewhere with `VITE_API_BASE_URL` in a `.env` file. The backend allows requests from the local dev origin; if you run the frontend on another port, proxy it.
 
 ```bash
-npm run build
+npm run build     # production build
+npm run preview   # serve the build
+npm run lint
 ```
 
-## Tech stack
-
-- React 19
-- Vite
-- JavaScript
-- Tailwind CSS
-- React Router
-- Axios
-- Framer Motion
-- Recharts
+Deploys go out from Vercel on push. The five heaviest routes are imported eagerly on purpose - lazy-loading them hangs the app on the splash screen, so do not convert them.
 
 ## Repository
 

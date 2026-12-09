@@ -11,12 +11,16 @@ const ProgressChart = ({ refreshTrigger }) => {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
-    const fetch = async () => {
+    let cancelled = false;
+    const fetch = async (attempt = 0) => {
       try {
         setIsLoading(true);
         setError(null);
         const res = await api.get('/progress/chart');
+        if (cancelled) return;
         if (res.data.success) {
           setData(
             (res.data.chart || []).map(item => ({
@@ -26,42 +30,55 @@ const ProgressChart = ({ refreshTrigger }) => {
           );
         }
       } catch {
+        if (cancelled) return;
+        // The free backend sleeps, so a first request can fail while it wakes.
+        // One quiet retry covers that; after that the user gets a retry action
+        // instead of a dead error line.
+        if (attempt === 0) {
+          setTimeout(() => { if (!cancelled) fetch(1); }, 1500);
+          return;
+        }
         setError(tr('Unable to load chart data.', 'تعذّر تحميل بيانات الرسم.'));
       } finally {
-        setIsLoading(false);
+        if (!cancelled) setIsLoading(false);
       }
     };
     fetch();
-  }, [refreshTrigger]);
+    return () => { cancelled = true; };
+  }, [refreshTrigger, reloadKey]);
 
   if (isLoading) {
     return (
-      <div className="glass-card rounded-3xl p-8 flex items-center justify-center" style={{ height: 400 }}>
-        <svg className="animate-spin h-10 w-10 text-emerald-500 opacity-50" fill="none" viewBox="0 0 24 24">
-          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-        </svg>
+      <div className="glass-card flex h-40 items-center justify-center p-4">
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-[color:var(--theme-border-strong)] border-t-[color:var(--theme-accent)]" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="glass-card rounded-3xl p-8 flex items-center justify-center" style={{ height: 400 }}>
-        <p className="text-sm font-bold text-rose-500">{error}</p>
+      <div className="glass-card flex flex-col items-center justify-center gap-2 p-6 text-center">
+        <p className="text-sm text-[color:var(--theme-text-muted)]">{error}</p>
+        <button
+          type="button"
+          onClick={() => setReloadKey((key) => key + 1)}
+          className="h-9 rounded-lg border border-[color:var(--theme-border)] px-3 text-sm font-semibold text-foreground"
+        >
+          {tr('Try again', 'أعد المحاولة')}
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="glass-card rounded-3xl p-6 sm:p-10">
-      <h3 className="text-xl font-black text-foreground mb-8 uppercase tracking-widest">
+    <div className="glass-card p-4">
+      <h3 className="mb-3 text-base font-semibold text-foreground">
         {t('chart.title')}
       </h3>
 
       {/* Fixed pixel height — ResponsiveContainer cannot measure a percentage
           height from a flex parent that has no explicit size set. */}
-      <div style={{ width: '100%', height: 360 }}>
+      <div className="h-[220px] w-full sm:h-[280px]">
         {data.length > 0 ? (
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart data={data} margin={{ top: 5, right: 0, left: -20, bottom: 0 }}>

@@ -59,7 +59,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
               </div>
             </div>
 
-            <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-white/5">
+            <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-[color:var(--theme-border)]">
               <div className="px-4 py-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
                 <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">{tr('Focus', 'التركيز')}</p>
                 <p className="text-sm font-black text-emerald-400 capitalize">{({ new: tr('New hifz', 'حفظ جديد'), review: tr('Review', 'مراجعة'), stability: tr('Stability', 'تثبيت') }[mission.part2?.type.toLowerCase()] || mission.part2?.type)}</p>
@@ -81,7 +81,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
               className={`p-6 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden group/task ${
                 task.completed 
                   ? 'border-emerald-500/30 bg-emerald-500/5' 
-                  : 'border-white/5 bg-white/[0.03] hover:border-emerald-500/20'
+                  : 'border-[color:var(--theme-border)] bg-white/[0.03] hover:border-emerald-500/20'
               }`}
             >
               {task.completed && (
@@ -108,7 +108,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-white/5 flex items-center justify-between">
+              <div className="mt-6 pt-6 border-t border-[color:var(--theme-border)] flex items-center justify-between">
                 <span className={`text-[10px] font-black uppercase tracking-[0.15em] ${
                   task.completed ? 'text-emerald-400' : 'text-slate-500'
                 }`}>

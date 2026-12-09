@@ -99,7 +99,7 @@ const Register = () => {
           <div className="h-1 w-12 bg-emerald-500 rounded-full"></div>
         </div>
 
-        <div className="text-center mb-6 p-4 bg-emerald-900/10 rounded-3xl border border-white/5">
+        <div className="text-center mb-6 p-4 bg-emerald-900/10 rounded-3xl border border-[color:var(--theme-border)]">
           <p className="text-lg sm:text-xl font-black text-emerald-800 dark:text-emerald-100 leading-relaxed" dir="rtl">
             {QURAN_VERSE.arabic}
           </p>
@@ -108,7 +108,7 @@ const Register = () => {
           </p>
         </div>
 
-        <div className="bg-card/80 border border-white/5 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-4 py-5 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
+        <div className="bg-card/80 border border-[color:var(--theme-border)] rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-4 py-5 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
           <style>{`
             .elite-input input {
               height: 52px !important;

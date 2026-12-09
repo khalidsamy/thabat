@@ -57,11 +57,11 @@ const RecoveryCard = ({ onStartSmall }) => {
           </div>
         </div>
 
-        <div className="w-full bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-white/5 space-y-3">
+        <div className="w-full bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-[color:var(--theme-border)] space-y-3">
           <p className="text-base font-bold text-foreground leading-snug line-clamp-3" dir="rtl">
              "{hadith.text}"
           </p>
-          <div className="flex justify-between items-center border-t border-white/5 pt-3">
+          <div className="flex justify-between items-center border-t border-[color:var(--theme-border)] pt-3">
             <p className="text-[9px] font-black text-rose-400/60 uppercase tracking-widest" dir="rtl">
               — {hadith.source}
             </p>

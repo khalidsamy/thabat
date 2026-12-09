@@ -53,7 +53,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative w-full bg-slate-950 border-t border-white/5 pt-20 pb-10 overflow-hidden" dir="rtl">
+    <footer className="relative w-full bg-[color:var(--theme-background)] border-t border-[color:var(--theme-border)] pt-20 pb-10 overflow-hidden" dir="rtl">
       {/* Decorative background elements */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-64 h-64 bg-teal-500/5 blur-[100px] rounded-full pointer-events-none" />
@@ -90,7 +90,7 @@ const Footer = () => {
                   key={idx}
                   href={social.href}
                   whileHover={{ y: -3, scale: 1.1 }}
-                  className="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
+                  className="w-10 h-10 rounded-xl bg-white/5 border border-[color:var(--theme-border)] flex items-center justify-center text-slate-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-colors"
                 >
                   <social.Icon className="h-5 w-5" />
                 </motion.a>
@@ -145,7 +145,7 @@ const Footer = () => {
               <input 
                 type="email" 
                 placeholder="بريدك الإلكتروني" 
-                className="w-full bg-white/5 border border-white/10 rounded-2xl py-4 flex-row-reverse px-12 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 outline-none transition-all"
+                className="w-full bg-white/5 border border-[color:var(--theme-border)] rounded-2xl py-4 flex-row-reverse px-12 text-sm text-white placeholder:text-slate-600 focus:border-emerald-500 outline-none transition-all"
               />
               <Mail className="absolute right-4 top-1/2 -translate-y-1/2 h-5 w-5 text-slate-500 group-focus-within:text-emerald-500 transition-colors" />
               <button className="absolute left-2 top-2 bottom-2 px-4 bg-emerald-500 text-zinc-950 rounded-xl flex items-center justify-center hover:bg-emerald-400 transition-colors active:scale-95 shadow-lg shadow-emerald-500/20">
@@ -166,7 +166,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <motion.div 
-          className="mt-20 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6"
+          className="mt-20 pt-8 border-t border-[color:var(--theme-border)] flex flex-col md:flex-row items-center justify-between gap-6"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}

@@ -41,7 +41,7 @@ const ReviewTab = ({ progress, itemVariants }) => {
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {(getDailyTasks(progress?.totalMemorized || 0, progress?.currentPage || 1) || []).map((task) => (
-            <div key={task.id} className="bg-card/50 border border-white/5 rounded-2xl p-5 hover:border-amber-500/30 transition-colors group shadow-sm shadow-black/5 backdrop-blur-md">
+            <div key={task.id} className="bg-card/50 border border-[color:var(--theme-border)] rounded-2xl p-5 hover:border-amber-500/30 transition-colors group shadow-sm shadow-black/5 backdrop-blur-md">
               <div className="flex items-center gap-4 mb-3">
                 <div className="p-2.5 bg-amber-500/10 rounded-xl text-amber-400 group-hover:scale-110 transition-transform">
                   {task.id === 'new_hifz' ? <BookOpen className="h-5 w-5" /> : task.id === 'intensive_review' ? <Flame className="h-5 w-5" /> : <Calendar className="h-5 w-5" />}
@@ -73,7 +73,7 @@ const ReviewTab = ({ progress, itemVariants }) => {
                 <Link 
                     key={tool.title} 
                     to={tool.path}
-                    className="flex flex-col items-center justify-center p-8 bg-card/40 border border-white/5 rounded-3xl shadow-lg shadow-black/5 hover:scale-105 transition-all text-center group backdrop-blur-md"
+                    className="flex flex-col items-center justify-center p-8 bg-card/40 border border-[color:var(--theme-border)] rounded-3xl shadow-lg shadow-black/5 hover:scale-105 transition-all text-center group backdrop-blur-md"
                 >
                     <div className={`p-4 rounded-2xl mb-4 transition-transform group-hover:scale-110 ${tool.color}`}>
                         <tool.icon className="h-8 w-8" />

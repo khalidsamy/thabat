@@ -55,7 +55,7 @@ const AppStatusBanners = () => {
         <div
           role="status"
           aria-live="polite"
-          className="fixed inset-x-4 bottom-40 z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border-s-4 border-sky-400 bg-slate-900 px-4 py-3 text-white shadow-xl"
+          className="fixed inset-x-4 bottom-40 z-[60] mx-auto flex max-w-md items-center gap-3 rounded-2xl border-s-4 border-sky-400 bg-[color:var(--theme-surface-muted)] px-4 py-3 text-white shadow-xl"
         >
           <RefreshCw className="h-5 w-5 shrink-0 text-sky-300" aria-hidden="true" />
           <span className="flex-1 text-sm font-medium">

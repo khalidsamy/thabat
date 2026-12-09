@@ -7,12 +7,12 @@ const AchievementBadges = ({ pages = 0 }) => {
   const tr = useTr();
   const { t } = useTranslation();
   return (
-    <div className="bg-card/40 border border-white/5 rounded-3xl p-8 shadow-xl shadow-black/40 transition-all duration-300">
+    <div className="bg-card/40 border border-[color:var(--theme-border)] rounded-3xl p-8 shadow-xl shadow-black/40 transition-all duration-300">
       <div className="flex items-center justify-between mb-8">
         <h3 className="text-xl font-black text-foreground uppercase tracking-tight">
           {t('achievements.title')}
         </h3>
-        <p className="text-[10px] font-black text-slate-500 bg-slate-900 px-4 py-2 rounded-full border border-white/5 uppercase tracking-widest">
+        <p className="text-[10px] font-black text-slate-500 bg-[color:var(--theme-surface-muted)] px-4 py-2 rounded-full border border-[color:var(--theme-border)] uppercase tracking-widest">
           {MILESTONES.filter(m => pages >= m.pages).length} / {MILESTONES.length} {t('achievements.unlocked')}
         </p>
       </div>
@@ -29,7 +29,7 @@ const AchievementBadges = ({ pages = 0 }) => {
               className={`flex-shrink-0 w-44 snap-start p-6 rounded-3xl border transition-all duration-500 relative group ${
                 isUnlocked 
                   ? 'bg-gradient-to-br from-slate-800 to-slate-900 border-amber-500/10 shadow-xl shadow-amber-500/5' 
-                  : 'bg-slate-900/50 border-transparent opacity-50'
+                  : 'bg-[color:var(--theme-surface-muted)] border-transparent opacity-50'
               }`}
             >
               {isUnlocked && (

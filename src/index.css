@@ -320,26 +320,13 @@
   animation: glow-pulse 3s infinite ease-in-out;
 }
 
-/* An explicitly dark surface, independent of the active theme.
-   Text inside keeps the light tokens so a dark panel never shows
-   theme-dark text on its own dark background. */
+/* A panel that used to force a dark surface regardless of the theme.
+   Two visual languages on one page read as two products, so the class now
+   maps to the normal themed surface and keeps its name for the call sites. */
 @layer components {
   .surface-dark {
-    --theme-text: #f8fafc;
-    --theme-text-muted: #94a3b8;
-    --theme-background: #0b1220;
-    --theme-background-elevated: #111a2b;
-    --theme-border: rgba(255, 255, 255, 0.08);
-    /* Tailwind colour tokens resolve at :root, so redeclare them here
-       or text-foreground keeps the light-theme value inside a dark panel. */
-    --color-foreground: #f8fafc;
-    --color-background: #0b1220;
-    --color-card: #111a2b;
-    --color-card-foreground: #f8fafc;
-    --color-secondary-foreground: #cbd5e1;
-    --color-border: rgba(255, 255, 255, 0.08);
-    background-color: #0b1220;
-    color: #f8fafc;
+    background-color: var(--theme-surface-raised);
+    color: var(--theme-text);
   }
 }
 

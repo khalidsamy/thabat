@@ -31,7 +31,8 @@ const Home = (props) => {
     itemVariants, 
     onVisualize, 
     reciteLocked, 
-    refreshData 
+    refreshData,
+    profileLoaded,
   } = { 
     progress: context?.progress || {}, 
     user: context?.user || {}, 
@@ -92,7 +93,8 @@ const Home = (props) => {
     setShowCatchUp(false);
   };
 
-  if (user && !user.setupCompleted) {
+  // Only offer onboarding once the profile has answered and still says unfinished.
+  if (profileLoaded && user && !user.setupCompleted) {
     return <SetupWizard user={user} onComplete={refreshData} />;
   }
 

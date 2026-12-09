@@ -76,26 +76,26 @@ const Progress = (props) => {
     : (isArabic ? 'بدون خطة' : 'No Active Plan');
 
   return (
-    <div className="space-y-8 pb-32">
+    <div className="space-y-4">
       {/* Header with Export Action */}
-      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6 sm:p-8 rounded-2xl border-emerald-500/10 bg-gradient-to-r from-emerald-500/[0.02] to-transparent">
-         <div>
-            <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{t('dashboard.stats_overview') || (isArabic ? 'نظرة العامة' : 'Stats Overview')}</h1>
-            <p className="text-sm font-bold text-slate-400 mt-1">{isArabic ? 'تتبع تقدمك في حفظ ومراجعة القرآن الكريم' : 'Track your Hifz & Revision journey patterns'}</p>
+      <motion.div variants={itemVariants} className="glass-card flex flex-wrap items-center justify-between gap-3 p-4">
+         <div className="min-w-0">
+            <h1 className="text-lg font-bold text-foreground sm:text-xl">{t('dashboard.stats_overview') || (isArabic ? 'نظرة عامة على إحصائياتك' : 'Stats Overview')}</h1>
+            <p className="mt-0.5 text-sm text-[color:var(--theme-text-muted)]">{isArabic ? 'تتبع تقدمك في الحفظ والمراجعة' : 'Track your Hifz and revision'}</p>
          </div>
-         <div className="flex flex-col gap-3 sm:flex-row">
+         <div className="flex items-center gap-2">
          <button
             type="button"
             onClick={handleShareCard}
             disabled={isSharing}
-            className={`flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all active:scale-95 ${
+            className={`flex h-10 items-center justify-center gap-2 rounded-lg border border-[color:var(--theme-border)] px-3 text-sm font-semibold transition-colors ${
               isSharing
-                ? 'bg-slate-800 text-slate-500 cursor-not-allowed'
-                : 'bg-white/5 text-white border border-white/10 hover:bg-white/10'
+                ? 'cursor-not-allowed text-[color:var(--theme-text-muted)]'
+                : 'text-foreground hover:bg-[color:var(--theme-surface-muted)]'
             }`}
          >
             {isSharing ? (
-               <div className="h-4 w-4 border-2 border-slate-600 border-t-emerald-500 rounded-full animate-spin" />
+               <div className="h-4 w-4 animate-spin rounded-full border-2 border-[color:var(--theme-border-strong)] border-t-[color:var(--theme-accent)]" />
             ) : (
                <Share2 className="h-4 w-4" />
             )}
@@ -104,14 +104,14 @@ const Progress = (props) => {
          <button
             onClick={handleDownloadReport}
             disabled={isGenerating}
-            className={`flex items-center justify-center gap-3 px-6 py-4 rounded-2xl font-black text-xs uppercase tracking-widest transition-all active:scale-95 ${
-              isGenerating 
-                ? 'bg-slate-800 text-slate-500 cursor-not-allowed' 
-                : 'bg-emerald-500 text-zinc-950 shadow-xl shadow-emerald-500/20 hover:bg-emerald-400'
+            className={`flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold transition-colors ${
+              isGenerating
+                ? 'cursor-not-allowed bg-[color:var(--theme-surface-muted)] text-[color:var(--theme-text-muted)]'
+                : 'bg-[color:var(--theme-accent)] text-[color:var(--theme-background)]'
             }`}
          >
             {isGenerating ? (
-               <div className="h-4 w-4 border-2 border-slate-600 border-t-emerald-500 rounded-full animate-spin" />
+               <div className="h-4 w-4 animate-spin rounded-full border-2 border-[color:var(--theme-border-strong)] border-t-[color:var(--theme-accent)]" />
             ) : (
                <Download className="h-4 w-4" />
             )}
@@ -123,14 +123,14 @@ const Progress = (props) => {
       <MasteryHeatmap user={user} progress={progress} itemVariants={itemVariants} />
 
       {/* Rank and Overall Mastery */}
-      <motion.section variants={itemVariants} className="mb-10">
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
+      <motion.section variants={itemVariants}>
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-foreground">
             {t('dashboard.overall_mastery')}
           </h2>
-          <div className="h-px flex-1 bg-gradient-to-r from-emerald-500/20 to-transparent ms-4"></div>
+          <div className="ms-3 h-px flex-1 bg-[color:var(--theme-border)]"></div>
         </div>
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 gap-4">
           <HifzProgress current={progress?.totalMemorized || 0} total={progress?.totalMushafPages || 604} label={t('dashboard.overall_mastery')} />
         </div>
       </motion.section>
@@ -147,13 +147,13 @@ const Progress = (props) => {
 
       {/* Statistics Grid */}
       <motion.section variants={itemVariants}>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold tracking-tight text-foreground">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-semibold text-foreground">
             {isArabic ? 'إحصائيات الحفظ' : t('dashboard.hifz_stats')}
           </h2>
-          <div className="h-px flex-1 bg-gradient-to-r from-emerald-500/20 to-transparent ms-4"></div>
+          <div className="ms-3 h-px flex-1 bg-[color:var(--theme-border)]"></div>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           <StatCard 
             title={isArabic ? 'الصفحة الحالية' : t('dashboard.current_page')}
             value={progress?.currentPage || 1} 
@@ -184,11 +184,10 @@ const Progress = (props) => {
 
       {/* Quick Exam Trigger Section */}
       <motion.section variants={itemVariants}>
-        <div className="glass-card p-8 rounded-2xl border-sky-500/10 bg-gradient-to-br from-sky-500/[0.03] to-transparent flex flex-col sm:flex-row items-center justify-between gap-6 overflow-hidden relative group">
-          <div className="absolute -right-4 -top-4 w-32 h-32 bg-sky-500/5 blur-3xl rounded-full transition-all group-hover:scale-150" />
-          <div className="relative space-y-2 text-center sm:text-left">
-            <h3 className="text-xl font-black text-white">{isArabic ? 'اختبر ثباتك' : 'Test Your Thabat'}</h3>
-            <p className="text-sm text-slate-400 font-bold max-w-sm">
+        <div className="glass-card flex flex-wrap items-center justify-between gap-3 p-4">
+          <div className="min-w-0">
+            <h3 className="text-base font-semibold text-foreground">{isArabic ? 'اختبر ثباتك' : 'Test your thabat'}</h3>
+            <p className="mt-0.5 text-sm text-[color:var(--theme-text-muted)]">
                 {isArabic 
                    ? 'سيقوم النظام باقتراح آيات عشوائية من محفوظك لاختبار جودة الربط.' 
                    : 'The system will pick random verses from your memorized range to test your stability.'}
@@ -196,7 +195,7 @@ const Progress = (props) => {
           </div>
           <button 
             onClick={() => setIsExamOpen(true)}
-            className="relative px-8 py-4 bg-sky-500 text-zinc-950 font-black rounded-2xl shadow-xl shadow-sky-500/20 active:scale-95 transition-all whitespace-nowrap"
+            className="h-10 shrink-0 rounded-lg bg-[color:var(--theme-accent)] px-3 text-sm font-semibold text-[color:var(--theme-background)]"
           >
             {isArabic ? 'ابدأ الاختبار السريع' : 'Start Quick Test'}
           </button>
@@ -212,12 +211,12 @@ const Progress = (props) => {
 
       {/* Weak Areas (Mawaqi' al-Khata') - Sheikh Alaa Pedagogy */}
       <motion.section variants={itemVariants}>
-        <div className="flex items-center justify-between mb-6">
-          <h2 className="text-xl font-bold tracking-tight text-foreground flex items-center gap-2">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="flex items-center gap-2 text-base font-semibold text-foreground">
             <ShieldAlert className="h-5 w-5 text-rose-500" />
             {isArabic ? 'مواضع الضعف (تحتاج تثبيت)' : "Weak Areas (Needs Stabilization)"}
           </h2>
-          <div className="h-px flex-1 bg-gradient-to-r from-rose-500/20 to-transparent ms-4"></div>
+          <div className="ms-3 h-px flex-1 bg-[color:var(--theme-border)]"></div>
         </div>
 
         {progress?.weakSurahs?.length > 0 ? (
@@ -226,29 +225,29 @@ const Progress = (props) => {
               <motion.div 
                 key={ws.surahNumber || idx}
                 whileHover={{ y: -4 }}
-                className="glass-card p-5 border-l-4 border-l-rose-500 flex items-center justify-between hover:bg-rose-500/[0.02] transition-colors"
+                className="glass-card flex items-center justify-between border-s-2 border-s-rose-500 p-3.5"
               >
                   <div className="space-y-1">
-                      <h4 className="font-black text-foreground text-lg" dir="rtl">{ws.surahName}</h4>
+                      <h4 className="text-sm font-semibold text-foreground" dir="rtl">{ws.surahName}</h4>
                       <p className="text-xs font-bold text-[color:var(--theme-text-muted)] flex items-center gap-1">
                         <History className="h-3 w-3" />
                         {isArabic ? 'آخر تعثر:' : 'Last failed:'} {new Date(ws.lastFailed).toLocaleDateString(isArabic ? 'ar-EG' : 'en-US')}
                       </p>
                   </div>
                   <div className="text-right">
-                      <p className="text-[10px] font-black uppercase tracking-[0.2em] text-rose-500/70 mb-1">{isArabic ? 'عدد الأخطاء' : 'Errors'}</p>
-                      <p className="text-3xl font-black text-rose-400">{ws.errorCount}</p>
+                      <p className="mb-0.5 text-2xs text-[color:var(--theme-text-muted)]">{isArabic ? 'عدد الأخطاء' : 'Errors'}</p>
+                      <p className="text-lg font-semibold tabular-nums text-rose-600">{ws.errorCount}</p>
                   </div>
               </motion.div>
             ))}
           </div>
         ) : (
-          <div className="glass-card p-6 sm:p-10 text-center">
-              <div className="w-16 h-16 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <span className="text-2xl">✨</span>
+          <div className="glass-card p-5 text-center">
+              <div className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-full bg-[color:var(--theme-accent-soft)]">
+                  <ShieldAlert className="h-5 w-5 text-[color:var(--theme-accent)]" />
               </div>
-              <h4 className="font-bold text-foreground mb-2">{isArabic ? 'محفوظك متقن!' : 'Your Hifz is Solid!'}</h4>
-              <p className="text-sm text-[color:var(--theme-text-muted)] max-w-sm mx-auto">
+              <h4 className="mb-1 text-sm font-semibold text-foreground">{isArabic ? 'محفوظك متقن!' : 'Your hifz is solid'}</h4>
+              <p className="mx-auto max-w-sm text-sm text-[color:var(--theme-text-muted)]">
                 {isArabic 
                   ? 'لا توجد سور مصنفة كضعيفة حالياً. استمر في المراجعة للحفاظ على هذا المستوى.' 
                   : 'No surahs are currently flagged as weak. Keep up your revision rotation to maintain this mastery.'}

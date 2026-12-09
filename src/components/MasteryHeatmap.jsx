@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import { getJuzMasteryData } from '../utils/RevisionEngine';
-import { ShieldCheck, Info } from 'lucide-react';
+import { Info } from 'lucide-react';
 import { useTr } from '../i18n/tr';
 
 const MasteryHeatmap = ({ user, progress, itemVariants }) => {
@@ -25,64 +25,50 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
 
   const getLevelColor = (level) => {
     switch (level) {
-      case 0: return 'bg-zinc-800/40 border-transparent';
-      case 1: return 'bg-rose-500/40 border-rose-500/30 ring-1 ring-rose-500/50'; 
-      case 2: return 'bg-emerald-900/40 border-emerald-500/10';
-      case 3: return 'bg-emerald-600/60 border-emerald-400/20';
-      case 4: return 'bg-emerald-400 border-white/20 shadow-[0_0_15px_rgba(52,211,153,0.3)]';
-      default: return 'bg-zinc-800/40 border-transparent';
+      case 0: return 'bg-[color:var(--theme-surface-muted)] border-[color:var(--theme-border)] text-[color:var(--theme-text-muted)]';
+      case 1: return 'bg-rose-500/25 border-rose-500/50 text-rose-700';
+      case 2: return 'bg-[color:var(--theme-accent-soft)] border-[color:var(--theme-border)] text-foreground';
+      case 3: return 'bg-[color:var(--theme-accent)]/45 border-[color:var(--theme-accent)]/50 text-foreground';
+      case 4: return 'bg-[color:var(--theme-accent)] border-[color:var(--theme-accent)] text-[color:var(--theme-background)]';
+      default: return 'bg-[color:var(--theme-surface-muted)] border-[color:var(--theme-border)]';
     }
   };
 
   return (
     <motion.div variants={itemVariants} className="lg:col-span-12">
-      <div className="glass-card rounded-2xl p-4 sm:p-5 overflow-hidden relative">
-        <div className="absolute top-0 right-0 p-8 opacity-5">
-           <ShieldCheck className="w-32 h-32 text-emerald-500" />
-        </div>
+      <div className="glass-card relative overflow-hidden p-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-base font-semibold text-foreground">
+            {tr('Juz stability', 'ثبات الأجزاء')}
+          </h2>
 
-        <div className="relative flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8">
-          <div>
-            <div className="flex items-center gap-2 mb-1">
-              <span className="text-[10px] font-black uppercase tracking-[0.2em] text-emerald-500">
-                {tr('Mastery Heatmap', 'خريطة الإتقان')}
-              </span>
-              <div className="h-px w-8 bg-emerald-500/30"></div>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-black text-foreground tracking-tight">
-              {tr('Juz Stability', 'ثبات الأجزاء')}
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <div className="flex gap-1">
               {[0, 1, 2, 3, 4].map(l => (
-                  <div key={l} className={`w-3 h-3 rounded-[2px] ${getLevelColor(l)}`} />
+                  <div key={l} className={`h-2.5 w-2.5 rounded-sm border ${getLevelColor(l)}`} />
               ))}
             </div>
-            <span className="text-[10px] font-black uppercase tracking-widest text-[color:var(--theme-text-muted)]">
-              {tr('Stability Levels', 'مستويات الثبات')}
+            <span className="text-2xs text-[color:var(--theme-text-muted)]">
+              {tr('Stability', 'مستوى الثبات')}
             </span>
           </div>
         </div>
 
-        {/* The 30 Juz Grid */}
-        <div className="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-3 relative z-10">
+        {/* The 30 Juz Grid: six across so all thirty fit four rows on a phone */}
+        <div className="relative z-10 grid grid-cols-6 gap-1.5 sm:grid-cols-10">
           {juzData.map((juz, idx) => (
             <motion.div
               key={juz.juzNum}
               initial={{ scale: 0.8, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ delay: idx * 0.02 }}
-              whileHover={{ scale: 1.1, zIndex: 20 }}
+              whileHover={{ scale: 1.06, zIndex: 20 }}
               className="group relative cursor-pointer"
               onMouseEnter={(e) => showTip(e, idx)}
               onMouseLeave={() => setTip(null)}
             >
-              <div className={`aspect-square rounded-lg border flex flex-col items-center justify-center transition-all duration-300 ${getLevelColor(juz.level)}`}>
-                <span className={`text-[10px] font-black ${juz.level === 4 ? 'text-zinc-950' : 'text-foreground/70'}`}>
-                    {juz.juzNum}
-                </span>
+              <div className={`flex aspect-square items-center justify-center rounded-md border text-2xs font-semibold tabular-nums ${getLevelColor(juz.level)}`}>
+                {juz.juzNum}
               </div>
 
               {/* Tooltip */}
@@ -90,10 +76,10 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
                 style={tip && tip.idx === idx ? { left: tip.left, width: tip.width, transform: 'none' } : undefined}
                 className={`absolute bottom-full mb-3 p-3 glass-assistive rounded-xl pointer-events-none transition-opacity duration-200 z-50 text-center shadow-2xl border-emerald-500/20 ${tip && tip.idx === idx ? 'opacity-100' : 'opacity-0 left-1/2 -translate-x-1/2 w-40'}`}
               >
-                <p className="text-[10px] font-black text-emerald-500 uppercase tracking-widest mb-1">{tr('Juz', 'الجزء')} {juz.juzNum}</p>
-                <p className="text-[11px] font-bold text-foreground mb-2">{juz.status}</p>
-                <div className="h-px w-full bg-white/5 mb-2" />
-                <p className="text-[9px] font-medium text-slate-400">
+                <p className="mb-1 text-2xs font-semibold text-[color:var(--theme-accent)]">{tr('Juz', 'الجزء')} {juz.juzNum}</p>
+                <p className="mb-2 text-2xs font-semibold text-foreground">{juz.status}</p>
+                <div className="mb-2 h-px w-full bg-[color:var(--theme-border)]" />
+                <p className="text-2xs text-[color:var(--theme-text-muted)]">
                     {juz.reviewCount > 0 ? tr(`${juz.reviewCount} Recitations Logged`, `${juz.reviewCount} تسميعات مسجلة`) : tr('No recent recitations', 'لا توجد تسميعات حديثة')}
                 </p>
                 <div className="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-emerald-900/40" />
@@ -102,10 +88,10 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
           ))}
         </div>
 
-        <div className="mt-8 pt-6 border-t border-white/5 flex flex-wrap gap-8">
-            <div className="flex items-center gap-3">
-                <Info className="w-4 h-4 text-emerald-500" />
-                <p className="text-[10px] font-bold text-slate-400 max-w-xs leading-relaxed">
+        <div className="mt-3 flex flex-wrap gap-2 border-t border-[color:var(--theme-border)] pt-3">
+            <div className="flex items-start gap-2">
+                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[color:var(--theme-text-muted)]" />
+                <p className="max-w-md text-2xs leading-relaxed text-[color:var(--theme-text-muted)]">
                     {tr('Colors indicate stability based on recency, accuracy (3-Error Wall), and voice evaluation scores.', 'تعكس الألوان مدى الثبات بحسب قرب المراجعة ودقتها (جدار الأخطاء الثلاثة) وتقييم التسميع الصوتي.')}
                 </p>
             </div>

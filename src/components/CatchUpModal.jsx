@@ -57,7 +57,7 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
 
                   <button
                     onClick={onReschedule}
-                    className="w-full group p-6 rounded-3xl bg-white/5 border-2 border-white/5 hover:bg-white/10 transition-all text-start flex items-center justify-between active:scale-[0.98]"
+                    className="w-full group p-6 rounded-3xl bg-white/5 border-2 border-[color:var(--theme-border)] hover:bg-white/10 transition-all text-start flex items-center justify-between active:scale-[0.98]"
                   >
                     <div className="flex items-center gap-5">
                       <div className="w-12 h-12 bg-white/10 text-white rounded-2xl flex items-center justify-center">

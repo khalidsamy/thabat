@@ -61,7 +61,7 @@ const ExamHistoryModal = ({ isOpen, onClose, examHistory = [], examStats = {}, i
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               dir={isArabic ? 'rtl' : 'ltr'}
-              className="relative w-full max-w-lg rounded-2xl border border-white/10 bg-slate-900 p-6 sm:p-8 shadow-2xl"
+              className="relative w-full max-w-lg rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] p-6 sm:p-8 shadow-2xl"
             >
               <button
                 type="button"
@@ -83,15 +83,15 @@ const ExamHistoryModal = ({ isOpen, onClose, examHistory = [], examStats = {}, i
               </div>
 
               <div className="mb-6 grid grid-cols-3 gap-3">
-                <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-4 text-center">
+                <div className="rounded-2xl border border-[color:var(--theme-border)] bg-white/[0.03] p-4 text-center">
                   <p className="text-2xl font-black text-white">{total}</p>
                   <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-500">{copy.total}</p>
                 </div>
-                <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-4 text-center">
+                <div className="rounded-2xl border border-[color:var(--theme-border)] bg-white/[0.03] p-4 text-center">
                   <p className="text-2xl font-black text-emerald-400">{passed}</p>
                   <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-500">{copy.passed}</p>
                 </div>
-                <div className="rounded-2xl border border-white/5 bg-white/[0.03] p-4 text-center">
+                <div className="rounded-2xl border border-[color:var(--theme-border)] bg-white/[0.03] p-4 text-center">
                   <p className="text-2xl font-black text-amber-400">{rate}%</p>
                   <p className="mt-1 text-[10px] font-black uppercase tracking-widest text-slate-500">{copy.rate}</p>
                 </div>
@@ -104,7 +104,7 @@ const ExamHistoryModal = ({ isOpen, onClose, examHistory = [], examStats = {}, i
                   {attempts.map((exam, index) => (
                     <li
                       key={`${exam?.date || 'exam'}-${index}`}
-                      className="flex items-center justify-between rounded-xl border border-white/5 bg-white/[0.02] p-4"
+                      className="flex items-center justify-between rounded-xl border border-[color:var(--theme-border)] bg-white/[0.02] p-4"
                     >
                       <div className="flex items-center gap-3">
                         {exam?.status === 'PASSED' ? (

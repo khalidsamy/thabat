@@ -34,6 +34,10 @@ const Dashboard = () => {
   const [reciteLocked, setReciteLocked] = useState(false);
   const [revisionQueue, setRevisionQueue] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  // True once the profile request has actually answered. Without it a failed or
+  // slow profile fetch makes a finished account look unfinished, and Home shows
+  // the onboarding wizard to someone who already completed it.
+  const [profileLoaded, setProfileLoaded] = useState(false);
 
   useEffect(() => {
     if (authUser) setUser(authUser);
@@ -86,7 +90,10 @@ const Dashboard = () => {
     // User profile — fall back to the cached AuthContext value
     if (userResult.status === 'fulfilled' && userResult.value.data.success) {
       const userData = userResult.value.data.data || userResult.value.data.user;
-      if (userData) setUser(userData);
+      if (userData) {
+        setUser({ ...authUser, ...userData });
+        setProfileLoaded(true);
+      }
     } else {
       if (authUser) setUser(authUser);
       if (userResult.status === 'rejected') {
@@ -238,6 +245,7 @@ const Dashboard = () => {
     shareProgress,
     reciteLocked,
     revisionQueue,
+    profileLoaded,
     itemVariants: {
       hidden: { opacity: 0, y: 20 },
       visible: { opacity: 1, y: 0 },
@@ -246,7 +254,7 @@ const Dashboard = () => {
   }), [
     progress, user, dailyVerse, refreshKey, pagesInput,
     handleUpdateSubmit, isUpdating, handleSunnahToggle, isTogglingSunnah,
-    handleVoiceComplete, loadInitialData, shareProgress, reciteLocked, revisionQueue
+    handleVoiceComplete, loadInitialData, shareProgress, reciteLocked, revisionQueue, profileLoaded
   ]);
 
   const isDashboardRoot = location.pathname === '/dashboard' || location.pathname === '/dashboard/';

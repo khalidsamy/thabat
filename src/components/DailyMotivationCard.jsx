@@ -68,7 +68,7 @@ const DailyMotivationCard = ({ dailyVerse, itemVariants }) => {
                   <motion.div
                     key={i}
                     whileHover={{ y: -4, scale: 1.1 }}
-                    className={`w-10 h-10 ${item.bg} rounded-xl flex items-center justify-center border border-white/5 cursor-pointer transition-all shadow-lg shadow-black/5 hover:border-emerald-500/30`}
+                    className={`w-10 h-10 ${item.bg} rounded-xl flex items-center justify-center border border-[color:var(--theme-border)] cursor-pointer transition-all shadow-lg shadow-black/5 hover:border-emerald-500/30`}
                   >
                     <item.icon className={`h-5 w-5 ${item.color}`} />
                   </motion.div>

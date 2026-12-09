@@ -186,7 +186,7 @@ const RecitePremium = (props) => {
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card w-full max-w-lg rounded-2xl p-10 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 blur-3xl rounded-full -mr-16 -mt-16" />
           <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/20"><AlertCircle className="h-10 w-10 text-amber-500" /></div>
-          <h2 className="text-3xl font-black text-foreground">{isArabic ? 'المراجعة أولاً' : 'Review first!'}</h2>
+          <h2 className="text-xl font-bold text-foreground">{isArabic ? 'المراجعة أولاً' : 'Review first!'}</h2>
           <p className="mt-4 text-sm text-slate-400 leading-relaxed">{isArabic ? 'يرجى إتمام ورد المراجعة اليومي أولاً لفتح ميزة التلاوة.' : 'Please complete your daily revision queue before starting new memorization.'}</p>
           <div className="mt-8">
             <button onClick={() => window.location.href = '/dashboard/review'} className="w-full py-4 bg-amber-500 text-white rounded-2xl font-black flex items-center justify-center gap-2 transition-transform active:scale-95">
@@ -203,7 +203,7 @@ const RecitePremium = (props) => {
       <div className="flex min-h-[70vh] items-center justify-center px-4 pb-20">
         <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="glass-card w-full max-w-md rounded-2xl p-8 text-center sm:p-10">
           <div className="mx-auto mb-5 flex h-18 w-18 items-center justify-center rounded-full bg-emerald-500/12"><Trophy className="h-9 w-9 text-emerald-400" /></div>
-          <h2 className="text-3xl font-black text-foreground">{isArabic ? 'تم بحمد الله' : 'Session Complete'}</h2>
+          <h2 className="text-xl font-bold text-foreground">{isArabic ? 'تم بحمد الله' : 'Session Complete'}</h2>
           <div className="mt-8 grid grid-cols-2 gap-4">
             <div className="surface-inset rounded-2xl p-4">
               <p className="text-[10px] font-black uppercase text-emerald-500/70">{isArabic ? 'الإتقان' : 'Accuracy'}</p>
@@ -314,7 +314,7 @@ const RecitePremium = (props) => {
             )}
             </>
           ) : (
-            <div className="surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-2xl border border-white/5 text-center">
+            <div className="surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-2xl border border-[color:var(--theme-border)] text-center">
               <Mic className="h-16 w-16 text-emerald-500/20 mb-6" />
               <h3 className="text-xl font-black text-foreground">{isArabic ? 'اختر السورة للبدء' : 'Select a Surah to Start'}</h3>
               <p className="text-[color:var(--theme-text-muted)] text-sm mt-2">{isArabic ? 'لا يمكن عرض الآيات قبل الاختيار لضمان التثبيت.' : 'Select a range to begin your stealth recitation journey.'}</p>
@@ -346,7 +346,7 @@ const RecitePremium = (props) => {
               </div>
               <div className="space-y-4 max-h-[350px] overflow-y-auto pr-2" dir="rtl">
                 {previousVerses.map(v => (
-                  <div key={v.numberInSurah} className="p-4 rounded-xl bg-white/[0.03] border border-white/5 flex gap-4">
+                  <div key={v.numberInSurah} className="p-4 rounded-xl bg-white/[0.03] border border-[color:var(--theme-border)] flex gap-4">
                     <span className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center text-[10px] font-black">{v.numberInSurah}</span>
                     <p className="font-quran text-xl text-white">{v.text}</p>
                   </div>

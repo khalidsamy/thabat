@@ -213,17 +213,17 @@ const ErrorLog = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background py-8 px-4 sm:px-6 lg:px-8">
+    <div className="bg-background pb-4">
       <div className="max-w-4xl mx-auto">
 
         {/* Page Header */}
-        <div className="mb-10">
+        <div className="mb-4">
           <div className="flex items-center gap-4 mb-2">
-            <div className="p-3.5 bg-rose-900/30 rounded-2xl shadow-sm">
+            <div className="p-3.5 bg-rose-500/10 rounded-2xl shadow-sm">
               <BookMarked className="h-7 w-7 text-rose-400" />
             </div>
             <div>
-              <h1 className="text-3xl font-black text-foreground tracking-tight leading-none mb-1">
+              <h1 className="text-xl font-bold text-foreground tracking-tight leading-none mb-1">
                 {tr('Error Log', 'كراسة الأخطاء')}
               </h1>
               <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">{tr('Hifz Error Log', 'سجل أخطاء الحفظ')} — {tr('cure your mistakes', 'عالج أخطاءك')}</p>
@@ -232,13 +232,13 @@ const ErrorLog = () => {
         </div>
 
         {/* ── LOG NEW ERROR FORM ──────────────────────────────── */}
-        <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/20 mb-10 overflow-hidden">
-          <div className="flex items-center gap-3 px-8 py-5 border-b border-white/5 bg-rose-900/10">
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  mb-4 overflow-hidden">
+          <div className="flex items-center gap-3 px-4 py-3 border-b border-[color:var(--theme-border)] bg-rose-500/[0.06]">
             <PlusCircle className="h-5 w-5 text-rose-500" />
             <h2 className="text-base font-black text-foreground uppercase tracking-wider">{tr('Log a New Error', 'سجّل خطأً جديدًا')}</h2>
           </div>
 
-          <form onSubmit={handleSubmit} className="px-8 py-8">
+          <form onSubmit={handleSubmit} className="px-4 py-4">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-6">
               {[
                 { name: 'surahNumber', label: 'Surah #', labelAr: 'السورة', placeholder: '1–114', required: true },
@@ -256,14 +256,14 @@ const ErrorLog = () => {
                     value={form[name]}
                     onChange={handleFormChange}
                     placeholder={isAr && placeholderAr ? placeholderAr : placeholder}
-                    className="w-full h-14 px-4 bg-slate-900/50 border border-white/5 rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none"
+                    className="w-full h-14 px-4 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none"
                   />
                 </div>
               ))}
             </div>
 
             {(isFetchingAyah || resolvedLocation) && (
-              <div className="mb-6 p-6 bg-emerald-900/20 rounded-2xl border border-white/5 min-h-[80px] flex items-center shadow-inner">
+              <div className="mb-6 p-6 bg-[color:var(--theme-accent-soft)] rounded-2xl border border-[color:var(--theme-border)] min-h-[80px] flex items-center shadow-inner">
                 {isFetchingAyah ? (
                   <Loader2 className="h-6 w-6 text-primary animate-spin mx-auto" />
                 ) : (
@@ -288,7 +288,7 @@ const ErrorLog = () => {
                   name="errorType"
                   value={form.errorType}
                   onChange={handleFormChange}
-                  className="w-full h-14 px-4 bg-slate-900/50 border border-white/5 rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none appearance-none"
+                  className="w-full h-14 px-4 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none appearance-none"
                 >
                   {ERROR_TYPES.map((t) => (
                     <option key={t.value} value={t.value}>
@@ -308,7 +308,7 @@ const ErrorLog = () => {
                   value={form.note}
                   onChange={handleFormChange}
                   placeholder={tr('e.g., said فَـ instead of وَ', 'مثال: قلت فَـ بدلًا من وَ')}
-                  className="w-full h-14 px-4 bg-slate-900/50 border border-white/5 rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none"
+                  className="w-full h-14 px-4 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none"
                 />
               </div>
             </div>
@@ -316,7 +316,7 @@ const ErrorLog = () => {
             <button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="h-16 px-10 bg-white text-zinc-950 rounded-3xl font-black shadow-xl shadow-black/20 flex items-center justify-center gap-3 transition-all active:scale-95 disabled:opacity-50"
+                className="h-16 px-10 bg-white text-zinc-950 rounded-2xl font-black  flex items-center justify-center gap-3 transition-all active:scale-95 disabled:opacity-50"
             >
               <PlusCircle className="h-5 w-5" />
               <span>{isSubmitting ? tr('Logging...', 'جارٍ التسجيل...') : tr('Log This Error', 'سجّل هذا الخطأ')}</span>
@@ -340,7 +340,7 @@ const ErrorLog = () => {
               <Loader2 className="h-10 w-10 text-primary animate-spin" />
             </div>
           ) : errors.length === 0 ? (
-            <div className="text-center py-24 bg-card/40 rounded-3xl border border-dashed border-white/10 shadow-sm">
+            <div className="text-center py-24 bg-card/40 rounded-2xl border border-dashed border-[color:var(--theme-border)] shadow-sm">
               <BookOpen className="h-16 w-16 text-slate-700 mx-auto mb-4" />
               <p className="text-foreground font-black text-lg">{tr('No active errors logged yet.', 'لا توجد أخطاء مسجلة بعد.')}</p>
               <p className="text-sm text-slate-500 mt-2 max-w-sm mx-auto">{tr("Use the system above to log your first mistake, it's the first step to curing it!", 'استخدم النموذج أعلاه لتسجيل أول خطأ، فهي الخطوة الأولى لعلاجه!')}</p>
@@ -352,14 +352,14 @@ const ErrorLog = () => {
                 return (
                   <div
                     key={err._id}
-                    className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/20 p-6 flex flex-col sm:flex-row sm:items-start gap-6 hover:shadow-2xl transition-all group"
+                    className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-border)]  p-6 flex flex-col sm:flex-row sm:items-start gap-6 hover:shadow-2xl transition-all group"
                   >
                     {/* Left: Location Badge */}
-                    <div className="flex-shrink-0 bg-slate-900 border border-white/5 rounded-2xl p-4 text-center min-w-[80px] shadow-sm">
+                    <div className="flex-shrink-0 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-2xl p-4 text-center min-w-[80px] shadow-sm">
                       <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">
                         {err.location.surahName}
                       </p>
-                      <p className="text-3xl font-black text-white">
+                      <p className="text-xl font-bold text-white">
                         {err.location.ayahNumber}
                       </p>
                       <p className="text-[10px] text-emerald-400 font-black uppercase tracking-widest">Ayah</p>
@@ -375,7 +375,7 @@ const ErrorLog = () => {
                       <div className="flex flex-wrap items-center gap-3">
                         <ErrorTypeBadge value={err.errorType} lang={i18n.language} />
                         {err.note && (
-                          <span className="text-sm font-bold text-slate-500 italic px-2 border-s-2 border-white/5">"{err.note}"</span>
+                          <span className="text-sm font-bold text-slate-500 italic px-2 border-s-2 border-[color:var(--theme-border)]">"{err.note}"</span>
                         )}
                       </div>
                       <div className="flex items-center gap-4 mt-6">

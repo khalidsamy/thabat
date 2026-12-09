@@ -235,7 +235,7 @@ const Recite = (props) => {
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="max-w-md w-full bg-card/50 border border-white/5 rounded-3xl p-10 text-center shadow-2xl"
+          className="max-w-md w-full bg-card/50 border border-[color:var(--theme-border)] rounded-3xl p-10 text-center shadow-2xl"
         >
           <div className="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
             <Trophy className="h-10 w-10 text-emerald-400" />
@@ -243,11 +243,11 @@ const Recite = (props) => {
           <h2 className="text-4xl font-black text-foreground mb-2">اللهم بارك!</h2>
           <p className="text-zinc-500 mb-8 text-sm">تم تسجيل الجلسة في سجل التقدم</p>
           <div className="grid grid-cols-2 gap-4 mb-8">
-            <div className="bg-slate-900/60 rounded-2xl p-5 border border-white/5">
+            <div className="bg-[color:var(--theme-surface-muted)] rounded-2xl p-5 border border-[color:var(--theme-border)]">
               <p className="text-[10px] font-black text-emerald-500/40 uppercase tracking-widest mb-1">الإتقان</p>
               <p className="text-4xl font-black text-emerald-400">{masteryScore}%</p>
             </div>
-            <div className="bg-slate-900/60 rounded-2xl p-5 border border-white/5">
+            <div className="bg-[color:var(--theme-surface-muted)] rounded-2xl p-5 border border-[color:var(--theme-border)]">
               <p className="text-[10px] font-black text-rose-500/40 uppercase tracking-widest mb-1">أخطاء</p>
               <p className="text-4xl font-black text-rose-400">{errCount}</p>
             </div>
@@ -269,7 +269,7 @@ const Recite = (props) => {
 
         {/* ── Selector panel ─────────────────────────────────────────── */}
         <div className="lg:col-span-4 space-y-5">
-          <div className="bg-card/40 border border-white/5 rounded-3xl p-6 shadow-xl">
+          <div className="bg-card/40 border border-[color:var(--theme-border)] rounded-3xl p-6 shadow-xl">
             <h3 className="text-sm font-black text-foreground uppercase tracking-widest mb-5 flex items-center gap-2">
               <Search className="h-4 w-4 text-emerald-400" /> النطاق المستهدف
             </h3>
@@ -279,14 +279,14 @@ const Recite = (props) => {
                 <input
                   type="text" placeholder="ابحث عن السورة..." value={surahSearch}
                   onChange={e => setSurahSearch(e.target.value)}
-                  className="w-full h-11 bg-slate-900/60 border border-white/5 rounded-xl pl-10 pr-3 text-sm text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
+                  className="w-full h-11 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-xl pl-10 pr-3 text-sm text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
                   dir="rtl"
                 />
               </div>
               <select
                 aria-label={tr('Select Surah', 'اختر سورة')}
                 value={selectedSurah} onChange={e => setSelectedSurah(parseInt(e.target.value))}
-                className="w-full h-12 bg-slate-900/60 border border-white/5 rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
+                className="w-full h-12 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
               >
                 {filteredSurahs.map(s => (
                   <option key={s.number} value={s.number}>{s.number}. {s.englishName}</option>
@@ -299,7 +299,7 @@ const Recite = (props) => {
                     <input id="recite-11823"
                       type="number" min="1" value={val}
                       onChange={e => setter(parseInt(e.target.value) || 1)}
-                      className="w-full h-11 bg-slate-900/60 border border-white/5 rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none text-center"
+                      className="w-full h-11 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none text-center"
                     />
                   </div>
                 ))}
@@ -316,7 +316,7 @@ const Recite = (props) => {
           </div>
 
           {/* Mastery score card */}
-          <div className="bg-slate-900/80 border border-white/5 rounded-3xl p-6">
+          <div className="bg-[color:var(--theme-surface-muted)]/80 border border-[color:var(--theme-border)] rounded-3xl p-6">
             <p className="text-[10px] font-black text-emerald-500/40 uppercase tracking-widest mb-1">دقة التلاوة</p>
             <p className="text-5xl font-black text-emerald-400 mb-3">{masteryScore}%</p>
             <div className="h-2 bg-black/30 rounded-full overflow-hidden">
@@ -331,7 +331,7 @@ const Recite = (props) => {
 
         {/* ── Recitation engine ──────────────────────────────────────── */}
         <div className="lg:col-span-8">
-          <div className="bg-card/40 border border-white/5 rounded-3xl p-6 lg:p-10 min-h-[600px] flex flex-col gap-5">
+          <div className="bg-card/40 border border-[color:var(--theme-border)] rounded-3xl p-6 lg:p-10 min-h-[600px] flex flex-col gap-5">
 
             {/* الربط banner */}
             <AnimatePresence>
@@ -388,7 +388,7 @@ const Recite = (props) => {
             {/* Verse word display — scrollable container */}
             <div
               ref={verseContainerRef}
-              className="flex-1 min-h-[280px] max-h-[380px] bg-slate-900/40 border border-white/5 rounded-2xl p-6 lg:p-8 overflow-y-auto flex flex-wrap content-center justify-center gap-x-4 gap-y-2 scroll-smooth"
+              className="flex-1 min-h-[280px] max-h-[380px] bg-[color:var(--theme-surface-muted)]/40 border border-[color:var(--theme-border)] rounded-2xl p-6 lg:p-8 overflow-y-auto flex flex-wrap content-center justify-center gap-x-4 gap-y-2 scroll-smooth"
               dir="rtl"
             >
               {targetVerses.length > 0 ? (
@@ -472,7 +472,7 @@ const Recite = (props) => {
                     >
                         <motion.div 
                             initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-                            className="max-w-2xl w-full bg-zinc-900 border border-amber-500/20 rounded-2xl p-8 lg:p-12 shadow-2xl overflow-hidden relative"
+                            className="max-w-2xl w-full bg-[color:var(--theme-surface-muted)] border border-amber-500/20 rounded-2xl p-8 lg:p-12 shadow-2xl overflow-hidden relative"
                         >
                             {/* Decorative Background */}
                             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 blur-[80px] rounded-full -mr-32 -mt-32" />
@@ -489,7 +489,7 @@ const Recite = (props) => {
 
                             <div className="space-y-4 max-h-[400px] overflow-y-auto pr-4 scrollbar-hide py-4" dir="rtl">
                                 {previousVerses.map(v => (
-                                    <div key={v.numberInSurah} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-amber-500/20 transition-colors">
+                                    <div key={v.numberInSurah} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-[color:var(--theme-border)] hover:border-amber-500/20 transition-colors">
                                         <span className="shrink-0 w-8 h-8 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center text-xs font-black border border-amber-500/20">
                                             {v.numberInSurah}
                                         </span>

@@ -58,7 +58,7 @@ const Settings = () => {
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-2">
             <p className="eyebrow">{tr('Preferences', 'التفضيلات')}</p>
-            <h1 className="text-3xl font-black tracking-tight text-foreground">{tr('Settings', 'الإعدادات')}</h1>
+            <h1 className="text-xl font-bold tracking-tight text-foreground">{tr('Settings', 'الإعدادات')}</h1>
             <p className="max-w-2xl text-sm text-[color:var(--theme-text-muted)]">
               {tr('Fine-tune the visual environment for memorization, correction drills, and nightly review.', 'اضبط البيئة البصرية للحفظ وتدريبات التصحيح والمراجعة الليلية.')}
             </p>

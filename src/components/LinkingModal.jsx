@@ -53,7 +53,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="glass-card-strong relative w-full max-w-lg overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl"
+              className="glass-card-strong relative w-full max-w-lg overflow-hidden rounded-2xl bg-[color:var(--theme-surface-muted)] shadow-2xl"
             >
               <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-500/5 blur-[100px] rounded-full -ml-32 -mt-32" />
 
@@ -112,7 +112,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                    ) : (
                       <button
                         onClick={onClose}
-                        className="w-full h-16 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-[0.2em] hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
+                        className="w-full h-16 rounded-2xl bg-white/5 border border-[color:var(--theme-border)] text-white font-black uppercase tracking-[0.2em] hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
                       >
                         <Sparkles className="h-5 w-5 text-emerald-500" />
                         {tr('Everything is Stable!', 'كل شيء ثابت!')}
@@ -120,7 +120,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                    )}
                 </div>
 
-                <div className="mt-10 pt-8 border-t border-white/5">
+                <div className="mt-10 pt-8 border-t border-[color:var(--theme-border)]">
                    <p className="text-[11px] font-medium italic text-slate-500 leading-relaxed text-center px-6">
                       {tr("\"The strength of your Hifz is in its ends and beginnings. Master the transitions, and you master the Quran.\"", "«قوة حفظك في أواخر السور وأوائلها. أتقن الوصل، تُتقن القرآن.»")} 
                       <br /><span className="text-emerald-500/50 not-italic font-black mt-2 block uppercase tracking-tighter">{tr('— Sheikh Alaa', '— الشيخ علاء')}</span>

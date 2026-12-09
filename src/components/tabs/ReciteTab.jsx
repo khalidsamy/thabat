@@ -26,12 +26,12 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
         <div className="flex flex-col sm:flex-row justify-center items-center gap-4">
             <button 
                 onClick={() => setIsMindMapOpen(true)}
-                className="flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 rounded-2xl font-bold hover:bg-slate-100 transition-all shadow-xl shadow-black/20 border border-white/5"
+                className="flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 rounded-2xl font-bold hover:bg-slate-100 transition-all shadow-xl shadow-black/20 border border-[color:var(--theme-border)]"
             >
                 <span>{tr('Visualize Current Surah 🧠', 'تصوّر السورة الحالية 🧠')}</span>
             </button>
             
-            <div className="flex items-center gap-2 bg-card/40 border border-white/5 p-1 rounded-2xl shadow-sm backdrop-blur-md">
+            <div className="flex items-center gap-2 bg-card/40 border border-[color:var(--theme-border)] p-1 rounded-2xl shadow-sm backdrop-blur-md">
                 {!isChangingTarget ? (
                     <div className="flex items-center gap-3 px-4 py-2">
                         <span className="text-sm font-bold text-foreground">Target: {user?.currentTargetSurah} 🎯</span>
@@ -57,7 +57,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                                 showError(err.message);
                             }
                         }}
-                        className="flex items-center gap-2 bg-slate-900 rounded-xl px-2"
+                        className="flex items-center gap-2 bg-[color:var(--theme-surface-muted)] rounded-xl px-2"
                     >
                         <input 
                             aria-label={tr('Target ayah', 'آية الهدف')}
@@ -78,7 +78,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
           <VoiceRecitation onComplete={handleVoiceComplete} />
         </div>
 
-        <div className="bg-card/40 rounded-2xl border border-white/5 p-8 shadow-2xl shadow-black/5 flex-1 max-w-2xl mx-auto w-full backdrop-blur-md">
+        <div className="bg-card/40 rounded-2xl border border-[color:var(--theme-border)] p-8 shadow-2xl shadow-black/5 flex-1 max-w-2xl mx-auto w-full backdrop-blur-md">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-400">
                <Mic className="h-6 w-6" />
@@ -111,7 +111,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                 value={pagesInput}
                 onChange={(e) => setPagesInput(e.target.value)}
                 disabled={isUpdating}
-                className="bg-slate-900 border-none h-14 text-lg font-bold text-foreground"
+                className="bg-[color:var(--theme-surface-muted)] border-none h-14 text-lg font-bold text-foreground"
               />
               <Button type="submit" isLoading={isUpdating} className="h-14 text-lg shadow-emerald-950/20 bg-emerald-500 hover:bg-emerald-600 text-white">
                 {isUpdating ? t('dashboard.saving') : t('dashboard.save_progress')}

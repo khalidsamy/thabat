@@ -972,7 +972,7 @@ const ListeningStation = (props) => {
                         className="bg-transparent border-none text-[10px] font-black uppercase tracking-widest text-emerald-500 outline-none cursor-pointer truncate"
                      >
                         {surahs.map(s => (
-                            <option key={s.number} value={s.number} className="bg-zinc-900 text-white">{s.number}. {isArabic ? s.name : s.englishName}</option>
+                            <option key={s.number} value={s.number} className="bg-[color:var(--theme-surface-muted)] text-white">{s.number}. {isArabic ? s.name : s.englishName}</option>
                         ))}
                      </select>
                   </div>

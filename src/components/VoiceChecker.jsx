@@ -30,7 +30,7 @@ const VoiceChecker = ({
   const isIdle = phase === 'idle';
 
   return (
-    <div dir="ltr" className="surface-dark relative w-full min-h-[500px] bg-black rounded-2xl overflow-hidden flex flex-col items-center justify-between p-8 sm:p-12 border border-white/5 shadow-2xl">
+    <div dir="ltr" className="surface-dark relative w-full min-h-[500px] bg-black rounded-2xl overflow-hidden flex flex-col items-center justify-between p-8 sm:p-12 border border-[color:var(--theme-border)] shadow-2xl">
       
       {/* --- CONTENT AREA --- */}
       <AnimatePresence mode="wait">
@@ -50,7 +50,7 @@ const VoiceChecker = ({
 
             <div className="relative">
               <div className="absolute inset-0 bg-emerald-500/20 blur-3xl rounded-full" />
-              <div className="relative w-24 h-24 rounded-3xl border-2 border-white/10 flex items-center justify-center bg-white/5">
+              <div className="relative w-24 h-24 rounded-3xl border-2 border-[color:var(--theme-border)] flex items-center justify-center bg-white/5">
                 <BookOpen className="h-10 w-10 text-emerald-500/50" />
               </div>
             </div>

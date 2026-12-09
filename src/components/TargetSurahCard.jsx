@@ -48,7 +48,7 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
                 disabled={isLocked}
                 className={`w-full h-16 rounded-2xl flex items-center justify-center gap-3 border font-black text-sm uppercase tracking-[0.2em] transition-all group/btn ${
                     isLocked 
-                    ? 'border-zinc-800 bg-zinc-900/50 text-zinc-600 cursor-not-allowed' 
+                    ? 'border-zinc-800 bg-[color:var(--theme-surface-muted)]/50 text-zinc-600 cursor-not-allowed' 
                     : 'border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] text-foreground hover:border-rose-500/20'
                 }`}
             >
@@ -78,7 +78,7 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
              <Sparkles className="h-5 w-5 text-rose-500 mb-1 opacity-40" />
           </div>
           
-          <div className="h-3 w-full bg-black/30 rounded-full border border-white/5 overflow-hidden shadow-inner">
+          <div className="h-3 w-full bg-black/30 rounded-full border border-[color:var(--theme-border)] overflow-hidden shadow-inner">
             <motion.div
               initial={{ width: 0 }}
               animate={{ width: `${percentage}%` }}

@@ -14,8 +14,8 @@ const StatCard = ({ title, value, icon, subtitle, className = "", variant = "gri
       }}
       className={`relative group overflow-hidden transition-all duration-300 inner-glow premium-shadow ${
         isList
-          ? 'bg-slate-900/60 rounded-xl p-4 flex items-center gap-4 border border-white/5'
-          : 'bg-card/40 rounded-3xl p-6 flex flex-col justify-between border border-white/5'
+          ? 'bg-[color:var(--theme-surface-muted)] rounded-xl p-4 flex items-center gap-4 border border-[color:var(--theme-border)]'
+          : 'bg-card/40 rounded-3xl p-6 flex flex-col justify-between border border-[color:var(--theme-border)]'
       } ${className}`}
     >
       <div className={`flex items-center justify-center shrink-0 transition-all duration-300 ${
@@ -42,7 +42,7 @@ const StatCard = ({ title, value, icon, subtitle, className = "", variant = "gri
           <ChevronRight className="h-5 w-5 text-slate-700 group-hover:text-emerald-500 transition-colors" />
         ) : (
           subtitle && (
-            <p className="text-xs font-semibold text-slate-400/70 border-t border-white/5 pt-3 mt-4">
+            <p className="text-xs font-semibold text-slate-400/70 border-t border-[color:var(--theme-border)] pt-3 mt-4">
               {subtitle}
             </p>
           )

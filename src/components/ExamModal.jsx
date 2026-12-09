@@ -107,7 +107,7 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
                initial={{ opacity: 0, scale: 0.9, y: 20 }}
                animate={{ opacity: 1, scale: 1, y: 0 }}
                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-               className="glass-card w-full max-w-xl rounded-2xl overflow-hidden shadow-[0_0_100px_rgba(16,185,129,0.1)] border-white/5 relative z-10"
+               className="glass-card w-full max-w-xl rounded-2xl overflow-hidden shadow-[0_0_100px_rgba(16,185,129,0.1)] border-[color:var(--theme-border)] relative z-10"
             >
               {phase === 'loading' ? (
                   <div className="p-20 flex flex-col items-center justify-center gap-6">
@@ -126,7 +126,7 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
 
                     <div className="space-y-4">
                       <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">{tr('Complete the recitation:', 'أكمل التسميع:')}</h3>
-                      <div className="p-8 bg-white/[0.03] rounded-3xl border border-white/5 shadow-inner">
+                      <div className="p-8 bg-white/[0.03] rounded-3xl border border-[color:var(--theme-border)] shadow-inner">
                         <p className="text-2xl sm:text-3xl font-black text-white leading-loose font-quran text-right" dir="rtl">
                            {testData.prompt.text}
                         </p>

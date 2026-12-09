@@ -12,7 +12,7 @@ const MASTERY_LABELS    = ['Confusing', 'Uncertain', 'Shaky', 'Usually Good', 'C
 const AllDoneScreen = ({ reviewed }) => {
   const tr = useTr();
   return (
-  <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
+  <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/50 border-2 border-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-teal-950/50">
         <Sparkles className="h-12 w-12 text-teal-400" />
@@ -30,7 +30,7 @@ const AllDoneScreen = ({ reviewed }) => {
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link
           to="/dashboard/mutashabihat"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-slate-800 border border-white/5 text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
         >
           <RotateCcw className="h-4 w-4" />
           {tr('Back to Mutashabihat', 'العودة إلى المتشابهات')}
@@ -52,7 +52,7 @@ const AllDoneScreen = ({ reviewed }) => {
 const NothingDueScreen = () => {
   const tr = useTr();
   return (
-  <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
+  <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/40 border-2 border-teal-600 rounded-full flex items-center justify-center mx-auto mb-6">
         <GitMerge className="h-10 w-10 text-teal-400" />
@@ -68,7 +68,7 @@ const NothingDueScreen = () => {
         </Link>
         <Link
           to="/dashboard"
-          className="px-6 py-3 bg-slate-800 border border-white/5 text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
+          className="px-6 py-3 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
         >
           {tr('Dashboard', 'اللوحة')}
         </Link>
@@ -144,7 +144,7 @@ const MutashabihatReview = () => {
 
   if (isLoading) {
     return (
-      <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex items-center justify-center">
+      <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex items-center justify-center">
         <Loader2 className="h-10 w-10 text-teal-400 animate-spin" />
       </div>
     );
@@ -157,7 +157,7 @@ const MutashabihatReview = () => {
   const level   = current.srs.masteryLevel;
 
   return (
-    <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
+    <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex flex-col items-center justify-center px-4 py-10 overflow-hidden">
       
       {/* Background Accent */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-teal-500/5 rounded-full blur-[120px] pointer-events-none" />
@@ -186,7 +186,7 @@ const MutashabihatReview = () => {
           slideOut ? 'opacity-0 scale-95 -translate-y-3' : 'opacity-100 scale-100 translate-y-0'
         }`}
       >
-        <div className="bg-slate-900 rounded-2xl shadow-2xl shadow-black/80 overflow-hidden border border-white/5 backdrop-blur-md">
+        <div className="bg-[color:var(--theme-surface-muted)] rounded-2xl shadow-2xl shadow-black/80 overflow-hidden border border-[color:var(--theme-border)] backdrop-blur-md">
 
           {/* Card header */}
           <div className="bg-teal-700 px-6 py-4 flex items-center justify-between">
@@ -206,7 +206,7 @@ const MutashabihatReview = () => {
           </div>
 
           {/* Verses display */}
-          <div className="px-6 pt-6 pb-4 border-b border-white/5">
+          <div className="px-6 pt-6 pb-4 border-b border-[color:var(--theme-border)]">
             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">
               {tr('Can you distinguish these?', 'هل تستطيع التمييز بينها؟')}
             </p>
@@ -214,13 +214,13 @@ const MutashabihatReview = () => {
               {current.verses.map((v, i) => (
                 <div
                   key={i}
-                  className="bg-slate-800/50 rounded-2xl p-4 border border-white/5 transition-all hover:border-teal-500/20"
+                  className="bg-[color:var(--theme-surface-muted)] rounded-2xl p-4 border border-[color:var(--theme-border)] transition-all hover:border-teal-500/20"
                 >
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-bold text-teal-400">
                       {v.surahName}
                     </span>
-                    <span className="text-[10px] font-black uppercase text-slate-400 bg-slate-900 px-2 py-0.5 rounded-full border border-white/5">
+                    <span className="text-[10px] font-black uppercase text-slate-400 bg-[color:var(--theme-surface-muted)] px-2 py-0.5 rounded-full border border-[color:var(--theme-border)]">
                       Ayah {v.ayahNumber}
                     </span>
                   </div>
@@ -242,7 +242,7 @@ const MutashabihatReview = () => {
           </div>
 
           {/* Hint section — hidden until revealed */}
-          <div className="px-6 py-4 border-b border-white/5">
+          <div className="px-6 py-4 border-b border-[color:var(--theme-border)]">
             <button
               type="button"
               onClick={() => setHintRevealed((prev) => !prev)}
@@ -275,7 +275,7 @@ const MutashabihatReview = () => {
                       v.distinctionNote ? (
                         <div
                           key={i}
-                          className="bg-slate-800/50 rounded-lg px-3 py-2 border border-white/5 text-sm"
+                          className="bg-[color:var(--theme-surface-muted)] rounded-lg px-3 py-2 border border-[color:var(--theme-border)] text-sm"
                         >
                           <span className="font-bold text-teal-400 me-2 text-xs uppercase tracking-tighter">
                             {v.surahName}:{v.ayahNumber} →
