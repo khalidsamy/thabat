@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { User, Mail, Lock } from 'lucide-react';
@@ -6,6 +6,8 @@ import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 import Input from '../components/Input';
 import Button from '../components/Button';
+import LanguageSwitch from '../components/LanguageSwitch';
+import { AuthContext } from '../context/AuthContext';
 
 // Islamic geometric pattern
 const IslamicPattern = () => (
@@ -31,6 +33,7 @@ const QURAN_VERSE = {
 const Register = () => {
   const { t } = useTranslation();
   const navigate = useNavigate();
+  const { login } = useContext(AuthContext);
   const { showSuccess, showError } = useToast();
 
   const [formData, setFormData] = useState({ name: '', email: '', password: '' });
@@ -44,8 +47,25 @@ const Register = () => {
     try {
       const response = await api.post('/auth/register', formData);
       if (response.data.success) {
+        // Sign the new account straight in so Create lands them inside the app
+        // instead of dropping them back on the sign-in form.
+        try {
+          const loginResponse = await api.post('/auth/login', {
+            email: formData.email,
+            password: formData.password,
+          });
+          if (loginResponse.data.success) {
+            const { token, user } = loginResponse.data;
+            login(token, user);
+            sessionStorage.setItem('thabat_welcome', user?.name || formData.name);
+            window.location.assign('/dashboard');
+            return;
+          }
+        } catch {
+          // Fall through to the sign-in form if the automatic sign-in fails.
+        }
         showSuccess(t('auth.registration_success'));
-        setTimeout(() => navigate('/login'), 2000);
+        setTimeout(() => navigate('/login'), 1500);
       }
     } catch (err) {
       showError(err.message);
@@ -55,9 +75,13 @@ const Register = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 py-10 overflow-hidden bg-background">
+    <div className="relative min-h-screen flex items-center justify-center px-4 py-8 overflow-hidden bg-background">
 
       <IslamicPattern />
+
+      <div className="absolute top-4 end-4 z-20">
+        <LanguageSwitch />
+      </div>
 
       {/* Visual background accents */}
       <div className="absolute top-[-10%] left-[-10%] w-[600px] h-[600px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
@@ -65,15 +89,15 @@ const Register = () => {
 
       <div className="relative z-10 w-full max-w-md">
 
-        <div className="flex flex-col items-center mb-10">
-          <div className="mb-6 animate-bounce-slow">
-            <img src="/ThabatLogo.png" alt="Thabat Logo" className="h-24 w-auto object-contain drop-shadow-2xl" />
+        <div className="flex flex-col items-center mb-6">
+          <div className="mb-4 animate-bounce-slow">
+            <img src="/ThabatLogo.png" alt="Thabat Logo" className="h-16 w-auto object-contain drop-shadow-2xl" />
           </div>
-          <h1 className="text-4xl font-black text-foreground tracking-tighter uppercase mb-2">Thabat</h1>
+          <h1 className="text-3xl font-black text-foreground tracking-tighter uppercase mb-2">Thabat</h1>
           <div className="h-1 w-12 bg-emerald-500 rounded-full"></div>
         </div>
 
-        <div className="text-center mb-8 p-6 bg-emerald-900/10 rounded-3xl border border-white/5">
+        <div className="text-center mb-6 p-4 bg-emerald-900/10 rounded-3xl border border-white/5">
           <p className="text-xl font-black text-white leading-loose" dir="rtl">
             {QURAN_VERSE.arabic}
           </p>
@@ -82,11 +106,11 @@ const Register = () => {
           </p>
         </div>
 
-        <div className="bg-card/80 border border-white/5 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-10 py-12 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
+        <div className="bg-card/80 border border-white/5 rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-6 py-8 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
           <style>{`
             .elite-input input {
-              height: 64px !important;
-              border-radius: 20px !important;
+              height: 52px !important;
+              border-radius: 14px !important;
               background: var(--theme-surface-input) !important;
               border: 2px solid var(--theme-border) !important;
               font-weight: 700 !important;
@@ -108,14 +132,14 @@ const Register = () => {
             }
           `}</style>
 
-          <div className="text-center mb-10">
+          <div className="text-center mb-6">
             <h2 className="text-xl font-black text-foreground uppercase tracking-tight">
               {t('auth.register_title')}
             </h2>
             <p className="mt-2 text-xs font-bold text-slate-500 uppercase tracking-widest">{t('auth.register_subtitle')}</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="elite-input">
               <Input label={t('auth.full_name')} id="name" name="name" type="text"
                 required autoComplete="name" placeholder={t('auth.name_placeholder')}
@@ -135,14 +159,14 @@ const Register = () => {
               />
             </div>
 
-            <div className="pt-4">
-              <Button type="submit" isLoading={isLoading} disabled={isLoading} className="h-16 w-full bg-white text-zinc-950 font-black text-lg rounded-2xl shadow-xl shadow-black/20 active:scale-95 transition-all uppercase tracking-widest hover:bg-slate-100">
+            <div className="pt-2">
+              <Button type="submit" isLoading={isLoading} disabled={isLoading} className="h-12 w-full bg-white text-zinc-950 font-black text-base rounded-xl shadow-xl shadow-black/20 active:scale-95 transition-all uppercase tracking-widest hover:bg-slate-100">
                 {isLoading ? t('auth.saving') : t('auth.create_account')}
               </Button>
             </div>
           </form>
 
-          <div className="mt-10 text-center">
+          <div className="mt-6 text-center">
             <p className="text-sm font-bold text-slate-500 uppercase tracking-tight">
               {t('auth.already_have_account')}{' '}
               <Link to="/login"
@@ -153,7 +177,7 @@ const Register = () => {
           </div>
         </div>
 
-        <p className="text-center text-zinc-700 font-bold text-[10px] mt-10 tracking-[0.4em] uppercase">
+        <p className="text-center text-zinc-700 font-bold text-[10px] mt-6 tracking-[0.4em] uppercase">
           ثَبِّتْنَا عَلَى حِفْظِ كِتَابِكَ
         </p>
       </div>

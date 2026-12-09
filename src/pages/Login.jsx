@@ -7,6 +7,8 @@ import { AuthContext } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
 import Input from '../components/Input';
 import Button from '../components/Button';
+import LanguageSwitch from '../components/LanguageSwitch';
+import { useTr } from '../i18n/tr';
 import { useContext } from 'react';
 
 // Rotating Hadith selection
@@ -29,6 +31,7 @@ const HADITHS = [
 ];
 
 const HadithDisplay = () => {
+  const tr = useTr();
   const [current, setCurrent] = React.useState(0);
   React.useEffect(() => {
     const interval = setInterval(() => setCurrent((p) => (p + 1) % HADITHS.length), 5000);
@@ -39,7 +42,7 @@ const HadithDisplay = () => {
     <div className="text-center mb-6">
       <p className="text-lg font-bold text-emerald-800 dark:text-emerald-100 leading-loose mb-1" dir="rtl">{h.arabic}</p>
       <p className="text-xs text-amber-700 dark:text-amber-300 font-semibold mb-1" dir="rtl">{h.reference}</p>
-      <p className="text-xs text-slate-600 dark:text-white/60 italic">{h.english}</p>
+      <p className="text-xs text-slate-600 dark:text-white/60 italic">{tr(h.english, '')}</p>
       <div className="flex justify-center gap-1.5 mt-3">
         {HADITHS.map((_, i) => (
           <button key={i} onClick={() => setCurrent(i)}
@@ -96,9 +99,13 @@ const Login = () => {
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-background">
+    <div className="relative min-h-screen flex items-center justify-center px-4 py-8 overflow-hidden bg-background">
 
       <IslamicPattern />
+
+      <div className="absolute top-4 end-4 z-20">
+        <LanguageSwitch />
+      </div>
 
       {/* Visual background accents */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-emerald-500/5 blur-[120px] pointer-events-none" />
@@ -106,34 +113,34 @@ const Login = () => {
 
       <div className="relative z-10 w-full max-w-md">
 
-        <div className="flex flex-col items-center mb-10">
-          <div className="mb-6 animate-bounce-slow">
-            <img src="/ThabatLogo.png" alt="Thabat Logo" className="h-24 w-auto object-contain drop-shadow-2xl" />
+        <div className="flex flex-col items-center mb-6">
+          <div className="mb-4 animate-bounce-slow">
+            <img src="/ThabatLogo.png" alt="Thabat Logo" className="h-16 w-auto object-contain drop-shadow-2xl" />
           </div>
-          <h1 className="text-4xl font-black text-foreground tracking-tighter uppercase mb-2">
+          <h1 className="text-3xl font-black text-foreground tracking-tighter uppercase mb-2">
             Thabat
           </h1>
           <div className="h-1 w-12 bg-emerald-500 rounded-full"></div>
         </div>
 
-        <div className="mb-8 p-6 bg-emerald-900/10 rounded-3xl border border-white/5">
+        <div className="mb-6 p-4 bg-emerald-900/10 rounded-3xl border border-white/5">
           <HadithDisplay />
         </div>
 
-        <div className="bg-card/80 border border-white/5 rounded-[3rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-10 py-12 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
+        <div className="bg-card/80 border border-white/5 rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-6 py-8 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
           
-          <div className="text-center mb-10">
+          <div className="text-center mb-6">
             <h2 className="text-xl font-black text-foreground uppercase tracking-tight">
               {t('auth.login_title')}
             </h2>
             <p className="mt-2 text-xs font-bold text-slate-500 uppercase tracking-widest">{t('auth.login_subtitle')}</p>
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <style>{`
               .elite-input input {
-                height: 64px !important;
-                border-radius: 20px !important;
+                height: 52px !important;
+                border-radius: 14px !important;
                 background: var(--theme-surface-input) !important;
                 border: 2px solid transparent !important;
                 font-weight: 700 !important;
@@ -168,14 +175,14 @@ const Login = () => {
               />
             </div>
 
-            <div className="pt-4">
-              <Button type="submit" isLoading={isLoading} disabled={isLoading} className="h-16 w-full bg-white text-zinc-950 hover:bg-slate-100 font-black text-lg rounded-2xl shadow-xl shadow-black/20 active:scale-95 transition-all uppercase tracking-widest">
+            <div className="pt-2">
+              <Button type="submit" isLoading={isLoading} disabled={isLoading} className="h-12 w-full bg-white text-zinc-950 hover:bg-slate-100 font-black text-base rounded-xl shadow-xl shadow-black/20 active:scale-95 transition-all uppercase tracking-widest">
                 {isLoading ? t('auth.saving') : t('auth.sign_in')}
               </Button>
             </div>
           </form>
 
-          <div className="mt-10 text-center">
+          <div className="mt-6 text-center">
             <p className="text-sm font-bold text-slate-500 uppercase tracking-tight">
               {t('auth.dont_have_account')}{' '}
               <Link to="/register"
@@ -186,7 +193,7 @@ const Login = () => {
           </div>
         </div>
 
-        <p className="text-center text-zinc-700 font-bold text-[10px] mt-10 tracking-[0.4em] uppercase">
+        <p className="text-center text-zinc-700 font-bold text-[10px] mt-6 tracking-[0.4em] uppercase">
           ثَبِّتْنَا عَلَى حِفْظِ كِتَابِكَ
         </p>
       </div>

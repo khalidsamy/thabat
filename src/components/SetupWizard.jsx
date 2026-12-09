@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Check, ChevronRight, Target, BookOpen, Flame, Compass, Sparkles, Trophy, ListRestart, ArrowDown01, ArrowUp10 } from 'lucide-react';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
+import { useTranslation } from 'react-i18next';
 import Button from './Button';
 
 /**
@@ -13,8 +14,19 @@ import Button from './Button';
 const SetupWizard = ({ user, onComplete }) => {
   // --- STATE ---
   const [step, setStep] = useState(1);
+  // Set by the register screen so a brand-new account is greeted by name.
+  const [welcomeName] = useState(() => {
+    try {
+      const name = sessionStorage.getItem('thabat_welcome');
+      if (name) sessionStorage.removeItem('thabat_welcome');
+      return name || '';
+    } catch {
+      return '';
+    }
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { showSuccess, showError } = useToast();
+  const { i18n } = useTranslation();
   
   const [formData, setFormData] = useState({
     hifzStatus: { juzCount: null, surahs: [] },
@@ -98,13 +110,24 @@ const SetupWizard = ({ user, onComplete }) => {
   );
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center p-4 pb-28" dir="rtl">
+    <div className="min-h-[80vh] flex items-center justify-center p-4 pb-28">
       <motion.div 
         layout
         className="glass-card w-full max-w-xl rounded-[2.5rem] p-6 sm:p-12 relative overflow-hidden"
       >
         <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-500/5 blur-[100px] rounded-full -ml-32 -mt-32" />
         
+        {welcomeName && (
+          <div className="relative mb-6 rounded-3xl border border-emerald-500/20 bg-emerald-500/10 p-5 text-center">
+            <p className="text-lg font-black text-foreground">
+              أهلاً بك يا {welcomeName} 👋
+            </p>
+            <p className="mt-1 text-xs font-bold text-[var(--theme-text-muted)]">
+              لنكمل ملفك في أربع خطوات قصيرة، ثم نبدأ معًا.
+            </p>
+          </div>
+        )}
+
         {renderProgress()}
 
         <AnimatePresence mode="wait">
