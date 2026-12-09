@@ -72,9 +72,10 @@ const RecitePremium = (props) => {
       (verse.text || '').split(/\s+/).filter(Boolean),
     );
     const aligned = check.result?.words?.length || 0;
-    // alquran.cloud prefixes the basmala to the first ayah of every surah
-    // except Al-Fatiha, where it is ayah 1. The checker counts only the ayah,
-    // so when its token count is short by the basmala, drop it from the front.
+    // alquran.cloud prefixes the basmala to the first ayah of every surah.
+    // Al-Fatiha is the exception: there the basmala is ayah 1 and the checker
+    // counts it. Everywhere else the checker leaves it out, so when its token
+    // count is short by the basmala, drop it from the front.
     const excess = tokens.length - aligned;
     if (aligned && excess > 0 && excess <= 4) return tokens.slice(excess);
     return tokens;
