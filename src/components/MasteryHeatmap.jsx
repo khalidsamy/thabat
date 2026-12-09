@@ -106,7 +106,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
             <div className="flex items-center gap-3">
                 <Info className="w-4 h-4 text-emerald-500" />
                 <p className="text-[10px] font-bold text-slate-400 max-w-xs leading-relaxed">
-                    Colors indicate stability based on recency, accuracy (3-Error Wall), and voice evaluation scores.
+                    {tr('Colors indicate stability based on recency, accuracy (3-Error Wall), and voice evaluation scores.', 'تعكس الألوان مدى الثبات بحسب قرب المراجعة ودقتها (جدار الأخطاء الثلاثة) وتقييم التسميع الصوتي.')}
                 </p>
             </div>
         </div>

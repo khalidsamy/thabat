@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useTr } from '../i18n/tr';
 
 const HifzProgress = ({ current = 0, total = 604, label = "Hifz Journey" }) => {
+  const tr = useTr();
   const percentage = Math.round((current / total) * 100);
   const radius = 70;
   const circumference = 2 * Math.PI * radius;
@@ -41,14 +43,14 @@ const HifzProgress = ({ current = 0, total = 604, label = "Hifz Journey" }) => {
         {/* Percentage Text */}
         <div className="absolute flex flex-col items-center">
           <span className="text-3xl font-black text-foreground">{percentage}%</span>
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">Complete</span>
+          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">{tr('Complete', 'مكتمل')}</span>
         </div>
       </div>
 
       <div className="mt-4 text-center">
         <h4 className="text-sm font-bold text-foreground">{label}</h4>
         <p className="text-xs text-slate-400 mt-1">
-          {current} of {total} Pages
+          {tr(`${current} of ${total} Pages`, `${current} من ${total} صفحة`)}
         </p>
       </div>
     </div>

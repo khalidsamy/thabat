@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { MILESTONES } from '../utils/rankManager';
+import { useTr } from '../i18n/tr';
 
 const AchievementBadges = ({ pages = 0 }) => {
+  const tr = useTr();
   const { t } = useTranslation();
   return (
     <div className="bg-card/40 border border-white/5 rounded-3xl p-8 shadow-xl shadow-black/40 transition-all duration-300">
@@ -51,10 +53,10 @@ const AchievementBadges = ({ pages = 0 }) => {
                   <h4 className={`text-sm font-bold truncate px-2 ${
                     isUnlocked ? 'text-foreground' : 'text-slate-500'
                   }`}>
-                    {milestone.title}
+                    {tr(milestone.titleEn, milestone.title)}
                   </h4>
                   <p className="text-[10px] font-black text-amber-400 uppercase tracking-widest mt-1">
-                    {milestone.surah}
+                    {tr(milestone.surah, milestone.surahAr)}
                   </p>
                 </div>
                 

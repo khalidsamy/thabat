@@ -252,7 +252,7 @@ const RecitePremium = (props) => {
               </div>
               <div className="glass-card rounded-[2rem] p-6">
                  <p className="text-[10px] font-black uppercase text-emerald-500/70">{isArabic ? 'دقة التلاوة' : 'Accuracy'}</p>
-                 <div className="mt-3 flex items-end justify-between"><p className="text-4xl font-black text-emerald-400">{masteryScore}%</p><p className="text-[10px] text-slate-500 uppercase">{isListening ? 'Live' : 'Ready'}</p></div>
+                 <div className="mt-3 flex items-end justify-between"><p className="text-4xl font-black text-emerald-400">{masteryScore}%</p><p className="text-[10px] text-slate-500 uppercase">{isListening ? tr('Live', 'مباشر') : tr('Ready', 'جاهز')}</p></div>
                  <div className="mt-4 h-1.5 bg-black/20 rounded-full overflow-hidden"><motion.div animate={{ width: `${masteryScore}%` }} className="h-full bg-emerald-500" /></div>
               </div>
             </motion.div>

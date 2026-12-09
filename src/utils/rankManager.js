@@ -59,9 +59,9 @@ export const getUserRank = (pages = 0) => {
 };
 
 export const MILESTONES = [
-  { id: 'juz_30', title: 'البداية (Juz 30)', pages: 20, icon: '🌟', surah: 'An-Naba' },
-  { id: 'al_baqarah', title: 'البقرة (The Peak)', pages: 50, icon: '🏔️', surah: 'Al-Baqarah' },
-  { id: 'juz_10', title: 'الثلث (10 Juz)', pages: 200, icon: '💎', surah: 'At-Tawbah' },
-  { id: 'juz_20', title: 'الثلثين (20 Juz)', pages: 400, icon: '🔥', surah: 'Al-Ankabut' },
-  { id: 'full_quran', title: 'الختم (The Crown)', pages: 604, icon: '👑', surah: 'An-Nas' },
+  { id: 'juz_30', title: 'البداية (الجزء 30)', titleEn: 'The Beginning (Juz 30)', pages: 20, icon: '🌟', surah: 'An-Naba', surahAr: 'النبأ' },
+  { id: 'al_baqarah', title: 'البقرة (القمة)', titleEn: 'Al-Baqarah (The Peak)', pages: 50, icon: '🏔️', surah: 'Al-Baqarah', surahAr: 'البقرة' },
+  { id: 'juz_10', title: 'الثلث (10 أجزاء)', titleEn: 'A Third (10 Juz)', pages: 200, icon: '💎', surah: 'At-Tawbah', surahAr: 'التوبة' },
+  { id: 'juz_20', title: 'الثلثان (20 جزءًا)', titleEn: 'Two Thirds (20 Juz)', pages: 400, icon: '🔥', surah: 'Al-Ankabut', surahAr: 'العنكبوت' },
+  { id: 'full_quran', title: 'الختم (التاج)', titleEn: 'The Whole Quran (The Crown)', pages: 604, icon: '👑', surah: 'An-Nas', surahAr: 'الناس' },
 ];

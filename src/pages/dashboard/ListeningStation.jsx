@@ -912,7 +912,7 @@ const ListeningStation = (props) => {
                         <div className="min-w-0">
                           <p className="text-lg font-black text-foreground">{isArabic ? surah.name : surah.englishName}</p>
                           <p className="mt-1 text-xs text-[color:var(--theme-text-muted)]">
-                            {surah.number}. {isArabic ? surah.englishName : surah.englishNameTranslation}
+                            {surah.number}. {tr(surah.englishNameTranslation, '')}
                           </p>
                         </div>
                         <span className="rounded-full bg-[color:var(--theme-surface-muted)] px-3 py-1 text-xs font-black text-foreground">

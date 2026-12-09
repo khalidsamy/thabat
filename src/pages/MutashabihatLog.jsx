@@ -99,7 +99,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
     <div className="relative bg-teal-950/20 rounded-2xl border border-white/5 p-5 mb-4 backdrop-blur-sm">
       <div className="flex items-center justify-between mb-4">
         <span className="text-[10px] font-black text-teal-400 uppercase tracking-widest">
-          Verse {index + 1}
+          {tr('Verse', 'الآية')} {index + 1}
         </span>
         {canRemove && (
           <button
@@ -115,7 +115,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
           <label htmlFor={`surah-number-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
-            Surah # <span className="text-rose-500">*</span>
+            {tr('Surah #', 'السورة')} <span className="text-rose-500">*</span>
           </label>
           <input id={`surah-number-${index}`}
             type="number"
@@ -128,7 +128,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
         </div>
         <div>
           <label htmlFor={`ayah-number-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
-            Ayah # <span className="text-rose-500">*</span>
+            {tr('Ayah #', 'الآية')} <span className="text-rose-500">*</span>
           </label>
           <input id={`ayah-number-${index}`}
             type="number"
@@ -323,7 +323,7 @@ const MutashabihatLog = () => {
                 className="w-full py-4 mb-6 border-2 border-dashed border-white/10 text-slate-400 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-teal-500/40 hover:text-teal-400 hover:bg-teal-500/5 transition-all flex items-center justify-center gap-2"
               >
                 <PlusCircle className="h-4 w-4" />
-                Add another Ayah ({verses.length}/{MAX_VERSES})
+                {tr(`Add another Ayah (${verses.length}/${MAX_VERSES})`, `أضف آية أخرى (${verses.length}/${MAX_VERSES})`)}
               </button>
             )}
 
@@ -343,7 +343,7 @@ const MutashabihatLog = () => {
 
             <div className="mb-8">
               <label htmlFor="confusion-category" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
-                Category
+                {tr('Category', 'التصنيف')}
               </label>
               <div className="relative">
                 <select id="confusion-category"

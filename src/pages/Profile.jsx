@@ -167,7 +167,7 @@ const Profile = () => {
 
           <form onSubmit={handleProfileSave} className="px-8 py-10 space-y-6">
             <Input
-              label="Full Name"
+              label={tr('Full Name', 'الاسم الكامل')}
               id="name"
               name="name"
               type="text"
@@ -328,8 +328,8 @@ const Profile = () => {
                     {/* Locked Requirement Tooltip */}
                     {!isUnlocked && (
                       <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-zinc-900 border border-white/10 p-2 rounded-lg opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity z-50 w-32 border-b-2 border-b-emerald-500">
-                        <p className="text-[9px] font-black text-emerald-500 uppercase mb-1">Requirement</p>
-                        <p className="text-[10px] text-white font-medium">{badge.goal - badge.current(user, progress)} more to go</p>
+                        <p className="text-[9px] font-black text-emerald-500 uppercase mb-1">{tr('Requirement', 'المطلوب')}</p>
+                        <p className="text-[10px] text-white font-medium">{tr(`${badge.goal - badge.current(user, progress)} more to go`, `باقي ${badge.goal - badge.current(user, progress)}`)}</p>
                       </div>
                     )}
                   </div>
@@ -412,14 +412,14 @@ const Profile = () => {
               <KeyRound className="h-6 w-6 text-amber-400" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Security</h2>
+              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Security', 'الأمان')}</h2>
               <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Change your account password', 'غيّر كلمة مرور حسابك')}</p>
             </div>
           </div>
 
           <form onSubmit={handlePasswordChange} className="px-8 py-10 space-y-6">
             <Input
-              label="Current Password"
+              label={tr('Current Password', 'كلمة المرور الحالية')}
               id="currentPassword"
               name="currentPassword"
               type="password"
@@ -431,7 +431,7 @@ const Profile = () => {
               className="h-14 font-bold"
             />
             <Input
-              label="New Password"
+              label={tr('New Password', 'كلمة المرور الجديدة')}
               id="newPassword"
               name="newPassword"
               type="password"
@@ -443,7 +443,7 @@ const Profile = () => {
               className="h-14 font-bold"
             />
             <Input
-              label="Confirm New Password"
+              label={tr('Confirm New Password', 'تأكيد كلمة المرور الجديدة')}
               id="confirmPassword"
               name="confirmPassword"
               type="password"

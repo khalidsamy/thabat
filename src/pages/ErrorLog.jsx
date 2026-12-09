@@ -282,7 +282,7 @@ const ErrorLog = () => {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <div>
                 <label htmlFor="errorlog-11493" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
-                  Error Type <span className="text-rose-500 ms-1">*</span>
+                  {tr('Error Type', 'نوع الخطأ')} <span className="text-rose-500 ms-1">*</span>
                 </label>
                 <select id="errorlog-11493"
                   name="errorType"
