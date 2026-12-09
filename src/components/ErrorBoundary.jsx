@@ -33,7 +33,6 @@ class ErrorBoundary extends React.Component {
         /* storage unavailable: fall through to the manual screen */
       }
     }
-    // eslint-disable-next-line no-console
     console.error('[ErrorBoundary]', error);
   }
 
