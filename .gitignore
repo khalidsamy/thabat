@@ -24,3 +24,5 @@ dist-ssr
 *.sw?
 
 .env
+harness.html
+src/harness.jsx
