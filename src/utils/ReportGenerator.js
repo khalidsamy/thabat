@@ -129,8 +129,8 @@ export const generateProgressReport = async (user, progress, t, isArabic) => {
       
       await navigator.share({
         files: [file],
-        title: 'My Thabat Progress Report',
-        text: 'Alhamdulillah, tracing my path with the Quran on Thabat!'
+        title: isArabic ? 'تقرير تقدمي في ثبات' : 'My Thabat Progress Report',
+        text: isArabic ? 'الحمد لله، أوثّق رحلتي مع القرآن في ثبات!' : 'Alhamdulillah, tracing my path with the Quran on Thabat!'
       }).catch(err => {
         if (err.name !== 'AbortError') pdf.save(fileName);
       });

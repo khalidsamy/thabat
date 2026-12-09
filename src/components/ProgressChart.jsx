@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 import { useTranslation } from 'react-i18next';
 import api from '../services/api';
+import { useTr } from '../i18n/tr';
 
 const ProgressChart = ({ refreshTrigger }) => {
+  const tr = useTr();
   const { t } = useTranslation();
   const [data, setData] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -24,7 +26,7 @@ const ProgressChart = ({ refreshTrigger }) => {
           );
         }
       } catch {
-        setError('Unable to load chart data.');
+        setError(tr('Unable to load chart data.', 'تعذّر تحميل بيانات الرسم.'));
       } finally {
         setIsLoading(false);
       }

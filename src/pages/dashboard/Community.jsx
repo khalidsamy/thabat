@@ -6,8 +6,10 @@ import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import Button from '../../components/Button';
+import { useTr } from '../../i18n/tr';
 
 const Community = (props) => {
+  const tr = useTr();
   const { t } = useTranslation();
   const context = useOutletContext() || {};
   const { progress, user, itemVariants } = { 
@@ -119,7 +121,7 @@ const Community = (props) => {
                <p className="text-amber-200 font-black text-lg uppercase tracking-tight">
                  {t('community.goal_required')}
                </p>
-               <p className="text-xs font-bold text-slate-500 uppercase tracking-widest leading-relaxed">Complete your daily Hifz target to unlock spiritual sharing.</p>
+               <p className="text-xs font-bold text-slate-500 uppercase tracking-widest leading-relaxed">{tr('Complete your daily Hifz target to unlock spiritual sharing.', 'أكمل هدف الحفظ اليومي لفتح المشاركة الإيمانية.')}</p>
             </div>
           ) : (
             <form onSubmit={handlePostReflection} className="space-y-6">

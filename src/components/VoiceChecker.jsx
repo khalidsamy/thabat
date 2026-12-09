@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Mic, MicOff, RefreshCw, AlertCircle, BookOpen } from 'lucide-react';
+import { useTr } from '../i18n/tr';
 
 /**
  * Stealth-Mode Recitation HUD.
@@ -18,6 +19,7 @@ const VoiceChecker = ({
   surahName = '',
   ayahNumber = 1
 }) => {
+  const tr = useTr();
   // Only reveal words that have been explicitly confirmed or error-flagged by the engine.
   // This satisfies the anti-cheating requirement for memorization testing.
   const revealedWords = useMemo(() => 
@@ -41,9 +43,9 @@ const VoiceChecker = ({
             className="flex-1 flex flex-col items-center justify-center text-center space-y-8"
           >
             <div className="space-y-2">
-              <h3 className="text-emerald-500/80 font-black tracking-[0.3em] uppercase text-xs">Ready for Recitation</h3>
+              <h3 className="text-emerald-500/80 font-black tracking-[0.3em] uppercase text-xs">{tr('Ready for Recitation', 'جاهز للتسميع')}</h3>
               <h2 className="text-3xl font-quran text-white">{surahName}</h2>
-              <p className="text-slate-500 text-sm font-medium">Ayah {ayahNumber}</p>
+              <p className="text-slate-500 text-sm font-medium">{tr('Ayah', 'الآية')} {ayahNumber}</p>
             </div>
 
             <div className="relative">
@@ -54,7 +56,7 @@ const VoiceChecker = ({
             </div>
 
             <p className="max-w-xs text-slate-400 text-sm leading-relaxed font-medium">
-              Recite from memory. The text will reveal itself as you speak correctly.
+              {tr('Recite from memory. The text will reveal itself as you speak correctly.', 'سمّع من حفظك. سيظهر النص تدريجياً كلما تسمّعت بشكل صحيح.')}
             </p>
           </motion.div>
         ) : (
@@ -92,7 +94,7 @@ const VoiceChecker = ({
                   className="flex flex-col items-center gap-4"
                 >
                   <div className="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_15px_rgba(16,185,129,0.8)]" />
-                  <p className="text-slate-600 text-[10px] items-center font-black uppercase tracking-[0.3em]">Listening for your voice...</p>
+                  <p className="text-slate-600 text-[10px] items-center font-black uppercase tracking-[0.3em]">{tr('Listening for your voice...', 'جارٍ الاستماع لصوتك...')}</p>
                 </motion.div>
               )}
             </div>
@@ -105,7 +107,7 @@ const VoiceChecker = ({
                 className="flex items-center gap-2 px-4 py-2 rounded-full bg-rose-500/10 border border-rose-500/20"
               >
                 <AlertCircle className="h-4 w-4 text-rose-500" />
-                <span className="text-[10px] font-black text-rose-500 uppercase tracking-widest">Mistake Detected</span>
+                <span className="text-[10px] font-black text-rose-500 uppercase tracking-widest">{tr('Mistake Detected', 'تم رصد خطأ')}</span>
               </motion.div>
             )}
           </motion.div>
@@ -119,7 +121,7 @@ const VoiceChecker = ({
              <button
               onClick={onReset}
               className="p-4 rounded-2xl bg-white/5 text-slate-500 hover:text-white transition-all active:scale-90"
-              title="Reset"
+              title={tr('Reset', 'إعادة')}
              >
                <RefreshCw className="h-5 w-5" />
              </button>
@@ -155,7 +157,7 @@ const VoiceChecker = ({
         </div>
 
         <p className="text-[10px] font-black uppercase tracking-[0.3em] text-slate-700">
-          {isActive ? 'Live Recognition Active' : 'Pure Memorization Mode'}
+          {isActive ? tr('Live Recognition Active', 'التعرّف المباشر مفعّل') : tr('Pure Memorization Mode', 'وضع الحفظ الصافي')}
         </p>
       </div>
     </div>

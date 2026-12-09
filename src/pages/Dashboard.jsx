@@ -17,8 +17,10 @@ import ChatAssistant from '../components/ChatAssistant';
 import Home from './dashboard/Home';
 import { getDailyQueue, isReciteLocked } from '../utils/RevisionEngine';
 import notificationService from '../services/notificationService';
+import { useTr } from '../i18n/tr';
 
 const Dashboard = () => {
+  const tr = useTr();
   const { t, i18n } = useTranslation();
   const { user: authUser } = useContext(AuthContext);
   const { showSuccess, showError } = useToast();
@@ -215,7 +217,7 @@ const Dashboard = () => {
     } else {
       await navigator.clipboard.writeText(text).then(
         () => showSuccess(t('dashboard.copy_success')),
-        () => showError('Could not copy')
+        () => showError(tr('Could not copy', 'تعذّر النسخ'))
       );
     }
   }, [progress, i18n.language, t, showSuccess, showError]);

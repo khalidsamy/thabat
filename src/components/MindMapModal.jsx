@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { fetchSurahMetadata, isAbortedRequest } from '../services/quranApi';
 import { getSurahTheme } from '../utils/surahThemes';
 import BasePortal from './BasePortal';
+import { useTr } from '../i18n/tr';
 
 const Node = ({ x, y, label, subLabel, isCenter, delay = 0, isArabic }) => (
   <motion.g
@@ -64,6 +65,7 @@ const Connection = ({ x1, y1, x2, y2, delay = 0 }) => (
 
 const MindMapModal = ({ isOpen, onClose, pageNumber = 1 }) => {
   const { i18n } = useTranslation();
+  const tr = useTr();
   const [surahMetadata, setSurahMetadata] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const isArabic = i18n.language === 'ar';
@@ -152,7 +154,7 @@ const MindMapModal = ({ isOpen, onClose, pageNumber = 1 }) => {
                 {isLoading ? (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
                     <motion.div animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 1 }} className="h-8 w-8 border-2 border-emerald-500 border-t-transparent rounded-full" />
-                    <p className="text-xs font-black uppercase tracking-widest text-emerald-500/60 animate-pulse">Calculating Hierarchy...</p>
+                    <p className="text-xs font-black uppercase tracking-widest text-emerald-500/60 animate-pulse">{tr('Calculating Hierarchy...', 'جارٍ حساب الهيكل...')}</p>
                   </div>
                 ) : (
                   <div className="w-full h-full overflow-auto custom-scrollbar">

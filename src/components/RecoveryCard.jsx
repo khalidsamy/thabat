@@ -2,6 +2,7 @@ import { HeartPulse, ArrowRight, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useTr } from '../i18n/tr';
 
 const MOTIVATIONAL_HADITHS = [
   {
@@ -23,6 +24,7 @@ const MOTIVATIONAL_HADITHS = [
 
 const RecoveryCard = ({ onStartSmall }) => {
   const { t } = useTranslation();
+  const tr = useTr();
   const [hadith] = useState(
     () => MOTIVATIONAL_HADITHS[Math.floor(Math.random() * MOTIVATIONAL_HADITHS.length)],
   );
@@ -64,7 +66,7 @@ const RecoveryCard = ({ onStartSmall }) => {
               — {hadith.source}
             </p>
             <p className="text-[9px] font-medium text-slate-500 line-clamp-1 max-w-[150px]">
-              {hadith.translation}
+              {tr(hadith.translation, '')}
             </p>
           </div>
         </div>
@@ -72,8 +74,8 @@ const RecoveryCard = ({ onStartSmall }) => {
         {/* Surah Progress Indicator */}
         <div className="w-full space-y-1.5">
            <div className="flex justify-between items-end">
-              <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">Surah Goal</span>
-              <span className="text-[8px] font-black text-rose-500 uppercase">Recovery</span>
+              <span className="text-[8px] font-black text-slate-500 uppercase tracking-widest">{tr('Surah Goal', 'هدف السورة')}</span>
+              <span className="text-[8px] font-black text-rose-500 uppercase">{tr('Recovery', 'الاستشفاء')}</span>
            </div>
            <div className="h-1.5 w-full bg-rose-900/20 rounded-full overflow-hidden">
               <motion.div 

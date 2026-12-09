@@ -14,13 +14,15 @@ import CatchUpModal from '../../components/CatchUpModal';
 import SuccessCelebration from '../../components/SuccessCelebration';
 import { generateTodayMission } from '../../utils/DailyTaskGenerator';
 import api from '../../services/api';
+import { useTr } from '../../i18n/tr';
 
 const MOBILE_VIEWS = [
-  { id: 'focus', label: 'Today\'s Mission', icon: Sparkles },
-  { id: 'metrics', label: 'Growth Stats', icon: BarChart3 },
+  { id: 'focus', label: 'Today\'s Mission', labelAr: 'مهمة اليوم', icon: Sparkles },
+  { id: 'metrics', label: 'Growth Stats', labelAr: 'إحصاءات التقدم', icon: BarChart3 },
 ];
 
 const Home = (props) => {
+  const tr = useTr();
   const context = useOutletContext() || {};
   const { 
     progress, 
@@ -111,7 +113,7 @@ const Home = (props) => {
 
       <div className="lg:hidden">
         <div className="mobile-segmented">
-          {MOBILE_VIEWS.map(({ id, label, icon: Icon }) => (
+          {MOBILE_VIEWS.map(({ id, label, labelAr, icon: Icon }) => (
             <button
               key={id}
               type="button"
@@ -120,7 +122,7 @@ const Home = (props) => {
             >
               <span className="flex items-center justify-center gap-2">
                 <Icon className="h-4 w-4" />
-                {label}
+                {tr(label, labelAr)}
               </span>
             </button>
           ))}
@@ -142,7 +144,7 @@ const Home = (props) => {
                 <TodayMissionCard mission={mission} itemVariants={itemVariants} history={progress?.history} />
                 <DailyMotivationCard dailyVerse={dailyVerse} itemVariants={itemVariants} />
                 <TargetSurahCard
-                  surahName={progress?.currentSurahName || user?.currentTargetSurah || 'Al-Baqara'}
+                  surahName={progress?.currentSurahName || user?.currentTargetSurah || tr('Al-Baqara', 'البقرة')}
                   progress={progress?.masteryPercent || 0}
                   isLocked={reciteLocked}
                   itemVariants={itemVariants}

@@ -21,8 +21,10 @@ import { useTranslation } from 'react-i18next';
 import api from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 import Button from '../../components/Button';
+import { useTr } from '../../i18n/tr';
 
 const CommunityDashboard = (props) => {
+  const tr = useTr();
   const { t, i18n } = useTranslation();
   const context = useOutletContext() || {};
   const { 
@@ -107,7 +109,7 @@ const CommunityDashboard = (props) => {
         }));
       }
     } catch (err) {
-      showError(err.response?.data?.message || 'Already cheered');
+      showError(err.response?.data?.message || tr('Already cheered', 'شجّعت هذا بالفعل'));
     }
   };
 
@@ -199,7 +201,7 @@ const CommunityDashboard = (props) => {
                       >
                          <span className="text-[10px] font-black">{activity.cheersCount || 0}</span>
                          <Heart className={`h-3 w-3 ${activity.cheeredBy?.includes(user?._id) ? 'fill-white' : ''}`} />
-                         {!activity.cheeredBy?.includes(user?._id) && <span className="text-[9px] font-black uppercase tracking-tighter ml-1">Mubarak!</span>}
+                         {!activity.cheeredBy?.includes(user?._id) && <span className="text-[9px] font-black uppercase tracking-tighter ms-1">{tr('Mubarak!', 'مبارك!')}</span>}
                       </button>
                    </div>
                  </div>
@@ -208,7 +210,7 @@ const CommunityDashboard = (props) => {
              {stats.recentActivities?.length === 0 && (
                 <div className="col-span-full py-12 text-center opacity-30">
                    <Users className="h-10 w-10 mx-auto mb-3" />
-                   <p dir="ltr" className="text-xs font-bold uppercase tracking-widest">Waiting for the first winner...</p>
+                   <p className="text-xs font-bold uppercase tracking-widest">{tr('Waiting for the first winner...', 'بانتظار أول فائز...')}</p>
                 </div>
              )}
           </div>
@@ -225,7 +227,7 @@ const CommunityDashboard = (props) => {
                 <Award className="h-8 w-8 text-amber-500" />
              </div>
              <div>
-                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-amber-500 mb-1 block">The Vanguard</span>
+                <span className="text-[10px] font-black uppercase tracking-[0.3em] text-amber-500 mb-1 block">{tr('The Vanguard', 'الطليعة')}</span>
                 <h3 className="text-3xl font-black text-white tracking-tight">{isArabic ? 'أبرز الصابتون' : 'Top Sabitoon'}</h3>
              </div>
           </div>
@@ -261,13 +263,13 @@ const CommunityDashboard = (props) => {
                  </div>
                  <div className="hidden sm:block text-right">
                     <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Rank</p>
-                    <p className="text-xs font-black text-white">{idx === 0 ? 'Gold' : idx === 1 ? 'Silver' : idx === 2 ? 'Bronze' : 'Warrior'}</p>
+                    <p className="text-xs font-black text-white">{idx === 0 ? tr('Gold', 'ذهبي') : idx === 1 ? tr('Silver', 'فضي') : idx === 2 ? tr('Bronze', 'برونزي') : tr('Warrior', 'محارب')}</p>
                  </div>
                </div>
              ))}
              {leaderboard.length === 0 && (
                 <div className="text-center py-12 opacity-30">
-                   <p className="text-sm font-bold">Synchronizing the Vanguard...</p>
+                   <p className="text-sm font-bold">{tr('Synchronizing the Vanguard...', 'جارٍ مزامنة الطليعة...')}</p>
                 </div>
              )}
           </div>
@@ -412,7 +414,7 @@ const CommunityDashboard = (props) => {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
              <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent" />
-             <p className="text-slate-500 font-black animate-pulse uppercase text-xs tracking-widest">Gathering the Ummah...</p>
+             <p className="text-slate-500 font-black animate-pulse uppercase text-xs tracking-widest">{tr('Gathering the Ummah...', 'جارٍ جمع الأمة...')}</p>
           </div>
         ) : (
           <div className="space-y-12">

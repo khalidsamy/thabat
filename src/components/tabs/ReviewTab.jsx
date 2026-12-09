@@ -5,8 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getDailyTasks } from '../../utils/PlanManager';
 import MindMapModal from '../MindMapModal';
+import { useTr } from '../../i18n/tr';
 
 const ReviewTab = ({ progress, itemVariants }) => {
+  const tr = useTr();
   const { t } = useTranslation();
   const [isMindMapOpen, setIsMindMapOpen] = useState(false);
 
@@ -23,7 +25,7 @@ const ReviewTab = ({ progress, itemVariants }) => {
                 onClick={() => setIsMindMapOpen(true)}
                 className="flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 rounded-2xl font-bold mx-auto hover:bg-slate-100 transition-all shadow-xl shadow-black/20"
             >
-                <span>Visualize (🧠)</span>
+                <span>{tr('Visualize (🧠)', 'تصوّر (🧠)')}</span>
             </button>
       </motion.section>
 

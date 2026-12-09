@@ -10,8 +10,10 @@ import { BADGES, getUnlockedBadges, getBadgeProgress } from '../utils/Achievemen
 import { useTranslation } from 'react-i18next';
 import { generateProgressReport } from '../utils/ReportGenerator';
 import ExamHistoryModal from '../components/ExamHistoryModal';
+import { useTr } from '../i18n/tr';
 
 const Profile = () => {
+  const tr = useTr();
   const { user: authUser, updateUser } = useContext(AuthContext);
   const context = useOutletContext() || {};
   const { progress, user: contextUser } = context;
@@ -33,7 +35,7 @@ const Profile = () => {
       await generateProgressReport(user, progress, t, i18n.language === 'ar');
       showSuccess(i18n.language === 'ar' ? 'تم تصدير رحلتك بنجاح!' : 'Journey exported successfully!');
     } catch (e) {
-       showError('Export failed');
+       showError(tr('Export failed', 'تعذّر التصدير'));
     } finally {
        setIsExporting(false);
     }
@@ -71,7 +73,7 @@ const Profile = () => {
   const handleProfileSave = useCallback(async (e) => {
     if (e) e.preventDefault();
     if (!name.trim()) {
-      showError('Name cannot be empty.');
+      showError(tr('Name cannot be empty.', 'لا يمكن أن يكون الاسم فارغًا.'));
       return;
     }
     setIsSavingProfile(true);
@@ -83,7 +85,7 @@ const Profile = () => {
       });
       if (res.data.success) {
         updateUser(res.data.user);
-        showSuccess('Profile and Mission plan updated!');
+        showSuccess(tr('Profile and Mission plan updated!', 'تم تحديث الملف الشخصي وخطة المهمة!'));
       }
     } catch (err) {
       showError(err.message);
@@ -97,15 +99,15 @@ const Profile = () => {
     const { currentPassword, newPassword, confirmPassword } = passwords;
 
     if (!currentPassword || !newPassword || !confirmPassword) {
-      showError('Please fill in all password fields.');
+      showError(tr('Please fill in all password fields.', 'املأ جميع حقول كلمة المرور.'));
       return;
     }
     if (newPassword.length < 6) {
-      showError('New password must be at least 6 characters.');
+      showError(tr('New password must be at least 6 characters.', 'يجب أن تكون كلمة المرور الجديدة 6 أحرف على الأقل.'));
       return;
     }
     if (newPassword !== confirmPassword) {
-      showError('New passwords do not match.');
+      showError(tr('New passwords do not match.', 'كلمتا المرور الجديدتان غير متطابقتين.'));
       return;
     }
 
@@ -113,7 +115,7 @@ const Profile = () => {
     try {
       const res = await api.put('/user/password', { currentPassword, newPassword });
       if (res.data.success) {
-        showSuccess('Password changed successfully!');
+        showSuccess(tr('Password changed successfully!', 'تم تغيير كلمة المرور بنجاح!'));
         setPasswords({ currentPassword: '', newPassword: '', confirmPassword: '' });
       }
     } catch (err) {
@@ -134,10 +136,10 @@ const Profile = () => {
         {/* Page Header */}
         <div className="mb-12">
           <h1 className="text-3xl font-black text-foreground tracking-tight mb-2">
-            Account Settings
+            {tr('Account Settings', 'إعدادات الحساب')}
           </h1>
-          <p dir="ltr" className="text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
-            Manage your personal data and Hifz commitment.
+          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
+            {tr('Manage your personal data and Hifz commitment.', 'أدر بياناتك الشخصية والتزامك في الحفظ.')}
           </p>
         </div>
 
@@ -149,8 +151,8 @@ const Profile = () => {
                 <SparklesIcon className="h-6 w-6 text-emerald-400" />
               </div>
               <div>
-                <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Personal Information</h2>
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Manage your identity and export progress</p>
+                <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Personal Information', 'المعلومات الشخصية')}</h2>
+                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Manage your identity and export progress', 'أدر هويتك وصدّر تقدمك')}</p>
               </div>
             </div>
             <button
@@ -159,7 +161,7 @@ const Profile = () => {
                className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 text-emerald-400 rounded-xl border border-emerald-500/20 hover:bg-emerald-500 hover:text-zinc-950 transition-all text-[10px] font-black uppercase tracking-widest disabled:opacity-50"
             >
                {isExporting ? <div className="h-3 w-3 border-2 border-emerald-400 border-t-transparent animate-spin rounded-full" /> : <Download className="h-3.5 w-3.5" />}
-               {isExporting ? 'Exporting...' : 'Export Journey'}
+               {isExporting ? tr('Exporting...', 'جارٍ التصدير...') : tr('Export Journey', 'صدّر الرحلة')}
             </button>
           </div>
 
@@ -170,7 +172,7 @@ const Profile = () => {
               name="name"
               type="text"
               required
-              placeholder="Your full name"
+              placeholder={tr('Your full name', 'اسمك الكامل')}
               value={name}
               onChange={(e) => setName(e.target.value)}
               icon={<User className="h-5 w-5" />}
@@ -179,7 +181,7 @@ const Profile = () => {
 
             <div className="mb-5">
               <label htmlFor="profile-7028" className="block text-sm font-semibold tracking-wide text-foreground mb-1.5">
-                Email Address
+                {tr('Email Address', 'البريد الإلكتروني')}
               </label>
               <div className="relative">
                 <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-slate-500">
@@ -193,14 +195,14 @@ const Profile = () => {
                 />
               </div>
               <p dir="ltr" className="mt-1.5 text-xs text-slate-500 opacity-70">
-                Email cannot be changed for security reasons.
+                {tr('Email cannot be changed for security reasons.', 'لا يمكن تغيير البريد الإلكتروني لأسباب أمنية.')}
               </p>
             </div>
 
             <div className="pt-1">
               <Button type="submit" isLoading={isSavingProfile} disabled={isSavingProfile} className="sm:w-auto px-8 bg-white text-zinc-950 font-black hover:bg-slate-100">
                 <Save className="h-4 w-4 me-2" />
-                {isSavingProfile ? 'Saving...' : 'Save Changes'}
+                {isSavingProfile ? tr('Saving...', 'جارٍ الحفظ...') : tr('Save Changes', 'حفظ التغييرات')}
               </Button>
             </div>
           </form>
@@ -214,18 +216,18 @@ const Profile = () => {
               <CalendarCheck className="h-6 w-6 text-emerald-400" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Mission Goal (الورد اليومي)</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Select your daily revision intensity</p>
+              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Mission Goal', 'هدف المهمة')} ({tr('Daily Wird', 'الورد اليومي')})</h2>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Select your daily revision intensity', 'اختر كثافة مراجعتك اليومية')}</p>
             </div>
           </div>
 
           <div className="px-8 py-10 transition-all duration-300">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
               {[
-                { val: 'HIZB', label: 'Balanced (حزب/يوم)', sub: '1/2 Juz Daily', color: 'emerald' },
-                { val: '1_JUZ', label: 'Strong (جزء/يوم)', sub: '1 Juz Daily', color: 'blue' },
-                { val: '2_JUZ', label: 'Intensive (جزئين/يوم)', sub: '2 Juz Daily', color: 'amber' },
-                { val: 'RUB_EL_HIZB', label: 'Light (ربع/يوم)', sub: '1/4 Hizb Daily', color: 'slate' }
+                { val: 'HIZB', label: 'Balanced (حزب/يوم)', labelAr: 'متوازن (حزب/يوم)', sub: '1/2 Juz Daily', subAr: 'نصف جزء يوميًا', color: 'emerald' },
+                { val: '1_JUZ', label: 'Strong (جزء/يوم)', labelAr: 'قوي (جزء/يوم)', sub: '1 Juz Daily', subAr: 'جزء يوميًا', color: 'blue' },
+                { val: '2_JUZ', label: 'Intensive (جزئين/يوم)', labelAr: 'مكثّف (جزئين/يوم)', sub: '2 Juz Daily', subAr: 'جزءان يوميًا', color: 'amber' },
+                { val: 'RUB_EL_HIZB', label: 'Light (ربع/يوم)', labelAr: 'خفيف (ربع/يوم)', sub: '1/4 Hizb Daily', subAr: 'ربع حزب يوميًا', color: 'slate' }
               ].map((plan) => (
                 <button
                   key={plan.val}
@@ -239,13 +241,13 @@ const Profile = () => {
                 >
                   <div className="flex items-center justify-between">
                     <h4 className={`text-sm font-black ${revisionIntensity === plan.val ? 'text-emerald-400' : 'text-foreground'}`}>
-                        {plan.label}
+                        {tr(plan.label, plan.labelAr)}
                     </h4>
                     {revisionIntensity === plan.val && (
                         <CheckCircle className="h-4 w-4 text-emerald-400" />
                     )}
                   </div>
-                  <p className="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-widest">{plan.sub}</p>
+                  <p className="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-widest">{tr(plan.sub, plan.subAr)}</p>
                 </button>
               ))}
             </div>
@@ -253,7 +255,7 @@ const Profile = () => {
             <div className="pt-2">
               <Button onClick={handleProfileSave} isLoading={isSavingProfile} disabled={isSavingProfile} className="h-16 px-10 bg-white text-zinc-950 rounded-3xl font-black shadow-xl shadow-black/20 transition-all active:scale-95 hover:bg-slate-100">
                 <Save className="h-5 w-5 me-3" />
-                {isSavingProfile ? 'Saving Plan...' : 'Update Review Plan'}
+                {isSavingProfile ? tr('Saving Plan...', 'جارٍ حفظ الخطة...') : tr('Update Review Plan', 'حدّث خطة المراجعة')}
               </Button>
             </div>
           </div>
@@ -266,8 +268,8 @@ const Profile = () => {
               <TrophyIcon className="h-6 w-6 text-amber-400" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Hifz Achievements</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Your spiritual milestones and honors</p>
+              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Hifz Achievements', 'إنجازات الحفظ')}</h2>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Your spiritual milestones and honors', 'محطاتك وأوسمتك الإيمانية')}</p>
             </div>
           </div>
 
@@ -343,19 +345,19 @@ const Profile = () => {
               <SparklesIcon className="h-6 w-6 text-sky-400" />
             </div>
             <div>
-              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Exam Readiness</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Random test performance history</p>
+              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Exam Readiness', 'الجاهزية للاختبار')}</h2>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Random test performance history', 'سجل أداء الاختبارات العشوائية')}</p>
             </div>
           </div>
 
           <div className="px-8 py-10">
             <div className="grid grid-cols-2 gap-6 mb-8">
                <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/5 text-center">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Total Tests</p>
+                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{tr('Total Tests', 'إجمالي الاختبارات')}</p>
                   <p className="text-3xl font-black text-white">{examsTotal}</p>
                </div>
                <div className="p-6 bg-white/[0.03] rounded-2xl border border-white/5 text-center">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Success Rate</p>
+                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{tr('Success Rate', 'نسبة النجاح')}</p>
                   <p className="text-3xl font-black text-emerald-400">
                     {examRate}%
                   </p>
@@ -365,7 +367,7 @@ const Profile = () => {
             {user?.examHistory?.length > 0 ? (
               <div className="space-y-3">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Recent Attempts</p>
+                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">{tr('Recent Attempts', 'المحاولات الأخيرة')}</p>
                   <button
                     type="button"
                     onClick={() => setIsExamHistoryOpen(true)}
@@ -389,7 +391,7 @@ const Profile = () => {
               </div>
             ) : (
                 <div className="text-center py-4">
-                   <p dir="ltr" className="text-xs font-bold text-slate-500">No exams taken yet. Test your stability on the Progress page!</p>
+                   <p className="text-xs font-bold text-slate-500">{tr('No exams taken yet. Test your stability on the Progress page!', 'لا توجد اختبارات بعد. اختبر ثباتك من صفحة التقدم!')}</p>
                    <button
                      type="button"
                      onClick={() => setIsExamHistoryOpen(true)}
@@ -411,7 +413,7 @@ const Profile = () => {
             </div>
             <div>
               <h2 className="text-lg font-black text-foreground uppercase tracking-tight">Security</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">Change your account password</p>
+              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Change your account password', 'غيّر كلمة مرور حسابك')}</p>
             </div>
           </div>
 
@@ -422,7 +424,7 @@ const Profile = () => {
               name="currentPassword"
               type="password"
               required
-              placeholder="Enter your current password"
+              placeholder={tr('Enter your current password', 'أدخل كلمة المرور الحالية')}
               value={passwords.currentPassword}
               onChange={handlePasswordInput}
               icon={<Lock className="h-5 w-5" />}
@@ -434,7 +436,7 @@ const Profile = () => {
               name="newPassword"
               type="password"
               required
-              placeholder="Min. 6 characters"
+              placeholder={tr('Min. 6 characters', '٦ أحرف على الأقل')}
               value={passwords.newPassword}
               onChange={handlePasswordInput}
               icon={<Lock className="h-5 w-5" />}
@@ -446,7 +448,7 @@ const Profile = () => {
               name="confirmPassword"
               type="password"
               required
-              placeholder="Repeat new password"
+              placeholder={tr('Repeat new password', 'أعد كلمة المرور الجديدة')}
               value={passwords.confirmPassword}
               onChange={handlePasswordInput}
               icon={<CheckCircle className="h-5 w-5" />}
@@ -456,7 +458,7 @@ const Profile = () => {
             <div className="pt-2">
               <Button type="submit" isLoading={isChangingPassword} disabled={isChangingPassword} className="h-16 px-10 bg-white text-zinc-950 rounded-3xl font-black shadow-xl shadow-black/20 transition-all active:scale-95 hover:bg-slate-100">
                 <KeyRound className="h-5 w-5 me-3" />
-                {isChangingPassword ? 'Changing...' : 'Change Password'}
+                {isChangingPassword ? tr('Changing...', 'جارٍ التغيير...') : tr('Change Password', 'تغيير كلمة المرور')}
               </Button>
             </div>
           </form>

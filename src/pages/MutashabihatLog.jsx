@@ -4,6 +4,7 @@ import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 import Button from '../components/Button';
 import { fetchAyahText as fetchAyahPreview, isAbortedRequest } from '../services/quranApi';
+import { useTr, trNow } from '../i18n/tr';
 
 // ── Constants ─────────────────────────────────────────────────────────────
 const MAX_VERSES = 5;
@@ -20,6 +21,7 @@ const CATEGORIES = [
 ];
 
 const MASTERY_LABELS = ['Confusing', 'Uncertain', 'Shaky', 'Usually Good', 'Confident', 'Mastered'];
+const MASTERY_LABELS_AR = ['مربك', 'غير واضح', 'متذبذب', 'جيد عادةً', 'واثق', 'متقن'];
 const MASTERY_COLORS = [
   'bg-red-900/40 text-red-400 border border-red-500/20',
   'bg-orange-900/40 text-orange-400 border border-orange-500/20',
@@ -57,6 +59,7 @@ const emptyVerse = () => ({
 
 // ── Verse Input Block ─────────────────────────────────────────────────────
 const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
+  const tr = useTr();
   useEffect(() => {
     const surah = Number.parseInt(verse.surahNumber, 10);
     const ayah = Number.parseInt(verse.ayahNumber, 10);
@@ -131,7 +134,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
             type="number"
             value={verse.ayahNumber}
             onChange={(e) => onChange(index, 'ayahNumber', e.target.value)}
-            placeholder="e.g., 5"
+            placeholder={tr('e.g., 5', 'مثال: 5')}
             min={1}
             className="w-full py-3 px-4 border border-white/5 rounded-xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all text-foreground"
           />
@@ -157,7 +160,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
 
       <div>
         <label htmlFor={`distinction-note-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
-          Distinction Note <span className="text-slate-600 opacity-50">(optional)</span>
+          {tr('Distinction Note', 'ملاحظة التمييز')} <span className="text-slate-600 opacity-50">({tr('optional', 'اختياري')})</span>
         </label>
         <input id={`distinction-note-${index}`}
           type="text"
@@ -174,6 +177,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
 
 // ── Main Component ────────────────────────────────────────────────────────
 const MutashabihatLog = () => {
+  const tr = useTr();
   const { showSuccess, showError } = useToast();
 
   const [records, setRecords] = useState([]);
@@ -221,7 +225,7 @@ const MutashabihatLog = () => {
       (v) => parseInt(v.surahNumber) > 0 && parseInt(v.ayahNumber) > 0
     );
     if (validVerses.length < 2) {
-      showError('Please fill in at least 2 valid verses.');
+      showError(tr('Please fill in at least 2 valid verses.', 'املأ آيتين صحيحتين على الأقل.'));
       return;
     }
     setIsSubmitting(true);
@@ -239,7 +243,7 @@ const MutashabihatLog = () => {
       };
       const res = await api.post('/mutashabihat', payload);
       if (res.data.success) {
-        showSuccess('Mutashabih group logged!');
+        showSuccess(tr('Mutashabih group logged!', 'تم تسجيل مجموعة المتشابه!'));
         setVerses([emptyVerse(), emptyVerse()]);
         setCustomMnemonic('');
         setCategory('other');
@@ -256,7 +260,7 @@ const MutashabihatLog = () => {
     if (!window.confirm('Delete this Mutashabih group permanently?')) return;
     try {
       await api.delete(`/mutashabihat/${id}`);
-      showSuccess('Deleted.');
+      showSuccess(tr('Deleted.', 'تم الحذف.'));
       setRecords((prev) => prev.filter((r) => r._id !== id));
     } catch (err) {
       showError(err.message);
@@ -265,8 +269,8 @@ const MutashabihatLog = () => {
 
   const formatDue = (dateStr) => {
     const diff = Math.ceil((new Date(dateStr) - new Date()) / 86400000);
-    if (diff <= 0) return { label: 'Due now', urgent: true };
-    if (diff === 1) return { label: 'Due tomorrow', urgent: false };
+    if (diff <= 0) return { label: trNow('Due now', 'مستحق الآن'), urgent: true };
+    if (diff === 1) return { label: trNow('Due tomorrow', 'مستحق غدًا'), urgent: false };
     return { label: `Due in ${diff} days`, urgent: false };
   };
 
@@ -284,12 +288,12 @@ const MutashabihatLog = () => {
             </div>
             <div>
               <h1 className="text-3xl font-black text-foreground tracking-tight">المتشابهات</h1>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Mutashabihat Tracker</p>
+              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">{tr('Mutashabihat Tracker', 'متتبع المتشابهات')}</p>
             </div>
           </div>
           <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 rounded-full border border-white/5">
              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">Mastery System Active</span>
+             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{tr('Mastery System Active', 'نظام الإتقان مفعّل')}</span>
           </div>
         </div>
 
@@ -297,7 +301,7 @@ const MutashabihatLog = () => {
         <div className="bg-card/40 backdrop-blur-md rounded-[2.5rem] border border-white/5 shadow-2xl mb-12 overflow-hidden">
           <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-teal-500/5">
             <PlusCircle className="h-5 w-5 text-teal-400" />
-            <h2 className="text-base font-black text-foreground uppercase tracking-tight">Log a New Mutashabih Group</h2>
+            <h2 className="text-base font-black text-foreground uppercase tracking-tight">{tr('Log a New Mutashabih Group', 'سجّل مجموعة متشابهة جديدة')}</h2>
           </div>
 
           <form onSubmit={handleSubmit} className="px-8 py-8">
@@ -325,12 +329,12 @@ const MutashabihatLog = () => {
 
             <div className="mb-6">
               <label htmlFor="mnemonic-note" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
-                العلامة الذهنية — Custom Mnemonic <span className="opacity-50">(optional)</span>
+                {tr('Custom Mnemonic', 'العلامة الذهنية')} <span className="opacity-50">({tr('optional', 'اختياري')})</span>
               </label>
               <textarea id="mnemonic-note"
                 value={customMnemonic}
                 onChange={(e) => setCustomMnemonic(e.target.value)}
-                placeholder="Personal trick to remember the difference..."
+                placeholder={tr('Personal trick to remember the difference...', 'حيلة شخصية لتذكر الفرق...')}
                 rows={3}
                 maxLength={1000}
                 className="w-full py-4 px-5 border border-white/5 rounded-2xl bg-slate-900 text-sm focus:outline-none focus:ring-4 focus:ring-emerald-500/10 focus:border-emerald-500 transition-all resize-none text-foreground font-medium"
@@ -349,7 +353,7 @@ const MutashabihatLog = () => {
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c.value} value={c.value} className="bg-slate-900 text-foreground">
-                      {c.label} — {c.labelAr}
+                      {tr(c.label, c.labelAr)}
                     </option>
                   ))}
                 </select>
@@ -359,7 +363,7 @@ const MutashabihatLog = () => {
 
             <Button type="submit" isLoading={isSubmitting} className="w-full sm:w-auto px-10 h-14 bg-white text-zinc-950 font-black hover:bg-slate-100 rounded-2xl shadow-xl shadow-black/20">
               <CheckCircle2 className="h-5 w-5 me-2" />
-              {isSubmitting ? 'Logging...' : 'Log This Group'}
+              {isSubmitting ? tr('Logging...', 'جارٍ التسجيل...') : tr('Log This Group', 'سجّل هذه المجموعة')}
             </Button>
           </form>
         </div>
@@ -367,7 +371,7 @@ const MutashabihatLog = () => {
         {/* ── ACTIVE LIST ───────────────────────────────────────── */}
         <div>
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-black text-foreground uppercase tracking-tight"> Active Groups </h2>
+            <h2 className="text-xl font-black text-foreground uppercase tracking-tight">{tr('Active Groups', 'المجموعات النشطة')}</h2>
             {records.length > 0 && (
               <span className="bg-teal-500 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg shadow-teal-500/20">
                 {records.length} TOTAL
@@ -382,7 +386,7 @@ const MutashabihatLog = () => {
           ) : records.length === 0 ? (
             <div className="text-center py-20 bg-card/20 rounded-[2.5rem] border border-dashed border-white/10 backdrop-blur-sm">
               <GitMerge className="h-16 w-16 text-slate-700 mx-auto mb-4 opacity-30" />
-              <p dir="ltr" className="text-slate-500 font-black uppercase tracking-widest text-xs">No Mutashabihat logged yet.</p>
+              <p className="text-slate-500 font-black uppercase tracking-widest text-xs">{tr('No Mutashabihat logged yet.', 'لا توجد متشابهات مسجلة بعد.')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6">
@@ -393,7 +397,7 @@ const MutashabihatLog = () => {
                   <div key={rec._id} className="bg-card/40 backdrop-blur-md rounded-[2rem] border border-white/5 shadow-xl p-6 transition-all hover:shadow-2xl hover:border-white/10 group">
                     <div className="flex items-center justify-between mb-5">
                       <span className={`text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest shadow-lg ${MASTERY_COLORS[level]}`}>
-                        {MASTERY_LABELS[level]}
+                        {tr(MASTERY_LABELS[level], MASTERY_LABELS_AR[level])}
                       </span>
                       <div className="flex items-center gap-4">
                         <span className={`text-[10px] font-black uppercase tracking-[0.15em] flex items-center gap-1.5 ${due.urgent ? 'text-rose-500 animate-pulse' : 'text-slate-500'}`}>

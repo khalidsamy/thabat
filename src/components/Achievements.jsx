@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Award, Lock, Unlock, Shield, Zap, Target, Star } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../services/api';
+import { useTr } from '../i18n/tr';
 
 const titleToIconMap = {
   'Beginner': <Target className="w-5 h-5" />,
@@ -12,6 +13,7 @@ const titleToIconMap = {
 };
 
 const Achievements = ({ refreshTrigger }) => {
+  const tr = useTr();
   const { t } = useTranslation();
   const [achievements, setAchievements] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -30,7 +32,7 @@ const Achievements = ({ refreshTrigger }) => {
         }
       } catch (err) {
         console.error('Failed to fetch achievements:', err);
-        setError('Unable to load achievements.');
+        setError(tr('Unable to load achievements.', 'تعذّر تحميل الإنجازات.'));
       } finally {
         setIsLoading(false);
       }

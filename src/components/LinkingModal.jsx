@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Link2, Eye, Sparkles, X, Quote } from 'lucide-react';
 import axios from 'axios';
 import BasePortal from './BasePortal';
+import { useTr } from '../i18n/tr';
 
 const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
+  const tr = useTr();
   const [isRevealed, setIsRevealed] = useState(false);
   const [ayahData, setAyahData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -62,17 +64,17 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                   </div>
                   <div className="space-y-1">
                     <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">
-                      The Linking Assistant
+                      {tr('The Linking Assistant', 'مساعد الربط')}
                     </span>
                     <h2 className="text-2xl font-black text-white leading-tight">
-                       تحدي الربط (Linking Challenge)
+                       {tr('Linking Challenge', 'تحدي الربط')}
                     </h2>
                   </div>
                 </div>
 
                 <div className="space-y-6">
                    <p className="text-slate-400 text-sm leading-relaxed px-4">
-                      Masha'Allah on completing your current recitation! Now, do you remember the first Ayah of the NEXT Surah?
+                      {tr("Masha'Allah on completing your current recitation! Now, do you remember the first Ayah of the NEXT Surah?", 'ما شاء الله، أتممت تسميعك الحالي. هل تتذكر أول آية من السورة التالية؟')}
                    </p>
 
                    <div className="surface-inset p-8 rounded-3xl relative overflow-hidden group">
@@ -81,7 +83,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                       </div>
 
                       <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500/60 mb-4">
-                         Next: {nextSurah.name} ({nextSurah.englishName})
+                         {tr('Next:', 'التالي:')} {nextSurah.name} ({nextSurah.englishName})
                       </p>
 
                       <div className="relative min-h-[80px] flex items-center justify-center">
@@ -105,7 +107,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                         className="w-full h-16 rounded-2xl bg-emerald-500 text-white font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
                       >
                         <Eye className="h-5 w-5" />
-                        Check Thabat (Reveal)
+                        {tr('Check Thabat (Reveal)', 'تحقّق مع ثبات (اكشف)')}
                       </button>
                    ) : (
                       <button
@@ -113,15 +115,15 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                         className="w-full h-16 rounded-2xl bg-white/5 border border-white/10 text-white font-black uppercase tracking-[0.2em] hover:bg-white/10 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
                       >
                         <Sparkles className="h-5 w-5 text-emerald-500" />
-                        Everything is Stable!
+                        {tr('Everything is Stable!', 'كل شيء ثابت!')}
                       </button>
                    )}
                 </div>
 
                 <div className="mt-10 pt-8 border-t border-white/5">
                    <p className="text-[11px] font-medium italic text-slate-500 leading-relaxed text-center px-6">
-                      "The strength of your Hifz is in its ends and beginnings. Master the transitions, and you master the Quran." 
-                      <br /><span className="text-emerald-500/50 not-italic font-black mt-2 block uppercase tracking-tighter">— Sheikh Alaa</span>
+                      {tr("\"The strength of your Hifz is in its ends and beginnings. Master the transitions, and you master the Quran.\"", "«قوة حفظك في أواخر السور وأوائلها. أتقن الوصل، تُتقن القرآن.»")} 
+                      <br /><span className="text-emerald-500/50 not-italic font-black mt-2 block uppercase tracking-tighter">{tr('— Sheikh Alaa', '— الشيخ علاء')}</span>
                    </p>
                 </div>
               </div>

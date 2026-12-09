@@ -6,12 +6,14 @@ import api from '../services/api';
 import confetti from 'canvas-confetti';
 import BasePortal from './BasePortal';
 import { useToast } from '../context/ToastContext';
+import { useTr } from '../i18n/tr';
 
 const ExamModal = ({ isOpen, onClose, user, onResult }) => {
+  const tr = useTr();
   const [phase, setPhase] = useState('loading'); // loading, question, verify, result
   const [testData, setTestData] = useState(null);
   const { showError } = useToast();
-  const isArabic = typeof document !== 'undefined' && (localStorage.getItem('i18nextLng') || 'ar').toLowerCase().startsWith('ar');
+  const isArabic = typeof document !== 'undefined' && (localStorage.getItem('thabat_lang') || 'ar').toLowerCase().startsWith('ar');
   const audioRef = useRef(null);
   if (!audioRef.current) audioRef.current = new Audio();
 
@@ -110,7 +112,7 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
               {phase === 'loading' ? (
                   <div className="p-20 flex flex-col items-center justify-center gap-6">
                     <Loader2 className="h-12 w-12 text-emerald-500 animate-spin" />
-                    <p className="text-white font-black uppercase tracking-[0.3em] text-[10px]">Sampling Revelation...</p>
+                    <p className="text-white font-black uppercase tracking-[0.3em] text-[10px]">{tr('Sampling Revelation...', 'جارٍ اختيار آية الاختبار...')}</p>
                   </div>
               ) : (
                  <div className="p-8 sm:p-12 text-center space-y-8">
@@ -123,7 +125,7 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
                     </div>
 
                     <div className="space-y-4">
-                      <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">Complete the recitation:</h3>
+                      <h3 className="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em]">{tr('Complete the recitation:', 'أكمل التسميع:')}</h3>
                       <div className="p-8 bg-white/[0.03] rounded-3xl border border-white/5 shadow-inner">
                         <p className="text-2xl sm:text-3xl font-black text-white leading-loose font-quran text-right" dir="rtl">
                            {testData.prompt.text}
@@ -145,7 +147,7 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
                          onClick={() => setPhase('verify')}
                          className="w-full py-5 bg-emerald-500 text-zinc-950 font-black rounded-2xl shadow-xl shadow-emerald-500/20 active:scale-95 transition-all text-lg"
                        >
-                         REVEAL & VERIFY
+                         {tr('REVEAL & VERIFY', 'اكشف وتحقّق')}
                        </button>
                     ) : (
                        <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -170,14 +172,14 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
                               className="flex flex-col items-center gap-3 p-6 bg-rose-500/5 border border-rose-500/10 rounded-3xl group hover:bg-rose-500/10 transition-all active:scale-95"
                             >
                                <XCircle className="h-8 w-8 text-rose-500" />
-                               <span className="text-[10px] font-black text-rose-500 tracking-widest uppercase">I STRUGGLED</span>
+                               <span className="text-[10px] font-black text-rose-500 tracking-widest uppercase">{tr('I STRUGGLED', 'تعثّرت')}</span>
                             </button>
                             <button 
                               onClick={() => handleSubmitResult('PASSED')}
                               className="flex flex-col items-center gap-3 p-6 bg-emerald-500/5 border border-emerald-500/10 rounded-3xl group hover:bg-emerald-500/10 transition-all active:scale-95"
                             >
                                <CheckCircle className="h-8 w-8 text-emerald-500" />
-                               <span className="text-[10px] font-black text-emerald-500 tracking-widest uppercase">I REMEMBERED</span>
+                               <span className="text-[10px] font-black text-emerald-500 tracking-widest uppercase">{tr('I REMEMBERED', 'تذكّرتها')}</span>
                             </button>
                           </div>
                        </div>

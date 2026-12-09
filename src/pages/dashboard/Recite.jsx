@@ -6,6 +6,7 @@ import { useSmartRecitation } from '../../hooks/useSmartRecitation';
 import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
 import { fetchAyah, fetchSurahList, isAbortedRequest } from '../../services/quranApi';
+import { useTr } from '../../i18n/tr';
 
 const playErrorChime = () => {
   try {
@@ -45,6 +46,7 @@ const Waveform = () => (
 
 // ── Word chip with auto-scroll target ref ────────────────────────────────
 const WordChip = ({ word, isNext, activeRef }) => {
+  const tr = useTr();
   const colorMap = {
     correct: 'text-emerald-400',
     error:   'text-rose-400',
@@ -64,6 +66,7 @@ const WordChip = ({ word, isNext, activeRef }) => {
 };
 
 const Recite = (props) => {
+  const tr = useTr();
   const context = useOutletContext() || {};
   const { refreshData } = { ...context, ...props };
   const { showSuccess, showError } = useToast();
@@ -119,7 +122,7 @@ const Recite = (props) => {
         setSurahs(data);
       } catch (error) {
         if (!isAbortedRequest(error)) {
-          showError('Failed to load surah list');
+          showError(tr('Failed to load surah list', 'تعذّر تحميل قائمة السور'));
         }
       }
     };
@@ -147,7 +150,7 @@ const Recite = (props) => {
 
   const loadVerses = useCallback(async () => {
     if (ayahTo < ayahFrom) {
-      showError('Ending ayah must be after the starting ayah.');
+      showError(tr('Ending ayah must be after the starting ayah.', 'يجب أن تكون آية النهاية بعد آية البداية.'));
       return;
     }
 
@@ -186,7 +189,7 @@ const Recite = (props) => {
 
     } catch (error) {
       if (!isAbortedRequest(error)) {
-        showError('Failed to fetch verses');
+        showError(tr('Failed to fetch verses', 'تعذّر جلب الآيات'));
       }
     } finally {
       if (versesRequestRef.current === controller) {
@@ -218,7 +221,7 @@ const Recite = (props) => {
       setSessionDone(true);
       void refreshData?.();
     } catch {
-      showError('Failed to save session');
+      showError(tr('Failed to save session', 'تعذّر حفظ الجلسة'));
     }
   };
 
@@ -281,7 +284,7 @@ const Recite = (props) => {
                 />
               </div>
               <select
-                aria-label="Select Surah"
+                aria-label={tr('Select Surah', 'اختر سورة')}
                 value={selectedSurah} onChange={e => setSelectedSurah(parseInt(e.target.value))}
                 className="w-full h-12 bg-slate-900/60 border border-white/5 rounded-xl px-3 font-bold text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
               >
@@ -398,7 +401,7 @@ const Recite = (props) => {
                   />
                 ))
               ) : (
-                <p className="text-zinc-600 font-bold text-sm" dir="ltr">Load a verse range to begin</p>
+                <p className="text-zinc-600 font-bold text-sm">{tr('Load a verse range to begin', 'حمّل نطاق آيات للبدء')}</p>
               )}
             </div>
 
@@ -478,9 +481,9 @@ const Recite = (props) => {
                                 <div className="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20">
                                     <Link2 className="h-8 w-8 text-amber-500" />
                                 </div>
-                                <h3 className="text-3xl font-black text-foreground">الربط (Quick Review)</h3>
+                                <h3 className="text-3xl font-black text-foreground">{tr('Quick Review', 'الربط (مراجعة سريعة)')}</h3>
                                 <p className="text-sm font-bold text-amber-500/60 uppercase tracking-widest mt-2">
-                                    Link the old with the new — review the previous 5 ayahs
+                                    {tr('Link the old with the new, review the previous 5 ayahs', 'اربط القديم بالجديد، راجع الآيات الخمس السابقة')}
                                 </p>
                             </div>
 

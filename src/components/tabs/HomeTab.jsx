@@ -6,8 +6,10 @@ import HifzStreaks from '../HifzStreaks';
 import SpiritualCarousel from '../SpiritualCarousel';
 import Leaderboard from '../Leaderboard';
 import RecoveryCard from '../RecoveryCard';
+import { useTr } from '../../i18n/tr';
 
 const HomeTab = ({ progress, dailyVerse, itemVariants }) => {
+  const tr = useTr();
   const { t } = useTranslation();
 
   return (
@@ -68,7 +70,7 @@ const HomeTab = ({ progress, dailyVerse, itemVariants }) => {
             streak={progress?.streak} 
             isCompletedToday={progress?.doneToday >= progress?.dailyTarget} 
             wasActiveYesterday={progress?.streak > 0}
-            currentSurah={progress?.currentTargetSurah || 'Al-Baqarah'}
+            currentSurah={progress?.currentTargetSurah || tr('Al-Baqarah', 'البقرة')}
             completion={progress?.masteryPercent || 0}
             history={progress?.history || []}
           />

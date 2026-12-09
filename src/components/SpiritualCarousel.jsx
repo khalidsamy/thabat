@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Quote } from 'lucide-react';
+import { useTr } from '../i18n/tr';
 
 const ITEMS = [
   {
@@ -30,6 +31,7 @@ const ITEMS = [
 ];
 
 const SpiritualCarousel = () => {
+  const tr = useTr();
   const [current, setCurrent] = useState(0);
 
   useEffect(() => {
@@ -59,7 +61,7 @@ const SpiritualCarousel = () => {
         </p>
         
         <p className="text-sm font-medium text-slate-300 italic opacity-80 leading-snug">
-          {item.english}
+          {tr(item.english, '')}
         </p>
       </div>
 
@@ -72,7 +74,7 @@ const SpiritualCarousel = () => {
             className={`h-1.5 rounded-full transition-all duration-300 ${
               i === current ? 'w-6 bg-emerald-500' : 'w-1.5 bg-emerald-900/50'
             }`}
-            aria-label={`Go to slide ${i + 1}`}
+            aria-label={tr(`Go to slide ${i + 1}`, `انتقل إلى الشريحة ${i + 1}`)}
           />
         ))}
       </div>

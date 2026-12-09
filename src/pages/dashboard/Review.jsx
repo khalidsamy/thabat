@@ -6,8 +6,10 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { getDailyTasks } from '../../utils/PlanManager';
 import MindMapModal from '../../components/MindMapModal';
+import { useTr } from '../../i18n/tr';
 
 const Review = (props) => {
+  const tr = useTr();
   const { t } = useTranslation();
   const context = useOutletContext() || {};
   const { progress, itemVariants } = {
@@ -31,7 +33,7 @@ const Review = (props) => {
                 className="flex items-center gap-3 px-8 py-4 bg-white text-zinc-950 rounded-3xl font-black mx-auto hover:bg-slate-100 transition-all shadow-2xl shadow-black/20 active:scale-95 group"
             >
                 <History className="h-5 w-5 text-emerald-500 group-hover:rotate-12 transition-transform" />
-                <span className="uppercase tracking-widest text-sm">Visualize Mind-Map (🧠)</span>
+                <span className="uppercase tracking-widest text-sm">{tr('Visualize Mind-Map (🧠)', 'تصوّر خريطة ذهنية (🧠)')}</span>
             </button>
       </motion.section>
 

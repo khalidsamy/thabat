@@ -21,6 +21,7 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
 import { fetchAyah, fetchSurahList, isAbortedRequest } from '../../services/quranApi';
+import { useTr } from '../../i18n/tr';
 
 /**
  * Premium Recitation Experience (Stealth Mode).
@@ -28,6 +29,7 @@ import { fetchAyah, fetchSurahList, isAbortedRequest } from '../../services/qura
  * Integrates real-time AI voice correction with a high-stakes, pure-memory HUD.
  */
 const RecitePremium = (props) => {
+  const tr = useTr();
   // --- CONTEXT & HOOKS ---
   const context = useOutletContext() || {};
   const { refreshData, isReciteLocked } = { ...context, ...props };
@@ -84,7 +86,7 @@ const RecitePremium = (props) => {
         const data = await fetchSurahList({ signal: controller.signal });
         setSurahs(data);
       } catch (error) {
-        if (!isAbortedRequest(error)) showError('Failed to load surah list.');
+        if (!isAbortedRequest(error)) showError(tr('Failed to load surah list.', 'تعذّر تحميل قائمة السور.'));
       }
     };
     loadSurahs();
@@ -136,7 +138,7 @@ const RecitePremium = (props) => {
       setSessionDone(false);
       setShowSelectorOnMobile(false);
     } catch (error) {
-      if (!isAbortedRequest(error)) showError('Failed to fetch verses.');
+      if (!isAbortedRequest(error)) showError(tr('Failed to fetch verses.', 'تعذّر جلب الآيات.'));
     } finally {
       setIsLoadingVerses(false);
     }
@@ -155,7 +157,7 @@ const RecitePremium = (props) => {
       setSessionDone(true);
       if (refreshData) refreshData();
     } catch {
-      showError('Failed to save session.');
+      showError(tr('Failed to save session.', 'تعذّر حفظ الجلسة.'));
     }
   }, [masteryScore, selectedSurah, surahs, targetVerses, stopListening, refreshData, showError]);
 
@@ -236,7 +238,7 @@ const RecitePremium = (props) => {
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
                     <input type="text" value={surahSearch} onChange={e => setSurahSearch(e.target.value)} placeholder={isArabic ? 'ابحث عن سورة...' : 'Search Surah'} className="surface-input h-11 w-full rounded-xl pl-10 pr-3 text-sm outline-none" />
                   </div>
-                  <select dir="ltr" aria-label="Select Surah" value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
+                  <select dir="ltr" aria-label={tr('Select Surah', 'اختر سورة')} value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
                     {filteredSurahs.map(s => <option key={s.number} value={s.number} dir="ltr">{s.number}. {s.englishName}</option>)}
                   </select>
                   <div className="grid grid-cols-2 gap-3">

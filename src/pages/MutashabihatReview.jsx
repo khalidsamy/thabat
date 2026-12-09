@@ -3,12 +3,15 @@ import { Loader2, Sparkles, Eye, EyeOff, GitMerge, RotateCcw, BookOpen } from 'l
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
+import { useTr } from '../i18n/tr';
 
 // ── Mastery interval table (matches backend exactly) ──────────────────────
 const MASTERY_LABELS    = ['Confusing', 'Uncertain', 'Shaky', 'Usually Good', 'Confident', 'Mastered'];
 
 // ── All-done screen ───────────────────────────────────────────────────────
-const AllDoneScreen = ({ reviewed }) => (
+const AllDoneScreen = ({ reviewed }) => {
+  const tr = useTr();
+  return (
   <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/50 border-2 border-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-teal-950/50">
@@ -16,10 +19,10 @@ const AllDoneScreen = ({ reviewed }) => (
       </div>
       <h2 className="text-3xl font-extrabold text-white mb-2">أحسنت! 🌟</h2>
       <p className="text-teal-400 text-lg font-bold mb-2">
-        All Mutashabihat reviewed for today!
+        {tr('All Mutashabihat reviewed for today!', 'تمت مراجعة كل المتشابهات اليوم!')}
       </p>
       <p className="text-slate-400 mb-2">
-        You reviewed <strong className="text-white">{reviewed}</strong> group{reviewed !== 1 ? 's' : ''} — each session brings you closer to certainty.
+        {tr('You reviewed', 'راجعت')} <strong className="text-white">{reviewed}</strong> {tr('groups, each session brings you closer to certainty.', 'مجموعة، وكل جلسة تقرّبك من اليقين.')}
       </p>
       <p className="text-sm text-teal-400/80 italic mb-8" dir="rtl">
         «وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ»
@@ -30,49 +33,54 @@ const AllDoneScreen = ({ reviewed }) => (
           className="flex items-center justify-center gap-2 px-6 py-3 bg-slate-800 border border-white/5 text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
         >
           <RotateCcw className="h-4 w-4" />
-          Back to المتشابهات
+          {tr('Back to Mutashabihat', 'العودة إلى المتشابهات')}
         </Link>
         <Link
           to="/dashboard"
           className="flex items-center justify-center gap-2 px-6 py-3 bg-teal-500 text-white rounded-xl font-semibold hover:bg-teal-600 transition-all shadow-lg shadow-teal-900/20"
         >
           <BookOpen className="h-4 w-4" />
-          Dashboard
+          {tr('Dashboard', 'اللوحة')}
         </Link>
       </div>
     </div>
   </div>
-);
+  );
+};
 
 // ── Nothing-due screen ────────────────────────────────────────────────────
-const NothingDueScreen = () => (
+const NothingDueScreen = () => {
+  const tr = useTr();
+  return (
   <div dir="ltr" className="surface-dark min-h-screen bg-slate-950 flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/40 border-2 border-teal-600 rounded-full flex items-center justify-center mx-auto mb-6">
         <GitMerge className="h-10 w-10 text-teal-400" />
       </div>
-      <h2 className="text-2xl font-extrabold text-white mb-2">All caught up!</h2>
-      <p className="text-slate-400 mb-6">No Mutashabihat are due for review today. Come back tomorrow or log new groups.</p>
+      <h2 className="text-2xl font-extrabold text-white mb-2">{tr('All caught up!', 'لا يوجد متأخرات!')}</h2>
+      <p className="text-slate-400 mb-6">{tr('No Mutashabihat are due for review today. Come back tomorrow or log new groups.', 'لا توجد متشابهات مستحقة للمراجعة اليوم. عُد غدًا أو سجّل مجموعات جديدة.')}</p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link
           to="/dashboard/mutashabihat"
           className="px-6 py-3 bg-teal-500 text-white rounded-xl font-semibold shadow-md hover:shadow-lg transition-all shadow-teal-900/20"
         >
-          Go to the Mutashabihat log
+          {tr('Go to the Mutashabihat log', 'اذهب إلى سجل المتشابهات')}
         </Link>
         <Link
           to="/dashboard"
           className="px-6 py-3 bg-slate-800 border border-white/5 text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
         >
-          Dashboard
+          {tr('Dashboard', 'اللوحة')}
         </Link>
       </div>
     </div>
   </div>
-);
+  );
+};
 
 // ── Main Review Session ───────────────────────────────────────────────────
 const MutashabihatReview = () => {
+  const tr = useTr();
   const { showError } = useToast();
 
   const [queue, setQueue]               = useState([]);
@@ -185,7 +193,7 @@ const MutashabihatReview = () => {
             <div className="flex items-center gap-3">
               <GitMerge className="h-5 w-5 text-teal-200" />
               <div>
-                <p className="text-teal-100/70 text-sm font-black uppercase tracking-tighter">Mutashabih Group</p>
+                <p className="text-teal-100/70 text-sm font-black uppercase tracking-tighter">{tr('Mutashabih Group', 'مجموعة متشابهة')}</p>
                 <p className="text-white font-extrabold text-lg">
                   {current.verses.length} Similar Verses
                 </p>
@@ -200,7 +208,7 @@ const MutashabihatReview = () => {
           {/* Verses display */}
           <div className="px-6 pt-6 pb-4 border-b border-white/5">
             <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">
-              Can you distinguish these?
+              {tr('Can you distinguish these?', 'هل تستطيع التمييز بينها؟')}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {current.verses.map((v, i) => (
@@ -225,7 +233,7 @@ const MutashabihatReview = () => {
                     </p>
                   ) : (
                     <p className="text-sm text-slate-500 italic text-center py-2">
-                      Refer to your mushaf.
+                      {tr('Refer to your mushaf.', 'ارجع إلى مصحفك.')}
                     </p>
                   )}
                 </div>
@@ -241,9 +249,9 @@ const MutashabihatReview = () => {
               className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-widest hover:text-amber-300 transition-colors"
             >
               {hintRevealed ? (
-                <><EyeOff className="h-4 w-4" /> Hide Hint</>
+                <><EyeOff className="h-4 w-4" /> {tr('Hide Hint', 'إخفاء التلميح')}</>
               ) : (
-                <><Eye className="h-4 w-4" /> إظهار العلامة الذهنية — Reveal Hint</>
+                <><Eye className="h-4 w-4" /> {tr('Reveal Hint', 'إظهار العلامة الذهنية')}</>
               )}
             </button>
 

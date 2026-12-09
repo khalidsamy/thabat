@@ -9,8 +9,10 @@ import Button from '../Button';
 import VoiceRecitation from '../VoiceRecitation';
 import { AuthContext } from '../../context/AuthContext';
 import MindMapModal from '../MindMapModal';
+import { useTr } from '../../i18n/tr';
 
 const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubmit, isUpdating, handleSunnahToggle, isTogglingSunnah, handleVoiceComplete, itemVariants }) => {
+  const tr = useTr();
   const { t } = useTranslation();
   const { updateUser } = useContext(AuthContext);
   const { showSuccess, showError } = useToast();
@@ -26,7 +28,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                 onClick={() => setIsMindMapOpen(true)}
                 className="flex items-center gap-2 px-6 py-3 bg-white text-zinc-950 rounded-2xl font-bold hover:bg-slate-100 transition-all shadow-xl shadow-black/20 border border-white/5"
             >
-                <span>Visualize Current Surah 🧠</span>
+                <span>{tr('Visualize Current Surah 🧠', 'تصوّر السورة الحالية 🧠')}</span>
             </button>
             
             <div className="flex items-center gap-2 bg-card/40 border border-white/5 p-1 rounded-2xl shadow-sm backdrop-blur-md">
@@ -49,7 +51,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                                 if (res.data.success) {
                                     updateUser({ currentTargetSurah: targetInput });
                                     setIsChangingTarget(false);
-                                    showSuccess('Target Surah updated!');
+                                    showSuccess(tr('Target Surah updated!', 'تم تحديث السورة المستهدفة!'));
                                 }
                             } catch (err) {
                                 showError(err.message);
@@ -58,7 +60,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                         className="flex items-center gap-2 bg-slate-900 rounded-xl px-2"
                     >
                         <input 
-                            aria-label="Target ayah"
+                            aria-label={tr('Target ayah', 'آية الهدف')}
                             value={targetInput}
                             onChange={(e) => setTargetInput(e.target.value)}
                             className="bg-transparent border-none text-sm font-bold focus:ring-0 w-32 px-2 text-foreground"

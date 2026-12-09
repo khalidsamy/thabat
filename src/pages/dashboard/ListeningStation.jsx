@@ -26,6 +26,7 @@ import { useTheme } from '../../context/ThemeContext';
 import api from '../../services/api';
 import { fetchSurahList } from '../../services/quranApi';
 import LinkingModal from '../../components/LinkingModal';
+import { useTr } from '../../i18n/tr';
 
 const RECITERS = [
   {
@@ -350,6 +351,7 @@ const MobilePlayerSheet = ({
 );
 
 const ListeningStation = (props) => {
+  const tr = useTr();
   const { i18n } = useTranslation();
   const { isDark } = useTheme();
   const context = useOutletContext() || {};
@@ -511,7 +513,7 @@ const ListeningStation = (props) => {
         setSurahs(data);
       } catch (error) {
         if (!controller.signal.aborted) {
-          setLoadError(error.message || 'Unable to load Surahs.');
+          setLoadError(error.message || tr('Unable to load Surahs.', 'تعذّر تحميل السور.'));
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -546,7 +548,7 @@ const ListeningStation = (props) => {
         setIsPlaying(true); // DEFINITIVE FIX: Trigger playback immediately on success
       } catch (error) {
         if (!controller.signal.aborted) {
-          setLoadError(error.message || 'Unable to stream this Surah right now.');
+          setLoadError(error.message || tr('Unable to stream this Surah right now.', 'تعذّر بث هذه السورة الآن.'));
           setSurahPayload(null);
           setIsPlaying(false);
         }
@@ -968,7 +970,7 @@ const ListeningStation = (props) => {
                   <div className="flex items-center gap-2 min-w-0">
                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                      <select 
-                        aria-label="Select Surah"
+                        aria-label={tr('Select Surah', 'اختر سورة')}
                         value={selectedSurahNumber} 
                         onChange={(e) => handleSelectSurah(Number(e.target.value))}
                         className="bg-transparent border-none text-[10px] font-black uppercase tracking-widest text-emerald-500 outline-none cursor-pointer truncate"

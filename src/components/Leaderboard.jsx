@@ -3,8 +3,10 @@ import { Trophy, Medal, Crown } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
+import { useTr } from '../i18n/tr';
 
 const Leaderboard = () => {
+  const tr = useTr();
   const { t } = useTranslation();
   const { user } = useContext(AuthContext); // Inject active user context to compare rank!
   const [leaderboard, setLeaderboard] = useState([]);
@@ -24,7 +26,7 @@ const Leaderboard = () => {
         }
       } catch (err) {
         console.error('Failed to fetch leaderboard:', err);
-        setError('Unable to load leaderboard data.');
+        setError(tr('Unable to load leaderboard data.', 'تعذّر تحميل بيانات المتصدرين.'));
       } finally {
         setIsLoading(false);
       }

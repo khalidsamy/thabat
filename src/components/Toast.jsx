@@ -2,8 +2,10 @@ import React, { useEffect } from 'react';
 import { X, CheckCircle, AlertCircle, Info } from 'lucide-react';
 import { useToast } from '../context/ToastContext';
 import { useFloatingActionStack } from '../context/FloatingActionContext';
+import { useTr } from '../i18n/tr';
 
 const ToastItem = ({ toast, removeToast }) => {
+  const tr = useTr();
   let bgColor = '';
   let icon = null;
 
@@ -40,7 +42,7 @@ const ToastItem = ({ toast, removeToast }) => {
       
       <button
         type="button"
-        aria-label="Close"
+        aria-label={tr('Close', 'إغلاق')}
         onClick={() => removeToast(toast.id)}
         className="flex-shrink-0 text-slate-300 hover:text-white transition-colors focus:outline-none p-1 rounded-full hover:bg-white/10"
       >

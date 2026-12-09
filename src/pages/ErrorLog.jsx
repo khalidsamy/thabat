@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useTr, trNow } from '../i18n/tr';
 import { PlusCircle, BookMarked, Clock, Loader2, Trash2, BookOpen } from 'lucide-react';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
@@ -27,8 +28,8 @@ const formatDueDate = (dateStr) => {
   const now = new Date();
   const diffMs = date - now;
   const diffDays = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
-  if (diffDays <= 0) return { label: 'Due now', urgent: true };
-  if (diffDays === 1) return { label: 'Due tomorrow', urgent: false };
+  if (diffDays <= 0) return { label: trNow('Due now', 'مستحق الآن'), urgent: true };
+  if (diffDays === 1) return { label: trNow('Due tomorrow', 'مستحق غدًا'), urgent: false };
   return { label: `Due in ${diffDays} days`, urgent: false };
 };
 
@@ -63,6 +64,7 @@ const ErrorTypeBadge = ({ value, lang }) => {
 // ── Main Component ────────────────────────────────────────────────────────
 const ErrorLog = () => {
   const { i18n } = useTranslation();
+  const tr = useTr();
   const isAr = i18n.language === 'ar';
   const { showSuccess, showError } = useToast();
 
@@ -166,7 +168,7 @@ const ErrorLog = () => {
     const ayahNumber = parseInt(form.ayahNumber);
 
     if (!surahNumber || !ayahNumber) {
-      showError('Please enter a valid Surah and Ayah number.');
+      showError(tr('Please enter a valid Surah and Ayah number.', 'أدخل رقم سورة وآية صحيحين.'));
       return;
     }
 
@@ -187,7 +189,7 @@ const ErrorLog = () => {
 
       const res = await api.post('/errors', payload);
       if (res.data.success) {
-        showSuccess('Error logged successfully!');
+        showSuccess(tr('Error logged successfully!', 'تم تسجيل الخطأ بنجاح!'));
         setForm({ surahNumber: '', ayahNumber: '', juzNumber: '', pageNumber: '', errorType: 'other', note: '' });
         setResolvedLocation(null);
         await fetchErrors();
@@ -203,7 +205,7 @@ const ErrorLog = () => {
     if (!window.confirm('Delete this error record permanently?')) return;
     try {
       await api.delete(`/errors/${id}`);
-      showSuccess('Error deleted.');
+      showSuccess(tr('Error deleted.', 'تم حذف الخطأ.'));
       setErrors((prev) => prev.filter((e) => e._id !== id));
     } catch (err) {
       showError(err.message);
@@ -224,7 +226,7 @@ const ErrorLog = () => {
               <h1 className="text-3xl font-black text-foreground tracking-tight leading-none mb-1">
                 كراسة الأخطاء
               </h1>
-              <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">Hifz Error Log — cure your mistakes</p>
+              <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">{tr('Hifz Error Log', 'سجل أخطاء الحفظ')} — {tr('cure your mistakes', 'عالج أخطاءك')}</p>
             </div>
           </div>
         </div>
@@ -233,27 +235,27 @@ const ErrorLog = () => {
         <div className="bg-slate-800/80 rounded-3xl border border-white/5 shadow-xl shadow-black/20 mb-10 overflow-hidden">
           <div className="flex items-center gap-3 px-8 py-5 border-b border-white/5 bg-rose-900/10">
             <PlusCircle className="h-5 w-5 text-rose-500" />
-            <h2 className="text-base font-black text-foreground uppercase tracking-wider">Log a New Error</h2>
+            <h2 className="text-base font-black text-foreground uppercase tracking-wider">{tr('Log a New Error', 'سجّل خطأً جديدًا')}</h2>
           </div>
 
           <form onSubmit={handleSubmit} className="px-8 py-8">
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-6">
               {[
-                { name: 'surahNumber', label: 'Surah #', placeholder: '1–114', required: true },
-                { name: 'ayahNumber', label: 'Ayah #', placeholder: 'e.g., 5', required: true },
-                { name: 'pageNumber', label: 'Page #', placeholder: '1–604' },
-                { name: 'juzNumber', label: 'Juz #', placeholder: '1–30' },
-              ].map(({ name, label, placeholder, required }) => (
+                { name: 'surahNumber', label: 'Surah #', labelAr: 'السورة', placeholder: '1–114', required: true },
+                { name: 'ayahNumber', label: 'Ayah #', labelAr: 'الآية', placeholder: 'e.g., 5', placeholderAr: 'مثال: 5', required: true },
+                { name: 'pageNumber', label: 'Page #', labelAr: 'الصفحة', placeholder: '1–604' },
+                { name: 'juzNumber', label: 'Juz #', labelAr: 'الجزء', placeholder: '1–30' },
+              ].map(({ name, label, labelAr, placeholder, placeholderAr, required }) => (
                 <div key={name}>
                   <label htmlFor={`error-${name}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
-                    {label}{required && <span className="text-rose-500 ms-1">*</span>}
+                    {isAr ? labelAr : label}{required && <span className="text-rose-500 ms-1">*</span>}
                   </label>
                   <input id={`error-${name}`}
                     type="number"
                     name={name}
                     value={form[name]}
                     onChange={handleFormChange}
-                    placeholder={placeholder}
+                    placeholder={isAr && placeholderAr ? placeholderAr : placeholder}
                     className="w-full h-14 px-4 bg-slate-900/50 border border-white/5 rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none"
                   />
                 </div>
@@ -298,14 +300,14 @@ const ErrorLog = () => {
 
               <div>
                 <label htmlFor="errorlog-12325" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
-                  Your Note
+                  {tr('Your Note', 'ملاحظتك')}
                 </label>
                 <input id="errorlog-12325"
                   type="text"
                   name="note"
                   value={form.note}
                   onChange={handleFormChange}
-                  placeholder="e.g., said فَـ instead of وَ"
+                  placeholder={tr('e.g., said فَـ instead of وَ', 'مثال: قلت فَـ بدلًا من وَ')}
                   className="w-full h-14 px-4 bg-slate-900/50 border border-white/5 rounded-2xl font-bold text-foreground focus:ring-4 focus:ring-rose-500/10 focus:border-rose-500 transition-all outline-none"
                 />
               </div>
@@ -317,7 +319,7 @@ const ErrorLog = () => {
                 className="h-16 px-10 bg-white text-zinc-950 rounded-3xl font-black shadow-xl shadow-black/20 flex items-center justify-center gap-3 transition-all active:scale-95 disabled:opacity-50"
             >
               <PlusCircle className="h-5 w-5" />
-              <span>{isSubmitting ? 'Logging...' : 'Log This Error'}</span>
+              <span>{isSubmitting ? tr('Logging...', 'جارٍ التسجيل...') : tr('Log This Error', 'سجّل هذا الخطأ')}</span>
             </button>
           </form>
         </div>
@@ -325,7 +327,7 @@ const ErrorLog = () => {
         {/* ── ACTIVE ERRORS LIST ──────────────────────────────── */}
         <div className="space-y-6">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-black text-foreground uppercase tracking-tight">Active Errors</h2>
+            <h2 className="text-xl font-black text-foreground uppercase tracking-tight">{tr('Active Errors', 'الأخطاء النشطة')}</h2>
             {errors.length > 0 && (
                 <span className="bg-rose-500 text-white text-xs font-black px-3 py-1 rounded-full shadow-lg shadow-rose-500/20">
                     {errors.length} Sessions
@@ -340,8 +342,8 @@ const ErrorLog = () => {
           ) : errors.length === 0 ? (
             <div className="text-center py-24 bg-card/40 rounded-3xl border border-dashed border-white/10 shadow-sm">
               <BookOpen className="h-16 w-16 text-slate-700 mx-auto mb-4" />
-              <p dir="ltr" className="text-foreground font-black text-lg">No active errors logged yet.</p>
-              <p className="text-sm text-slate-500 mt-2 max-w-sm mx-auto">Use the system above to log your first mistake — it's the first step to curing it!</p>
+              <p className="text-foreground font-black text-lg">{tr('No active errors logged yet.', 'لا توجد أخطاء مسجلة بعد.')}</p>
+              <p className="text-sm text-slate-500 mt-2 max-w-sm mx-auto">{tr("Use the system above to log your first mistake, it's the first step to curing it!", 'استخدم النموذج أعلاه لتسجيل أول خطأ، فهي الخطوة الأولى لعلاجه!')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6">
@@ -392,7 +394,7 @@ const ErrorLog = () => {
                     <button
                       onClick={() => handleDelete(err._id)}
                       className="flex-shrink-0 p-3 text-slate-600 hover:text-rose-500 hover:bg-rose-900/20 rounded-2xl transition-all"
-                      title="Delete error"
+                      title={tr('Delete error', 'حذف الخطأ')}
                     >
                       <Trash2 className="h-5 w-5" />
                     </button>

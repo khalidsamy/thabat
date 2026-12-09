@@ -7,7 +7,7 @@ import StatCard from '../../components/StatCard';
 import ProgressChart from '../../components/ProgressChart';
 import AchievementBadges from '../../components/AchievementBadges';
 import HifzProgress from '../../components/HifzProgress';
-import { REVISION_PLANS } from '../../utils/RevisionEngine';
+import { REVISION_PLANS, planLabelOf } from '../../utils/RevisionEngine';
 import { AlertCircle, History, ShieldAlert, FileText, Download } from 'lucide-react';
 import ExamModal from '../../components/ExamModal';
 import { useState } from 'react';
@@ -16,8 +16,10 @@ import { useToast } from '../../context/ToastContext';
 import MasteryHeatmap from '../../components/MasteryHeatmap';
 import { generateShareCard } from '../../utils/ShareCard';
 import { Share2 } from 'lucide-react';
+import { useTr } from '../../i18n/tr';
 
 const Progress = (props) => {
+  const tr = useTr();
   const { t, i18n } = useTranslation();
   const [isExamOpen, setIsExamOpen] = useState(false);
   const context = useOutletContext() || {};
@@ -58,7 +60,7 @@ const Progress = (props) => {
       await generateProgressReport(user, progress, t, i18n.language === 'ar');
       showSuccess(i18n.language === 'ar' ? 'تم استخراج التقرير بنجاح!' : 'Progress report generated!');
     } catch (e) {
-      showError('Failed to generate report');
+      showError(tr('Failed to generate report', 'تعذّر إنشاء التقرير'));
     } finally {
       setIsGenerating(false);
     }
@@ -70,7 +72,7 @@ const Progress = (props) => {
   const activePlanId = user?.revisionIntensity || progress?.revisionGoal;
   const currentPlan = Object.values(REVISION_PLANS).find(p => p.id === activePlanId);
   const revisionTargetLabel = currentPlan 
-    ? (isArabic ? currentPlan.label.replace('Day', 'يوم') : currentPlan.label)
+    ? planLabelOf(currentPlan)
     : (isArabic ? 'بدون خطة' : 'No Active Plan');
 
   return (
