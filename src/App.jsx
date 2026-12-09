@@ -28,6 +28,7 @@ const MutashabihatReview = lazy(() => import('./pages/MutashabihatReview'));
 const Settings = lazy(() => import('./pages/Settings'));
 import ErrorBoundary from './components/ErrorBoundary';
 import Splash from './components/Splash';
+import AppStatusBanners from './components/AppStatusBanners';
 import HardRedirect from './components/HardRedirect';
 
 // Auth Guards
@@ -46,6 +47,7 @@ function App() {
             <div className="min-h-screen bg-background">
               <FloatingActionStack />
               <Toast />
+              <AppStatusBanners />
               <RouteBoundary>
               <Routes>
               {/* Global Root Transition Logic */}
