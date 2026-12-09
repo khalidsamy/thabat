@@ -16,6 +16,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { useVoiceCorrection } from '../../hooks/useVoiceCorrection';
+import { useRecitationCheck } from '../../hooks/useRecitationCheck';
 import VoiceChecker from '../../components/VoiceChecker';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '../../context/ToastContext';
@@ -53,15 +54,24 @@ const RecitePremium = (props) => {
   const surahRequestRef = useRef(null);
   const versesRequestRef = useRef(null);
 
-  const {
-    isListening,
-    transcript,
-    matches: words,
-    masteryScore,
-    startListening,
-    stopListening,
-    resetCorrection
-  } = useVoiceCorrection(targetVerses);
+  // The server engine is the real check. The browser engine stays as an
+  // explicit fallback for when the server cannot be reached, and the screen
+  // says so rather than pretending the weaker check is the same thing.
+  const [engine, setEngine] = useState('server');
+  const browserEngine = useVoiceCorrection(targetVerses);
+  const check = useRecitationCheck({ surah: selectedSurah, ayahFrom, ayahTo });
+
+  const useBrowser = engine === 'browser';
+  const isListening = useBrowser ? browserEngine.isListening : check.isRecording;
+  const transcript = useBrowser ? browserEngine.transcript : '';
+  const words = useBrowser ? browserEngine.matches : (check.result?.words || []);
+  const masteryScore = useBrowser ? browserEngine.masteryScore : (check.result?.score || 0);
+  const verdict = useBrowser ? null : check.result?.verdict || null;
+
+  // Both engines expose the same three controls, so the rest of the screen
+  // does not care which one is running.
+  const stopAnyEngine = () => (useBrowser ? browserEngine.stopListening() : check.stop());
+  const resetAnyEngine = () => (useBrowser ? browserEngine.resetCorrection() : check.reset());
 
   // --- HANDLERS ---
 
@@ -76,6 +86,12 @@ const RecitePremium = (props) => {
         surahName: surahData?.name || surahData?.englishName || '' 
     }).catch(() => {});
   }, [surahs, selectedSurah]);
+
+  // One report per checked ayah that actually contained a mistake.
+  useEffect(() => {
+    const firstWrong = check.result?.words?.find((w) => w.status === 'wrong');
+    if (firstWrong) handleError(firstWrong.text);
+  }, [check.result, handleError]);
 
   // Initial Surah List Fetch
   useEffect(() => {
@@ -134,7 +150,7 @@ const RecitePremium = (props) => {
       }
 
       setTargetVerses(fetchedAyahs.map(a => ({ numberInSurah: a.numberInSurah, text: a.text, surah: a.surah })));
-      resetCorrection();
+      resetAnyEngine();
       setSessionDone(false);
       setShowSelectorOnMobile(false);
     } catch (error) {
@@ -142,10 +158,10 @@ const RecitePremium = (props) => {
     } finally {
       setIsLoadingVerses(false);
     }
-  }, [ayahFrom, ayahTo, selectedSurah, showError, isArabic, resetCorrection]);
+  }, [ayahFrom, ayahTo, selectedSurah, showError, isArabic]);
 
   const handleEndSession = useCallback(async () => {
-    stopListening();
+    stopAnyEngine();
     const surahData = surahs.find((s) => s.number === selectedSurah);
     const surahName = surahData?.name || surahData?.englishName || '';
     
@@ -159,7 +175,7 @@ const RecitePremium = (props) => {
     } catch {
       showError(tr('Failed to save session.', 'تعذّر حفظ الجلسة.'));
     }
-  }, [masteryScore, selectedSurah, surahs, targetVerses, stopListening, refreshData, showError]);
+  }, [masteryScore, selectedSurah, surahs, targetVerses, refreshData, showError]);
 
   // --- RENDER ---
 
@@ -197,7 +213,7 @@ const RecitePremium = (props) => {
               <p className="mt-2 text-4xl font-black text-rose-400">{words.filter(w => w.status === 'wrong').length}</p>
             </div>
           </div>
-          <button onClick={() => { setSessionDone(false); resetCorrection(); setShowSelectorOnMobile(true); }} className="mt-8 w-full bg-emerald-500 px-6 py-4 rounded-2xl font-black text-white flex items-center justify-center gap-2">
+          <button onClick={() => { setSessionDone(false); resetAnyEngine(); setShowSelectorOnMobile(true); }} className="mt-8 w-full bg-emerald-500 px-6 py-4 rounded-2xl font-black text-white flex items-center justify-center gap-2">
             <RotateCcw className="h-5 w-5" /> {isArabic ? 'جلسة جديدة' : 'New Session'}
           </button>
         </motion.div>
@@ -262,17 +278,40 @@ const RecitePremium = (props) => {
         {/* Right Col: Recitation Engine */}
         <div className="lg:col-span-8">
           {targetVerses.length > 0 ? (
+            <>
             <VoiceChecker 
                isActive={isListening}
-               isProcessing={false}
-               phase={isListening ? 'reciting' : transcript ? 'complete' : 'idle'}
+               isProcessing={useBrowser ? false : check.isProcessing}
+               phase={isListening ? 'reciting' : words.length ? 'complete' : 'idle'}
                words={words}
                surahName={surahs.find(s => s.number === selectedSurah)?.name || ''}
                ayahNumber={ayahFrom}
-               onStart={() => startListening(handleError)}
-               onStop={stopListening}
-               onReset={resetCorrection}
+               onStart={() => (useBrowser ? browserEngine.startListening(handleError) : check.start())}
+               onStop={() => (useBrowser ? browserEngine.stopListening() : check.stop())}
+               onReset={() => (useBrowser ? browserEngine.resetCorrection() : check.reset())}
             />
+
+            {!useBrowser && check.error && (
+              <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-center">
+                <p className="text-xs font-bold text-amber-300">{check.error.message}</p>
+                <button
+                  onClick={() => { check.reset(); setEngine('browser'); }}
+                  className="mt-3 rounded-xl bg-white/10 px-4 py-2 text-[11px] font-black text-white"
+                >
+                  {tr('Check with this browser instead', 'جرّب التعرّف من المتصفح')}
+                </button>
+                <p className="mt-2 text-[10px] text-amber-200/70">
+                  {tr('Browser recognition is less accurate. Use it only when the server check is down.', 'التعرّف من المتصفح أقل دقة، استخدمه فقط عند تعذّر التحقق من الخادم.')}
+                </p>
+              </div>
+            )}
+
+            {!useBrowser && verdict === 'not_heard' && (
+              <p className="mt-4 text-center text-xs font-bold text-slate-400">
+                {tr('We could not hear enough of the ayah to judge it. Try again a little closer to the microphone.', 'لم نسمع من الآية ما يكفي للحكم عليها. أعد المحاولة أقرب إلى الميكروفون.')}
+              </p>
+            )}
+            </>
           ) : (
             <div className="surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-[2.5rem] border border-white/5 text-center">
               <Mic className="h-16 w-16 text-emerald-500/20 mb-6" />

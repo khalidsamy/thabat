@@ -78,9 +78,11 @@ const VoiceChecker = ({
                     initial={{ opacity: 0, scale: 0.8, y: 10 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     className={`font-quran text-3xl sm:text-4xl leading-relaxed transition-colors duration-300 ${
-                      word.status === 'correct' 
-                        ? 'text-white' 
-                        : 'text-rose-500 drop-shadow-[0_0_10px_rgba(244,63,94,0.4)]'
+                      word.status === 'correct'
+                        ? 'text-white'
+                        : word.status === 'unsure'
+                          ? 'text-amber-400/90 underline decoration-dotted decoration-amber-500/50 underline-offset-8'
+                          : 'text-rose-500 drop-shadow-[0_0_10px_rgba(244,63,94,0.4)]'
                     }`}
                   >
                     {word.text}
@@ -98,6 +100,18 @@ const VoiceChecker = ({
                 </motion.div>
               )}
             </div>
+
+            {/* Words we could not verify: shown, never counted as a mistake */}
+            {words.some(w => w.status === 'unsure') && (
+              <motion.div
+                initial={{ opacity: 0, y: 5 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20"
+              >
+                <AlertCircle className="h-4 w-4 text-amber-400" />
+                <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest">{tr('Could not verify a word', 'لم نتحقق من كلمة')}</span>
+              </motion.div>
+            )}
 
             {/* Visual error feedback */}
             {words.some(w => w.status === 'wrong') && (
