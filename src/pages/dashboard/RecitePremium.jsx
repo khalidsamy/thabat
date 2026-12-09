@@ -292,6 +292,38 @@ const RecitePremium = (props) => {
                onReset={() => (useBrowser ? browserEngine.resetCorrection() : check.reset())}
             />
 
+            {!isListening && words.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] px-4 py-3"
+              >
+                <div className="min-w-0">
+                  <p className="text-[10px] font-semibold uppercase tracking-wide text-[color:var(--theme-text-muted)]">
+                    {tr('Recitation accuracy', 'دقة التلاوة')}
+                  </p>
+                  <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] font-semibold">
+                    <span className="text-[color:var(--theme-accent)]">
+                      {words.filter(w => w.status === 'correct').length} {tr('correct', 'صحيحة')}
+                    </span>
+                    <span className="text-[color:var(--theme-text-muted)] opacity-40">·</span>
+                    <span className="text-rose-500">
+                      {words.filter(w => w.status === 'wrong').length} {tr('wrong', 'خاطئة')}
+                    </span>
+                    {words.some(w => w.status === 'unsure') && (
+                      <>
+                        <span className="text-[color:var(--theme-text-muted)] opacity-40">·</span>
+                        <span className="text-amber-600">
+                          {words.filter(w => w.status === 'unsure').length} {tr('unclear', 'غير واضحة')}
+                        </span>
+                      </>
+                    )}
+                  </p>
+                </div>
+                <p className="shrink-0 text-3xl font-bold leading-none text-[color:var(--theme-accent)]">{masteryScore}%</p>
+              </motion.div>
+            )}
+
             {!useBrowser && check.error && (
               <div className="mt-4 rounded-2xl border border-amber-400 bg-amber-50 p-4 text-center">
                 <p className="text-xs font-bold text-amber-900">{check.error.message}</p>

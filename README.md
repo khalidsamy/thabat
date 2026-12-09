@@ -8,7 +8,7 @@ API: https://thabat-backend-ifhu.onrender.com/api (separate repo: [thabat-backen
 ## What the app does
 
 - **Dashboard** - today's mission, memorised-page gauge, streak and heart, catch-up card, daily verse, achievement badges.
-- **Recite** - the recitation check. You pick a surah and range and recite aloud; the browser's Arabic speech recognition transcribes you, the transcript is normalised (diacritics and hamza variants folded) and diffed word by word against the target ayahs with a Levenshtein similarity score. You get a mastery score, the words you missed, and correction reps for the ones you stumbled on. Finishing a session logs the pages and updates your progress.
+- **Recite** - the recitation check. You pick a surah and range and recite aloud; the browser's Arabic speech recognition transcribes you, the transcript is normalised (diacritics and hamza variants folded) and diffed word by word against the target ayahs with a Levenshtein similarity score. You get a mastery score, the words you missed, and correction reps for the ones you stumbled on. The result screen shows the accuracy percentage and the correct/wrong word counts right under the recitation, in Arabic and English. Finishing a session logs the pages and updates your progress.
 - **Listen** - surah library with a reciter picker and a docked audio player, so you can hear a passage before reciting it.
 - **Progress** - pages memorised over time (chart), mastery heatmap per juz, exam history and results, weak areas.
 - **Review** - spaced revision queue, review sessions, error log (mistakes with their type and ayah), mutashabihat log (similar-sounding passages you confuse, with a dedicated review mode).
