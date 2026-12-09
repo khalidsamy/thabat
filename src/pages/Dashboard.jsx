@@ -12,7 +12,6 @@ import { getUserRank } from '../utils/rankManager';
 import confetti from 'canvas-confetti';
 import HeartMessage from '../components/HeartMessage';
 import MindMapModal from '../components/MindMapModal';
-import ChatAssistant from '../components/ChatAssistant';
 
 import Home from './dashboard/Home';
 import { getDailyQueue, isReciteLocked } from '../utils/RevisionEngine';
