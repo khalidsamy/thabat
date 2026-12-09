@@ -293,15 +293,15 @@ const RecitePremium = (props) => {
             />
 
             {!useBrowser && check.error && (
-              <div className="mt-4 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4 text-center">
-                <p className="text-xs font-bold text-amber-300">{check.error.message}</p>
+              <div className="mt-4 rounded-2xl border border-amber-400 bg-amber-50 p-4 text-center">
+                <p className="text-xs font-bold text-amber-900">{check.error.message}</p>
                 <button
                   onClick={() => { check.reset(); setEngine('browser'); }}
-                  className="mt-3 rounded-xl bg-white/10 px-4 py-2 text-[11px] font-black text-white"
+                  className="mt-3 rounded-xl bg-amber-600 px-4 py-2 text-[11px] font-black text-white shadow-sm"
                 >
                   {tr('Check with this browser instead', 'جرّب التعرّف من المتصفح')}
                 </button>
-                <p className="mt-2 text-[10px] text-amber-200/70">
+                <p className="mt-2 text-[10px] text-amber-800/80">
                   {tr('Browser recognition is less accurate. Use it only when the server check is down.', 'التعرّف من المتصفح أقل دقة، استخدمه فقط عند تعذّر التحقق من الخادم.')}
                 </p>
               </div>
