@@ -30,7 +30,7 @@ const VoiceChecker = ({
   const isIdle = phase === 'idle';
 
   return (
-    <div dir="ltr" className="surface-dark relative w-full min-h-[360px] bg-black rounded-2xl overflow-hidden flex flex-col items-center justify-between p-5 sm:min-h-[500px] sm:p-12 border border-[color:var(--theme-border)] shadow-2xl">
+    <div dir="ltr" className="surface-dark relative w-full min-h-[320px] max-h-[calc(100dvh-19rem)] bg-black rounded-2xl overflow-hidden flex flex-col items-center justify-between p-5 sm:min-h-[500px] sm:max-h-none sm:p-12 border border-[color:var(--theme-border)] shadow-2xl">
       
       {/* --- CONTENT AREA --- */}
       <AnimatePresence mode="wait">
@@ -68,7 +68,7 @@ const VoiceChecker = ({
           >
             {/* Real-time word injection flow */}
             <div 
-              className="flex flex-wrap justify-center items-center gap-x-4 gap-y-3 max-w-2xl min-h-[96px] sm:gap-y-6 sm:min-h-[120px]"
+              className="flex flex-wrap justify-center items-center gap-x-4 gap-y-3 max-w-2xl min-h-[96px] max-h-[20dvh] overflow-y-auto sm:gap-y-6 sm:min-h-[120px] sm:max-h-none"
               dir="rtl"
             >
               {revealedWords.length > 0 ? (
