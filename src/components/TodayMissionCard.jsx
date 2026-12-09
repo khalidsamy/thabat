@@ -31,7 +31,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
 
   return (
     <motion.div variants={itemVariants} className="lg:col-span-12">
-      <div className="glass-card rounded-[2.5rem] p-8 sm:p-10 relative overflow-hidden group">
+      <div className="glass-card rounded-2xl p-8 sm:p-10 relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 blur-[100px] rounded-full -mr-40 -mt-40 transition-transform duration-1000 group-hover:scale-110" />
         
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
@@ -78,7 +78,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
               key={task.id || idx}
               whileHover={{ y: -5 }}
               onClick={() => handleTaskClick(task.type)}
-              className={`p-6 rounded-[2rem] border-2 transition-all cursor-pointer relative overflow-hidden group/task ${
+              className={`p-6 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden group/task ${
                 task.completed 
                   ? 'border-emerald-500/30 bg-emerald-500/5' 
                   : 'border-white/5 bg-white/[0.03] hover:border-emerald-500/20'

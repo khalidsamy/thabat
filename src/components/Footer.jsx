@@ -67,7 +67,7 @@ const Footer = () => {
           variants={containerVariants}
         >
           {/* Column 1: Brand & Mission */}
-          <motion.div variants={itemVariants} className="space-y-6">
+          <motion.div variants={itemVariants} className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-emerald-500 rounded-xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
                 <Sparkles className="text-zinc-950 h-6 w-6" />
@@ -99,7 +99,7 @@ const Footer = () => {
           </motion.div>
 
           {/* Column 2: Quick Links */}
-          <motion.div variants={itemVariants} className="space-y-6">
+          <motion.div variants={itemVariants} className="space-y-4">
             <h3 className="text-white font-black text-lg">روابط سريعة</h3>
             <ul className="space-y-4">
               {footerLinks.quickLinks.map((link, idx) => (
@@ -118,7 +118,7 @@ const Footer = () => {
           </motion.div>
 
           {/* Column 3: Resources */}
-          <motion.div variants={itemVariants} className="space-y-6">
+          <motion.div variants={itemVariants} className="space-y-4">
             <h3 className="text-white font-black text-lg">مصادر الدعم</h3>
             <ul className="space-y-4">
               {footerLinks.resources.map((link, idx) => (
@@ -137,7 +137,7 @@ const Footer = () => {
           </motion.div>
 
           {/* Column 4: Newsletter / CTA */}
-          <motion.div variants={itemVariants} className="space-y-6">
+          <motion.div variants={itemVariants} className="space-y-4">
             <h3 className="text-white font-black text-lg">انضم إلينا</h3>
             <p className="text-slate-400 text-sm font-medium">احصل على نصائح قرآنية وجداول حفظ دورية.</p>
             

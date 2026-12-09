@@ -52,7 +52,7 @@ const SuccessCelebration = ({ isVisible, isStreakRepair, onClose, achievement = 
           initial={{ opacity: 0, scale: 0.5, y: 50 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: -50 }}
-          className="glass-assistive p-10 sm:p-12 rounded-[2.5rem] sm:rounded-[3.5rem] text-center space-y-6 pointer-events-auto shadow-[0_0_100px_rgba(16,185,129,0.3)] border-emerald-500/30 max-w-sm w-full"
+          className="glass-assistive p-10 sm:p-12 rounded-2xl sm:rounded-[3.5rem] text-center space-y-4 pointer-events-auto shadow-[0_0_100px_rgba(16,185,129,0.3)] border-emerald-500/30 max-w-sm w-full"
         >
           <div className="relative">
             <motion.div

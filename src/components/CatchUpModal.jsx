@@ -18,7 +18,7 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="glass-card max-w-lg w-full rounded-[2.5rem] p-8 sm:p-10 relative overflow-hidden shadow-2xl shadow-black/50"
+              className="glass-card max-w-lg w-full rounded-2xl p-8 sm:p-10 relative overflow-hidden shadow-2xl shadow-black/50"
             >
               {/* Decorative glow */}
               <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/10 blur-[80px] rounded-full -mr-32 -mt-32" />

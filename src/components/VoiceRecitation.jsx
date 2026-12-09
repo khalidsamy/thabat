@@ -14,7 +14,7 @@ const VoiceRecitation = ({ onComplete }) => {
   }, [calculateMastery, transcript]);
 
   return (
-    <div className="bg-card/50 border border-white/5 rounded-[2rem] p-6 sm:p-10 lg:p-16 shadow-xl shadow-black/5 relative overflow-hidden group w-full lg:max-w-4xl mx-auto transition-all backdrop-blur-md">
+    <div className="bg-card/50 border border-white/5 rounded-2xl p-6 sm:p-10 lg:p-16 shadow-xl shadow-black/5 relative overflow-hidden group w-full lg:max-w-4xl mx-auto transition-all backdrop-blur-md">
       {/* Decorative pulse background */}
       <AnimatePresence>
         {isListening && (

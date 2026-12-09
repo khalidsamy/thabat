@@ -107,7 +107,7 @@ const ExamModal = ({ isOpen, onClose, user, onResult }) => {
                initial={{ opacity: 0, scale: 0.9, y: 20 }}
                animate={{ opacity: 1, scale: 1, y: 0 }}
                exit={{ opacity: 0, scale: 0.9, y: 20 }}
-               className="glass-card w-full max-w-xl rounded-[2.5rem] overflow-hidden shadow-[0_0_100px_rgba(16,185,129,0.1)] border-white/5 relative z-10"
+               className="glass-card w-full max-w-xl rounded-2xl overflow-hidden shadow-[0_0_100px_rgba(16,185,129,0.1)] border-white/5 relative z-10"
             >
               {phase === 'loading' ? (
                   <div className="p-20 flex flex-col items-center justify-center gap-6">

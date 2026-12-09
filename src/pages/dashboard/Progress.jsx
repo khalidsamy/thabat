@@ -78,7 +78,7 @@ const Progress = (props) => {
   return (
     <div className="space-y-8 pb-32">
       {/* Header with Export Action */}
-      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6 sm:p-8 rounded-[2rem] border-emerald-500/10 bg-gradient-to-r from-emerald-500/[0.02] to-transparent">
+      <motion.div variants={itemVariants} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-card p-6 sm:p-8 rounded-2xl border-emerald-500/10 bg-gradient-to-r from-emerald-500/[0.02] to-transparent">
          <div>
             <h1 className="text-2xl sm:text-3xl font-black text-foreground tracking-tight">{t('dashboard.stats_overview') || (isArabic ? 'نظرة العامة' : 'Stats Overview')}</h1>
             <p className="text-sm font-bold text-slate-400 mt-1">{isArabic ? 'تتبع تقدمك في حفظ ومراجعة القرآن الكريم' : 'Track your Hifz & Revision journey patterns'}</p>
@@ -184,7 +184,7 @@ const Progress = (props) => {
 
       {/* Quick Exam Trigger Section */}
       <motion.section variants={itemVariants}>
-        <div className="glass-card p-8 rounded-[2rem] border-sky-500/10 bg-gradient-to-br from-sky-500/[0.03] to-transparent flex flex-col sm:flex-row items-center justify-between gap-6 overflow-hidden relative group">
+        <div className="glass-card p-8 rounded-2xl border-sky-500/10 bg-gradient-to-br from-sky-500/[0.03] to-transparent flex flex-col sm:flex-row items-center justify-between gap-6 overflow-hidden relative group">
           <div className="absolute -right-4 -top-4 w-32 h-32 bg-sky-500/5 blur-3xl rounded-full transition-all group-hover:scale-150" />
           <div className="relative space-y-2 text-center sm:text-left">
             <h3 className="text-xl font-black text-white">{isArabic ? 'اختبر ثباتك' : 'Test Your Thabat'}</h3>

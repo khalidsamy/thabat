@@ -325,7 +325,7 @@ const ErrorLog = () => {
         </div>
 
         {/* ── ACTIVE ERRORS LIST ──────────────────────────────── */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-black text-foreground uppercase tracking-tight">{tr('Active Errors', 'الأخطاء النشطة')}</h2>
             {errors.length > 0 && (

@@ -183,7 +183,7 @@ const RecitePremium = (props) => {
   if (isReciteLocked) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center px-4">
-        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card w-full max-w-lg rounded-[2.5rem] p-10 text-center relative overflow-hidden">
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="glass-card w-full max-w-lg rounded-2xl p-10 text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 blur-3xl rounded-full -mr-16 -mt-16" />
           <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-2xl bg-amber-500/10 border border-amber-500/20"><AlertCircle className="h-10 w-10 text-amber-500" /></div>
           <h2 className="text-3xl font-black text-foreground">{isArabic ? 'المراجعة أولاً' : 'Review first!'}</h2>
@@ -201,7 +201,7 @@ const RecitePremium = (props) => {
   if (sessionDone) {
     return (
       <div className="flex min-h-[70vh] items-center justify-center px-4 pb-20">
-        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="glass-card w-full max-w-md rounded-[2rem] p-8 text-center sm:p-10">
+        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="glass-card w-full max-w-md rounded-2xl p-8 text-center sm:p-10">
           <div className="mx-auto mb-5 flex h-18 w-18 items-center justify-center rounded-full bg-emerald-500/12"><Trophy className="h-9 w-9 text-emerald-400" /></div>
           <h2 className="text-3xl font-black text-foreground">{isArabic ? 'تم بحمد الله' : 'Session Complete'}</h2>
           <div className="mt-8 grid grid-cols-2 gap-4">
@@ -245,7 +245,7 @@ const RecitePremium = (props) => {
         <AnimatePresence>
           {shouldShowSelector && (
             <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} className="space-y-4 lg:col-span-4">
-              <div className="glass-card rounded-[2rem] p-6 space-y-5">
+              <div className="glass-card rounded-2xl p-6 space-y-5">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-400"><Search className="h-4 w-4" /></span>
                   <h3 className="text-lg font-black">{isArabic ? 'إعداد الجلسة' : 'Session Setup'}</h3>
@@ -267,7 +267,7 @@ const RecitePremium = (props) => {
                   </button>
                 </div>
               </div>
-              <div className="glass-card rounded-[2rem] p-6">
+              <div className="glass-card rounded-2xl p-6">
                  <p className="text-[10px] font-black uppercase text-emerald-500/70">{isArabic ? 'دقة التلاوة' : 'Accuracy'}</p>
                  <div className="mt-3 flex items-end justify-between"><p className="text-4xl font-black text-emerald-400">{masteryScore}%</p><p className="text-[10px] text-slate-500 uppercase">{isListening ? tr('Live', 'مباشر') : tr('Ready', 'جاهز')}</p></div>
                  <div className="mt-4 h-1.5 bg-black/20 rounded-full overflow-hidden"><motion.div animate={{ width: `${masteryScore}%` }} className="h-full bg-emerald-500" /></div>
@@ -314,7 +314,7 @@ const RecitePremium = (props) => {
             )}
             </>
           ) : (
-            <div className="surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-[2.5rem] border border-white/5 text-center">
+            <div className="surface-dark flex min-h-[500px] flex-col items-center justify-center p-8 rounded-2xl border border-white/5 text-center">
               <Mic className="h-16 w-16 text-emerald-500/20 mb-6" />
               <h3 className="text-xl font-black text-foreground">{isArabic ? 'اختر السورة للبدء' : 'Select a Surah to Start'}</h3>
               <p className="text-[color:var(--theme-text-muted)] text-sm mt-2">{isArabic ? 'لا يمكن عرض الآيات قبل الاختيار لضمان التثبيت.' : 'Select a range to begin your stealth recitation journey.'}</p>
@@ -337,7 +337,7 @@ const RecitePremium = (props) => {
       <AnimatePresence>
         {isLinkingReviewOpen && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/95 backdrop-blur-md">
-            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="max-w-2xl w-full bg-[#09090b] border border-amber-500/20 rounded-[2.5rem] p-10 relative overflow-hidden">
+            <motion.div initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }} className="max-w-2xl w-full bg-[#09090b] border border-amber-500/20 rounded-2xl p-10 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 blur-[100px] rounded-full -mr-32 -mt-32" />
               <div className="text-center mb-8">
                 <div className="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-amber-500/20"><Link2 className="h-8 w-8 text-amber-500" /></div>

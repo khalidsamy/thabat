@@ -53,7 +53,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="glass-card-strong relative w-full max-w-lg overflow-hidden rounded-[2.5rem] bg-zinc-900 shadow-2xl"
+              className="glass-card-strong relative w-full max-w-lg overflow-hidden rounded-2xl bg-zinc-900 shadow-2xl"
             >
               <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-500/5 blur-[100px] rounded-full -ml-32 -mt-32" />
 
@@ -72,7 +72,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                   </div>
                 </div>
 
-                <div className="space-y-6">
+                <div className="space-y-4">
                    <p className="text-slate-400 text-sm leading-relaxed px-4">
                       {tr("Masha'Allah on completing your current recitation! Now, do you remember the first Ayah of the NEXT Surah?", 'ما شاء الله، أتممت تسميعك الحالي. هل تتذكر أول آية من السورة التالية؟')}
                    </p>

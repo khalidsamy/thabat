@@ -36,7 +36,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
 
   return (
     <motion.div variants={itemVariants} className="lg:col-span-12">
-      <div className="glass-card rounded-[2rem] p-5 sm:p-6 lg:p-8 overflow-hidden relative">
+      <div className="glass-card rounded-2xl p-4 sm:p-5 overflow-hidden relative">
         <div className="absolute top-0 right-0 p-8 opacity-5">
            <ShieldCheck className="w-32 h-32 text-emerald-500" />
         </div>

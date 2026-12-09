@@ -124,7 +124,7 @@ const MindMapModal = ({ isOpen, onClose, pageNumber = 1 }) => {
               initial={{ scale: 0.9, opacity: 0, y: 20 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.9, opacity: 0, y: 20 }}
-              className="relative w-full max-w-5xl aspect-[4/3] max-h-[90vh] glass-card rounded-[3rem] overflow-hidden flex flex-col border border-white/5"
+              className="relative w-full max-w-5xl aspect-[4/3] max-h-[90vh] glass-card rounded-2xl overflow-hidden flex flex-col border border-white/5"
             >
               {/* Header */}
               <div className="flex items-center justify-between p-6 sm:p-8 border-b border-white/5 bg-white/[0.02]">

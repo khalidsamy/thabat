@@ -1,28 +1,57 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Thabat theme tokens — the single source of truth for colour.
+
+   Direction: a quiet mushaf margin. Paper surfaces, hairline rules, one
+   green ink, amber kept for the heart and the streak. No glass, no glow,
+   no gradient. Depth comes from a hairline border, not a blur.
+
+   Components consume the semantic layer only (--theme-*). Dark mode is a
+   second mapping of the same names, never a second palette.
+   ───────────────────────────────────────────────────────────────────────── */
+
 :root {
-  --theme-background: #06101b;
-  --theme-background-elevated: #101c2c;
-  --theme-surface: rgba(14, 23, 38, 0.78);
-  --theme-surface-overlay: rgba(7, 13, 25, 0.78);
-  --theme-surface-muted: rgba(148, 163, 184, 0.08);
-  --theme-surface-elevated: rgba(17, 29, 47, 0.96);
-  --theme-surface-input: rgba(8, 16, 29, 0.92);
-  --theme-floating: rgba(7, 13, 25, 0.84);
-  --theme-inset: rgba(8, 12, 23, 0.7);
-  --theme-backdrop: rgba(2, 6, 23, 0.56);
-  --theme-text: #f8fafc;
-  --theme-text-muted: #8ea3bc;
-  --theme-text-soft: #c9d4e3;
-  --theme-border: rgba(148, 163, 184, 0.14);
-  --theme-border-strong: rgba(148, 163, 184, 0.22);
-  --theme-shadow: 0 28px 90px rgba(2, 6, 23, 0.42);
-  --theme-shadow-soft: 0 18px 52px rgba(2, 6, 23, 0.24);
-  --theme-accent: #10b981;
-  --theme-accent-soft: rgba(16, 185, 129, 0.14);
+  /* Neutral ramp — dark mapping */
+  --theme-background: #071018;
+  --theme-background-elevated: #0d1a24;
+  --theme-surface: #0d1a24;
+  --theme-surface-raised: #0d1a24;
+  --theme-surface-overlay: #0b1620;
+  --theme-surface-muted: rgba(148, 163, 184, 0.07);
+  --theme-surface-elevated: #132230;
+  --theme-surface-input: #0a141d;
+  --theme-floating: #0b1620;
+  --theme-inset: rgba(148, 163, 184, 0.05);
+  --theme-backdrop: rgba(2, 6, 23, 0.62);
+
+  /* Text */
+  --theme-text: #eef4f1;
+  --theme-text-muted: #94a8a2;
+  --theme-text-soft: #c3d2cc;
+
+  /* Edges */
+  --theme-border: rgba(148, 163, 184, 0.16);
+  --theme-border-strong: rgba(148, 163, 184, 0.3);
+
+  /* Elevation — level 1 and 2 only; level 3 belongs to modals */
+  --theme-shadow: 0 12px 32px rgba(2, 6, 23, 0.4);
+  --theme-shadow-soft: 0 2px 8px rgba(2, 6, 23, 0.24);
+
+  /* Accent — one green, plus amber for the heart/streak only */
+  --theme-accent: #34d399;
+  --theme-accent-soft: rgba(52, 211, 153, 0.12);
   --theme-amber-soft: rgba(245, 158, 11, 0.12);
   --theme-rose-soft: rgba(244, 63, 94, 0.12);
-  --theme-focus-ring: rgba(16, 185, 129, 0.18);
+
+  /* Focus — always visible, never removed */
+  --theme-focus-ring: #34d399;
+
+  /* Data */
   --theme-chart-grid: rgba(148, 163, 184, 0.14);
-  --theme-chart-tooltip: rgba(9, 16, 28, 0.92);
+  --theme-chart-tooltip: #0b1620;
+
+  /* Layout */
+  --tabbar-height: 3.75rem;
+
   --color-background: var(--theme-background);
   --color-foreground: var(--theme-text);
   --color-card: var(--theme-background-elevated);
@@ -30,29 +59,38 @@
 }
 
 :root[data-theme='light'] {
-  --theme-background: #edf4f7;
+  /* Neutral ramp — light mapping (paper) */
+  --theme-background: #f2f4f1;
   --theme-background-elevated: #ffffff;
-  --theme-surface: rgba(255, 255, 255, 0.8);
-  --theme-surface-overlay: rgba(250, 252, 255, 0.88);
-  --theme-surface-muted: rgba(15, 23, 42, 0.05);
-  --theme-surface-elevated: rgba(255, 255, 255, 0.96);
-  --theme-surface-input: rgba(255, 255, 255, 0.96);
-  --theme-floating: rgba(255, 255, 255, 0.84);
-  --theme-inset: rgba(223, 232, 241, 0.72);
-  --theme-backdrop: rgba(133, 148, 168, 0.28);
-  --theme-text: #10233c;
-  --theme-text-muted: #5b6f86;
-  --theme-text-soft: #31445a;
-  --theme-border: rgba(15, 23, 42, 0.09);
-  --theme-border-strong: rgba(15, 23, 42, 0.16);
-  --theme-shadow: 0 24px 68px rgba(148, 163, 184, 0.26);
-  --theme-shadow-soft: 0 16px 36px rgba(148, 163, 184, 0.18);
-  --theme-accent-soft: rgba(16, 185, 129, 0.12);
-  --theme-amber-soft: rgba(245, 158, 11, 0.14);
-  --theme-rose-soft: rgba(244, 63, 94, 0.12);
-  --theme-focus-ring: rgba(16, 185, 129, 0.14);
-  --theme-chart-grid: rgba(15, 23, 42, 0.08);
-  --theme-chart-tooltip: rgba(255, 255, 255, 0.96);
+  --theme-surface: #ffffff;
+  --theme-surface-raised: #ffffff;
+  --theme-surface-overlay: #ffffff;
+  --theme-surface-muted: rgba(20, 40, 34, 0.045);
+  --theme-surface-elevated: #ffffff;
+  --theme-surface-input: #ffffff;
+  --theme-floating: #ffffff;
+  --theme-inset: rgba(20, 40, 34, 0.04);
+  --theme-backdrop: rgba(23, 37, 32, 0.36);
+
+  --theme-text: #10231c;
+  --theme-text-muted: #5a6b64;
+  --theme-text-soft: #33453e;
+
+  --theme-border: rgba(16, 35, 28, 0.12);
+  --theme-border-strong: rgba(16, 35, 28, 0.22);
+
+  --theme-shadow: 0 12px 32px rgba(16, 35, 28, 0.1);
+  --theme-shadow-soft: 0 1px 3px rgba(16, 35, 28, 0.06);
+
+  --theme-accent: #047857;
+  --theme-accent-soft: rgba(4, 120, 87, 0.09);
+  --theme-amber-soft: rgba(180, 110, 10, 0.1);
+  --theme-rose-soft: rgba(190, 30, 60, 0.08);
+  --theme-focus-ring: #047857;
+
+  --theme-chart-grid: rgba(16, 35, 28, 0.1);
+  --theme-chart-tooltip: #ffffff;
+
   --color-background: var(--theme-background);
   --color-foreground: var(--theme-text);
   --color-card: var(--theme-background-elevated);
@@ -68,145 +106,118 @@ html[data-theme='light'] {
 }
 
 body {
-  background:
-    radial-gradient(circle at top left, var(--theme-accent-soft), transparent 28%),
-    radial-gradient(circle at bottom right, var(--theme-amber-soft), transparent 32%),
-    linear-gradient(180deg, var(--theme-background-elevated), var(--theme-background));
+  background: var(--theme-background);
   color: var(--theme-text);
 }
 
+/* The page is the surface. No decorative glows behind it. */
 .page-shell {
   position: relative;
+  background: var(--theme-background);
 }
 
-.page-shell::before,
-.page-shell::after {
-  content: '';
-  position: fixed;
-  inset: auto;
-  width: 26rem;
-  height: 26rem;
-  pointer-events: none;
-  filter: blur(110px);
-  opacity: 0.45;
-  z-index: -1;
-}
+/* ─── Surfaces ────────────────────────────────────────────────────────────
+   One card treatment for the whole product: hairline border, 16px radius,
+   flat fill, no blur. Hierarchy comes from spacing and type, not shadow. */
 
-.page-shell::before {
-  top: -6rem;
-  left: -7rem;
-  background: var(--theme-accent-soft);
-}
-
-.page-shell::after {
-  right: -8rem;
-  bottom: -10rem;
-  background: var(--theme-amber-soft);
-}
-
-.glass-card {
-  background: var(--theme-surface);
-  border: 1px solid var(--theme-border);
-  box-shadow: var(--theme-shadow-soft), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(24px);
-}
-
+.glass-card,
 .glass-card-strong {
-  background: var(--theme-surface-overlay);
-  border: 1px solid var(--theme-border-strong);
-  box-shadow: var(--theme-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(28px);
+  background: var(--theme-surface-raised);
+  border: 1px solid var(--theme-border);
+  border-radius: 1rem;
+  box-shadow: none;
+  backdrop-filter: none;
 }
 
 .surface-inset {
   background: var(--theme-inset);
   border: 1px solid var(--theme-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
 .surface-input {
   background: var(--theme-surface-input);
-  border: 1px solid var(--theme-border);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--theme-border-strong);
+  border-radius: 0.75rem;
+  box-shadow: none;
 }
 
+/* A quiet label above a value: 11px, 0.08em, muted, sentence case. */
 .eyebrow {
   color: var(--theme-text-muted);
-  font-size: 0.68rem;
-  font-weight: 900;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: none;
 }
 
+/* ─── Theme toggle ────────────────────────────────────────────────────── */
 .theme-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.65rem;
-  border-radius: 999px;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
   border: 1px solid var(--theme-border);
   background: var(--theme-surface-muted);
   color: var(--theme-text);
-  padding: 0.45rem 0.7rem;
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  padding: 0.4rem 0.55rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: none;
 }
 
 .theme-toggle__track {
   display: inline-flex;
-  width: 3rem;
+  width: 2.5rem;
   align-items: center;
   border-radius: 999px;
   background: var(--theme-inset);
-  padding: 0.15rem;
+  padding: 0.125rem;
 }
 
 .theme-toggle__thumb {
   display: inline-flex;
-  height: 1.45rem;
-  width: 1.45rem;
+  height: 1.25rem;
+  width: 1.25rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.92), rgba(5, 150, 105, 0.9));
-  color: white;
-  box-shadow: 0 10px 18px rgba(16, 185, 129, 0.24);
+  background: var(--theme-accent);
+  color: var(--theme-background);
 }
 
 .theme-option-card {
-  border-radius: 1.75rem;
+  border-radius: 1rem;
   border: 1px solid var(--theme-border);
   background: var(--theme-surface-muted);
-  padding: 1.25rem;
-  text-align: left;
-  transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  padding: 1rem;
+  text-align: start;
+  transition: border-color 160ms ease, background-color 160ms ease;
 }
 
 .theme-option-card:hover {
-  border-color: rgba(16, 185, 129, 0.26);
-  box-shadow: var(--theme-shadow-soft);
+  border-color: var(--theme-border-strong);
 }
 
 .theme-option-card--active {
-  border-color: rgba(16, 185, 129, 0.38);
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), var(--theme-surface-muted));
-  box-shadow: 0 18px 30px rgba(16, 185, 129, 0.1);
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
 }
 
 .theme-option-icon {
   display: inline-flex;
-  border-radius: 1rem;
-  padding: 0.8rem;
-  background: rgba(16, 185, 129, 0.12);
+  border-radius: 0.75rem;
+  padding: 0.6rem;
+  background: var(--theme-accent-soft);
   color: var(--theme-accent);
 }
 
 .theme-option-check {
   display: inline-flex;
-  height: 1.9rem;
-  width: 1.9rem;
+  height: 1.5rem;
+  width: 1.5rem;
   align-items: center;
   justify-content: center;
   border-radius: 999px;
@@ -215,31 +226,30 @@ body {
 }
 
 .theme-option-check--active {
-  border-color: rgba(16, 185, 129, 0.34);
-  background: rgba(16, 185, 129, 0.14);
+  border-color: var(--theme-accent);
+  background: var(--theme-accent-soft);
   color: var(--theme-accent);
 }
 
-/* ─── Mushaf Reading Mode (Thabat Upgrade) ───────────────────────── */
+/* ─── Mushaf reading mode ─────────────────────────────────────────────── */
 .mushaf-reading-mode {
   text-align: justify;
-  line-height: 2.8;
-  font-size: clamp(1.5rem, 4.5vw, 2.25rem);
+  line-height: 2.4;
+  font-size: clamp(1.35rem, 4.5vw, 1.85rem);
   direction: rtl;
-  padding: 1.5rem 1rem;
+  padding: 1rem 0.5rem;
 }
 
 .ayah-inline {
   display: inline;
   cursor: pointer;
-  transition: all 300ms ease;
-  padding: 0 0.25rem;
-  border-radius: 0.5rem;
+  transition: color 200ms ease, background-color 200ms ease;
+  padding: 0 0.15rem;
+  border-radius: 0.35rem;
 }
 
 .ayah-inline--active {
   background: var(--theme-accent-soft);
-  box-shadow: 0 0 20px var(--theme-accent-soft);
   color: var(--theme-accent);
 }
 
@@ -247,11 +257,11 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  margin: 0 0.5rem;
-  font-size: 0.8rem;
-  font-weight: 900;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: 0 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
   color: var(--theme-text-muted);
   background: var(--theme-surface-muted);
   border-radius: 50%;
@@ -262,42 +272,19 @@ body {
 
 .ayah-marker--active {
   background: var(--theme-accent);
-  color: white;
+  color: var(--theme-background);
   border-color: var(--theme-accent);
 }
 
-/* ─── Floating Sync FAB ─────────────────────────────────────────── */
-.sync-fab-container {
-  position: fixed;
-  right: 1.5rem;
-  bottom: 8.5rem; /* Above players */
-  z-index: 50;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-@keyframes fab-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.4); }
-  70% { box-shadow: 0 0 0 15px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-
-.sync-fab {
-  animation: fab-pulse 2s infinite;
-}
-
-/* ─── Sticky Utilities ─────────────────────────────────────────── */
+/* ─── Sticky selector strip ───────────────────────────────────────────── */
 .sticky-selector {
   position: sticky;
   top: 0;
   z-index: 30;
-  backdrop-filter: blur(12px);
-  background: var(--theme-surface-overlay);
+  background: var(--theme-surface-raised);
   border-bottom: 1px solid var(--theme-border);
-  margin-top: -1.25rem;
-  margin-left: -1.25rem;
-  margin-right: -1.25rem;
-  padding: 0.75rem 1.25rem;
+  margin-top: -1rem;
+  margin-left: -1rem;
+  margin-right: -1rem;
+  padding: 0.5rem 1rem;
 }

@@ -10,7 +10,7 @@ const NextInQueueCard = ({ queue, isLocked, isCompleted, itemVariants }) => {
 
   return (
     <motion.div variants={itemVariants} className="lg:col-span-12 group">
-      <div className={`glass-card rounded-[2rem] p-6 lg:p-8 transition-all duration-500 overflow-hidden relative ${isCompleted ? 'border-emerald-500/20' : 'border-amber-500/20'}`}>
+      <div className={`glass-card rounded-2xl p-6 lg:p-8 transition-all duration-500 overflow-hidden relative ${isCompleted ? 'border-emerald-500/20' : 'border-amber-500/20'}`}>
         
         {/* Background Accent */}
         <div className={`absolute top-0 right-0 w-64 h-64 rounded-full blur-[80px] -mr-32 -mt-32 transition-colors duration-700 ${isCompleted ? 'bg-emerald-500/5' : 'bg-amber-500/5'}`} />

@@ -61,7 +61,7 @@ const ExamHistoryModal = ({ isOpen, onClose, examHistory = [], examStats = {}, i
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 16 }}
               dir={isArabic ? 'rtl' : 'ltr'}
-              className="relative w-full max-w-lg rounded-[2rem] border border-white/10 bg-slate-900 p-6 sm:p-8 shadow-2xl"
+              className="relative w-full max-w-lg rounded-2xl border border-white/10 bg-slate-900 p-6 sm:p-8 shadow-2xl"
             >
               <button
                 type="button"

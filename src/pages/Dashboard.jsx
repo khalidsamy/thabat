@@ -1,5 +1,4 @@
 import { useState, useEffect, useContext, useCallback, useMemo } from 'react';
-import { useFloatingActionStack } from '../context/FloatingActionContext';
 import { useTranslation } from 'react-i18next';
 import { useLocation, Outlet } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -10,7 +9,6 @@ import { useToast } from '../context/ToastContext';
 import { QURAN_VERSES } from '../utils/verses';
 import { getUserRank } from '../utils/rankManager';
 import confetti from 'canvas-confetti';
-import HeartMessage from '../components/HeartMessage';
 import MindMapModal from '../components/MindMapModal';
 
 import Home from './dashboard/Home';
@@ -29,7 +27,6 @@ const Dashboard = () => {
   const [user, setUser] = useState(authUser || {});
   const [isLoading, setIsLoading] = useState(true);
   const [dailyVerse, setDailyVerse] = useState(null);
-  const [isHeartOpen, setIsHeartOpen] = useState(false);
   const [isMindMapOpen, setIsMindMapOpen] = useState(false);
   const [pagesInput, setPagesInput] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
@@ -252,28 +249,7 @@ const Dashboard = () => {
     handleVoiceComplete, loadInitialData, shareProgress, reciteLocked, revisionQueue
   ]);
 
-  const { registerElement, unregisterElement } = useFloatingActionStack();
-
   const isDashboardRoot = location.pathname === '/dashboard' || location.pathname === '/dashboard/';
-  const hasBottomPlayerRoute =
-    location.pathname.startsWith('/dashboard/recite') ||
-    location.pathname.startsWith('/dashboard/listen');
-
-  const heartButton = (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      onClick={() => setIsHeartOpen(true)}
-      className={`pointer-events-auto flex items-center justify-center rounded-3xl border-2 border-white/20 bg-gradient-to-br from-amber-400 to-amber-600 shadow-[0_20px_50px_rgba(245,158,11,0.3)] h-12 w-12 sm:h-14 sm:w-14 ${hasBottomPlayerRoute ? 'hidden sm:flex' : 'flex'}`}
-    >
-      <Heart className="h-5 w-5 fill-white text-white sm:h-6 sm:w-6" />
-    </motion.button>
-  );
-
-  useEffect(() => {
-    registerElement('bottomRight', 'dashboard-heart', heartButton);
-    return () => unregisterElement('bottomRight', 'dashboard-heart');
-  }, [registerElement, unregisterElement, heartButton]);
 
   if (isLoading) {
     return (
@@ -302,7 +278,6 @@ const Dashboard = () => {
         </motion.div>
       </AnimatePresence>
 
-      <HeartMessage isOpen={isHeartOpen} onClose={() => setIsHeartOpen(false)} />
       <MindMapModal isOpen={isMindMapOpen} onClose={() => setIsMindMapOpen(false)} pageNumber={progress?.currentPage} />
     </div>
   );

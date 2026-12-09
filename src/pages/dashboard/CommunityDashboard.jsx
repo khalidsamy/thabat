@@ -119,7 +119,7 @@ const CommunityDashboard = (props) => {
     return (
       <div className="space-y-8 animate-fade-in">
         {/* Global Goal Card */}
-        <section className="glass-card rounded-[2.5rem] p-8 sm:p-10 relative overflow-hidden">
+        <section className="glass-card rounded-2xl p-8 sm:p-10 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 blur-[100px] rounded-full -mr-40 -mt-40" />
           
           <div className="relative z-10 space-y-8 text-center sm:text-left">
@@ -159,7 +159,7 @@ const CommunityDashboard = (props) => {
         </section>
 
         {/* Activity Feed / Encouragement Wall */}
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex items-center gap-3">
              <div className="w-10 h-10 bg-amber-500/10 rounded-2xl flex items-center justify-center border border-amber-500/20">
                 <Zap className="h-5 w-5 text-amber-500" />
@@ -173,7 +173,7 @@ const CommunityDashboard = (props) => {
                  key={activity._id || idx}
                  initial={{ opacity: 0, y: 10 }}
                  animate={{ opacity: 1, y: 0 }}
-                 className="glass-card hover:bg-white/[0.04] p-5 rounded-[2rem] border border-white/5 transition-all group"
+                 className="glass-card hover:bg-white/[0.04] p-5 rounded-2xl border border-white/5 transition-all group"
                >
                  <div className="flex flex-col gap-4">
                    <div className="flex items-center gap-3">
@@ -220,8 +220,8 @@ const CommunityDashboard = (props) => {
   };
 
   const renderLeaderboard = () => (
-    <div className="space-y-6 animate-fade-in">
-       <div className="glass-card rounded-[2.5rem] p-8 sm:p-10">
+    <div className="space-y-4 animate-fade-in">
+       <div className="glass-card rounded-2xl p-8 sm:p-10">
           <div className="flex items-center gap-4 mb-10">
              <div className="w-16 h-16 bg-amber-500/10 rounded-3xl flex items-center justify-center border border-amber-500/20 shadow-xl shadow-amber-500/5">
                 <Award className="h-8 w-8 text-amber-500" />
@@ -282,11 +282,11 @@ const CommunityDashboard = (props) => {
 
     return (
       <div className="space-y-12 animate-fade-in max-w-2xl mx-auto">
-        <div className={`glass-card rounded-[2.5rem] p-6 sm:p-10 shadow-xl transition-all duration-500 ${
+        <div className={`glass-card rounded-2xl p-6 sm:p-10 shadow-xl transition-all duration-500 ${
           canPost ? 'bg-white/5 border-white/5' : 'bg-amber-500/5 opacity-90'
         }`}>
           {!canPost ? (
-            <div className="text-center space-y-6 py-4">
+            <div className="text-center space-y-4 py-4">
                <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto shadow-inner">
                   <Sparkles className="h-10 w-10 text-amber-500" />
                </div>
@@ -300,13 +300,13 @@ const CommunityDashboard = (props) => {
                </p>
             </div>
           ) : (
-            <form onSubmit={handlePostReflection} className="space-y-6">
+            <form onSubmit={handlePostReflection} className="space-y-4">
               <textarea
                 value={newReflection}
                 onChange={(e) => setNewReflection(e.target.value)}
                 placeholder={isArabic ? 'بماذا يتحدث قلبك اليوم؟' : 'What is your heart reflecting on today?'}
                 maxLength={200}
-                className="w-full h-40 bg-slate-900 shadow-inner rounded-[2rem] p-6 text-foreground border-none focus:ring-4 focus:ring-emerald-500/10 transition-all resize-none font-bold text-xl leading-relaxed text-center"
+                className="w-full h-40 bg-slate-900 shadow-inner rounded-2xl p-6 text-foreground border-none focus:ring-4 focus:ring-emerald-500/10 transition-all resize-none font-bold text-xl leading-relaxed text-center"
               />
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
@@ -361,9 +361,9 @@ const CommunityDashboard = (props) => {
   };
 
   return (
-    <div className="min-h-screen pb-52 md:pb-44 space-y-10">
+    <div className="min-h-screen pb-40 md:pb-40 space-y-10">
       {/* Header Section */}
-      <section className="glass-card overflow-hidden rounded-[2rem] p-5 sm:p-6 lg:p-8">
+      <section className="glass-card overflow-hidden rounded-2xl p-4 sm:p-5">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl space-y-3">
             <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.24em] text-amber-500">

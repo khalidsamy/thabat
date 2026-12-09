@@ -1,23 +1,16 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { useLocation } from 'react-router-dom';
-import { useFloatingActionStack } from '../context/FloatingActionContext';
-import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, User, Loader2, Sparkles, Send, X } from 'lucide-react';
+import { Bot, Loader2, Send, X } from 'lucide-react';
 import api from '../services/api';
 import { useTr } from '../i18n/tr';
 
 /**
- * Global AI Chat Assistant (Thabat Coach).
- * Uses React Portals for top-layer management to avoid stacking context issues.
- * Features mobile-responsive HUD and real-time history sanitization on the backend.
+ * Thabat assistant (the coach panel).
+ * Opened from the phone tab bar's "More" sheet or the desktop sidebar; it renders
+ * as a bottom sheet on a phone and a side panel on desktop.
  */
 const ChatAssistant = () => {
   const tr = useTr();
-  const { pathname } = useLocation();
-  // The assistant belongs to signed-in screens; on the auth screens its
-  // floating button sat on top of the password field on small phones.
-  const isAuthRoute = pathname === '/login' || pathname === '/register';
   // --- STATE ---
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
@@ -75,120 +68,117 @@ const ChatAssistant = () => {
     }
   };
 
-  const { registerElement, unregisterElement } = useFloatingActionStack();
+  // Opened from the phone tab bar's "More" sheet or the desktop sidebar.
+  // No floating launcher: the assistant is a panel, not another button on the page.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener('thabat:open-assistant', open);
+    return () => window.removeEventListener('thabat:open-assistant', open);
+  }, []);
 
-  // --- RENDER ---
-  const content = (
-    <>
-      <motion.button
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
-        className="pointer-events-auto h-14 w-14 bg-emerald-500 text-zinc-950 rounded-full shadow-[0_20px_50px_rgba(16,185,129,0.3)] flex items-center justify-center border-2 border-white/20 active:scale-90 transition-transform"
-      >
-        {isOpen ? <X className="h-6 w-6" /> : <Sparkles className="h-6 w-6" />}
-      </motion.button>
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isOpen]);
 
-      <AnimatePresence>
-        {isOpen && (
+  if (!mounted) return null;
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <>
+          <motion.button
+            type="button"
+            aria-label={tr('Close assistant', 'إغلاق المساعد')}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 z-[calc(var(--z-assistant)-1)]"
+            style={{ background: 'var(--theme-backdrop)' }}
+          />
           <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className="fixed bottom-24 left-4 right-4 md:left-8 md:right-auto md:w-[400px] h-[550px] md:h-[650px] bg-slate-900/95 backdrop-blur-xl border border-white/10 rounded-[2.5rem] shadow-2xl flex flex-col overflow-hidden max-h-[75vh] pointer-events-auto"
+            role="dialog"
+            aria-label={tr('Thabat assistant', 'مساعد ثبات')}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 24 }}
+            transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+            className="fixed inset-x-0 bottom-0 z-[var(--z-assistant)] flex h-[78dvh] flex-col overflow-hidden rounded-t-2xl border-t border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] md:inset-x-auto md:bottom-4 md:end-4 md:h-[34rem] md:w-[24rem] md:rounded-2xl md:border"
+            dir={tr('ltr', 'rtl') === 'rtl' ? 'rtl' : 'ltr'}
           >
-            {/* Header */}
-            <div className="p-6 border-b border-white/10 bg-emerald-500/5 flex items-center justify-between" dir="rtl">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-emerald-500/20 rounded-2xl flex items-center justify-center border border-emerald-500/20">
-                  <Bot className="h-6 w-6 text-emerald-500" />
-                </div>
+            <div className="flex items-center justify-between border-b border-[color:var(--theme-border)] px-4 py-3">
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--theme-accent-soft)]">
+                  <Bot className="h-4 w-4 text-[color:var(--theme-accent)]" />
+                </span>
                 <div>
-                  <h3 className="text-sm font-black text-white uppercase tracking-wider">مساعد ثبات</h3>
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />
-                    <span className="text-[10px] font-black text-emerald-500 uppercase">متصل الآن</span>
-                  </div>
+                  <p className="text-sm font-bold text-foreground">{tr('Thabat assistant', 'مساعد ثبات')}</p>
+                  <p className="text-2xs text-[color:var(--theme-text-muted)]">{tr('Online', 'متصل الآن')}</p>
                 </div>
               </div>
-              <button onClick={() => setIsOpen(false)} className="p-2 hover:bg-white/5 rounded-xl transition-colors">
-                <X className="h-5 w-5 text-slate-500" />
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                aria-label={tr('Close', 'إغلاق')}
+                className="flex h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
+              >
+                <X className="h-5 w-5" />
               </button>
             </div>
 
-            {/* Messages Feed */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6 scrollbar-hide" dir="rtl">
+            <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
               {messages.map((m, idx) => (
                 <div key={idx} className={`flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}`}>
-                  <div className={`max-w-[85%] flex gap-3 ${m.role === 'user' ? 'flex-row' : 'flex-row-reverse'}`}>
-                    <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 border ${
-                      m.role === 'user' ? 'bg-slate-800 border-white/5' : 'bg-emerald-500/10 border-emerald-500/20'
-                    }`}>
-                      {m.role === 'user' ? <User className="h-4 w-4 text-slate-400" /> : <Bot className="h-4 w-4 text-emerald-500" />}
-                    </div>
-                    <div className={`p-4 rounded-2xl text-sm leading-relaxed ${
-                      m.role === 'user' 
-                        ? 'bg-emerald-600 text-white rounded-tr-none text-right' 
-                        : 'bg-white/5 text-slate-200 border border-white/5 rounded-tl-none font-medium text-right'
-                    }`}>
-                      {m.parts[0].text}
-                    </div>
+                  <div className={`max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
+                    m.role === 'user'
+                      ? 'bg-[color:var(--theme-accent)] text-[color:var(--theme-background)]'
+                      : 'bg-[color:var(--theme-surface-muted)] text-foreground'
+                  }`}>
+                    {m.parts[0].text}
                   </div>
                 </div>
               ))}
               {isLoading && (
                 <div className="flex justify-end">
-                   <div className="max-w-[85%] flex gap-3 flex-row-reverse">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center animate-spin">
-                         <Loader2 className="h-4 w-4 text-emerald-500" />
-                      </div>
-                      <div className="p-4 rounded-2xl bg-white/5 text-slate-400 text-xs font-bold uppercase tracking-widest animate-pulse">
-                         جاري التفكير...
-                      </div>
-                   </div>
+                  <div className="flex items-center gap-2 rounded-xl bg-[color:var(--theme-surface-muted)] px-3 py-2 text-xs text-[color:var(--theme-text-muted)]">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    {tr('Thinking...', 'جاري التفكير...')}
+                  </div>
                 </div>
               )}
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input Bar */}
-            <form onSubmit={handleSendMessage} className="p-6 border-t border-white/10 bg-white/[0.02]" dir="rtl">
-              <div className="relative flex items-center px-4 bg-slate-800/50 border border-white/10 rounded-2xl focus-within:ring-2 focus-within:ring-emerald-500/20 transition-all">
+            <form onSubmit={handleSendMessage} className="border-t border-[color:var(--theme-border)] p-3">
+              <div className="flex items-center gap-2 rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-input)] px-3">
                 <input
                   type="text"
                   aria-label={tr('Ask the assistant', 'اسأل المساعد')}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder="...اسأل مدربك الذكي"
-                  className="flex-1 bg-transparent py-4 text-sm text-foreground placeholder:text-slate-500 outline-none font-bold"
+                  placeholder={tr('Ask your coach...', 'اسأل مدربك...')}
+                  className="min-w-0 flex-1 bg-transparent py-3 text-sm text-foreground outline-none placeholder:text-[color:var(--theme-text-muted)]"
                 />
-                <button 
-                  type="submit" 
+                <button
+                  type="submit"
                   disabled={!input.trim() || isLoading}
-                  className="p-2 text-emerald-500 hover:text-emerald-400 disabled:opacity-30 transition-all"
+                  aria-label={tr('Send', 'إرسال')}
+                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[color:var(--theme-accent)] disabled:opacity-40"
                 >
-                  <Send className="h-5 w-5 -scale-x-100" />
+                  <Send className="h-4 w-4 -scale-x-100" />
                 </button>
               </div>
             </form>
           </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+        </>
+      )}
+    </AnimatePresence>
   );
-
-  useEffect(() => {
-    if (isAuthRoute) {
-      unregisterElement('bottomLeft', 'chat-assistant');
-      return undefined;
-    }
-    registerElement('bottomLeft', 'chat-assistant', content);
-    return () => unregisterElement('bottomLeft', 'chat-assistant');
-  }, [registerElement, unregisterElement, content, isAuthRoute]);
-
-  if (!mounted) return null;
-
-  return null; // Rendered via FloatingActionStack
 };
 
 export default ChatAssistant;

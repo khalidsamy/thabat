@@ -75,7 +75,7 @@ const CommunityTab = ({ progress, itemVariants }) => {
 
       {/* Post Reflection Section */}
       <motion.section variants={itemVariants} className="max-w-2xl mx-auto w-full">
-        <div className={`bg-card/40 rounded-[2rem] border-2 p-8 shadow-xl transition-all duration-500 backdrop-blur-md ${
+        <div className={`bg-card/40 rounded-2xl border-2 p-8 shadow-xl transition-all duration-500 backdrop-blur-md ${
           canPost ? 'border-emerald-500/20 shadow-emerald-500/5' : 'border-amber-500/20 bg-amber-500/5 opacity-80'
         }`}>
           {!canPost ? (

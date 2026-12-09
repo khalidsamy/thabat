@@ -33,7 +33,7 @@ const RecoveryCard = ({ onStartSmall }) => {
     <motion.div
       initial={{ opacity: 0, y: -20, scale: 0.95 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      className="bg-card/40 border-2 border-rose-900/30 rounded-[3rem] p-6 lg:p-8 shadow-2xl shadow-rose-950/20 h-full max-h-[480px] overflow-hidden relative group backdrop-blur-md"
+      className="bg-card/40 border-2 border-rose-900/30 rounded-2xl p-6 lg:p-8 shadow-2xl shadow-rose-950/20 h-full max-h-[480px] overflow-hidden relative group backdrop-blur-md"
     >
       {/* Decorative doctor-themed blur */}
       <div className="absolute top-0 right-0 w-48 h-48 bg-rose-500/10 rounded-full -mr-24 -mt-24 blur-3xl opacity-50" />
@@ -57,7 +57,7 @@ const RecoveryCard = ({ onStartSmall }) => {
           </div>
         </div>
 
-        <div className="w-full bg-black/20 backdrop-blur-sm rounded-[2rem] p-5 border border-white/5 space-y-3">
+        <div className="w-full bg-black/20 backdrop-blur-sm rounded-2xl p-5 border border-white/5 space-y-3">
           <p className="text-base font-bold text-foreground leading-snug line-clamp-3" dir="rtl">
              "{hadith.text}"
           </p>

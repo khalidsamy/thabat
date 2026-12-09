@@ -3,8 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { ThemeProvider } from './context/ThemeContext';
-import { FloatingActionProvider } from './context/FloatingActionContext';
-import FloatingActionStack from './components/layout/FloatingActionStack';
 
 import Toast from './components/Toast';
 import { useContext } from 'react';
@@ -40,12 +38,10 @@ import ResponsiveLayout from './components/layout/ResponsiveLayout';
 function App() {
   return (
     <ThemeProvider>
-      <FloatingActionProvider>
-        <ToastProvider>
+      <ToastProvider>
         <AuthProvider>
           <Router>
             <div className="min-h-screen bg-background">
-              <FloatingActionStack />
               <Toast />
               <AppStatusBanners />
               <RouteBoundary>
@@ -103,7 +99,6 @@ function App() {
           </Router>
         </AuthProvider>
       </ToastProvider>
-    </FloatingActionProvider>
   </ThemeProvider>
 );
 }

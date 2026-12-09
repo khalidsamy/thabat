@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Home, TrendingUp, Mic, Headphones, MessageCircle, BookOpen, User, Settings, LogOut } from 'lucide-react';
+import { Home, TrendingUp, Mic, Headphones, MessageCircle, BookOpen, User, Settings, LogOut, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
@@ -24,6 +24,8 @@ const Sidebar = () => {
     { path: '/dashboard/community', icon: MessageCircle, label: t('nav.community') },
     { path: '/dashboard/review-session', icon: BookOpen, label: t('nav.review_sessions') },
   ];
+
+  const openAssistant = () => window.dispatchEvent(new CustomEvent('thabat:open-assistant'));
 
   const secondaryItems = [
     { path: '/dashboard/errors', icon: TrendingUp, label: t('nav.errors') },
@@ -95,6 +97,17 @@ const Sidebar = () => {
           </NavLink>
         ))}
         
+        <button
+          type="button"
+          onClick={openAssistant}
+          className="flex w-full items-center gap-4 rounded-xl p-3 text-[color:var(--theme-text-muted)] transition-colors hover:bg-[color:var(--theme-surface-muted)] hover:text-foreground"
+        >
+          <Sparkles className="h-6 w-6 shrink-0" />
+          <span className="hidden lg:block text-sm font-bold truncate">
+            {isArabic ? 'المساعد' : 'Assistant'}
+          </span>
+        </button>
+
         <button 
           onClick={handleLogout}
           className="w-full flex items-center gap-4 p-3 rounded-2xl text-rose-500 hover:bg-rose-500/10 hover:text-rose-600 transition-all duration-300"

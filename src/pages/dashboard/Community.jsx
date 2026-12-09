@@ -114,7 +114,7 @@ const Community = (props) => {
           canPost ? 'shadow-emerald-500/5' : 'bg-amber-500/5 opacity-90'
         }`}>
           {!canPost ? (
-            <div className="text-center space-y-6">
+            <div className="text-center space-y-4">
                <div className="w-20 h-20 bg-amber-500/10 rounded-full flex items-center justify-center mx-auto shadow-inner">
                   <Sparkles className="h-10 w-10 text-amber-500" />
                </div>
@@ -124,7 +124,7 @@ const Community = (props) => {
                <p className="text-xs font-bold text-slate-500 uppercase tracking-widest leading-relaxed">{tr('Complete your daily Hifz target to unlock spiritual sharing.', 'أكمل هدف الحفظ اليومي لفتح المشاركة الإيمانية.')}</p>
             </div>
           ) : (
-            <form onSubmit={handlePostReflection} className="space-y-6">
+            <form onSubmit={handlePostReflection} className="space-y-4">
               <textarea
                 value={newReflection}
                 onChange={(e) => setNewReflection(e.target.value)}

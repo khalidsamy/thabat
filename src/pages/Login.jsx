@@ -128,7 +128,7 @@ const Login = () => {
           <HadithDisplay />
         </div>
 
-        <div className="bg-card/80 border border-white/5 rounded-[2rem] shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-6 py-8 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
+        <div className="bg-card/80 border border-white/5 rounded-2xl shadow-[0_30px_60px_rgba(0,0,0,0.5)] px-4 py-5 transition-all duration-500 hover:shadow-[0_40px_80px_rgba(0,0,0,0.6)]">
           
           <div className="text-center mb-6">
             <h2 className="text-xl font-black text-foreground uppercase tracking-tight">

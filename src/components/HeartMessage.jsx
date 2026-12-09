@@ -39,7 +39,7 @@ const HeartMessage = ({ isOpen, onClose }) => {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-2xl overflow-hidden rounded-[3rem] shadow-2xl border border-white/20"
+              className="relative w-full max-w-2xl overflow-hidden rounded-2xl shadow-2xl border border-white/20"
             >
               {/* Premium Gradient Background */}
               <div className="absolute inset-0 bg-gradient-to-br from-emerald-600 via-teal-700 to-amber-600" />

@@ -298,7 +298,7 @@ const MutashabihatLog = () => {
         </div>
 
         {/* ── LOG FORM ─────────────────────────────────────────── */}
-        <div className="bg-card/40 backdrop-blur-md rounded-[2.5rem] border border-white/5 shadow-2xl mb-12 overflow-hidden">
+        <div className="bg-card/40 backdrop-blur-md rounded-2xl border border-white/5 shadow-2xl mb-12 overflow-hidden">
           <div className="flex items-center gap-3 px-8 py-6 border-b border-white/5 bg-teal-500/5">
             <PlusCircle className="h-5 w-5 text-teal-400" />
             <h2 className="text-base font-black text-foreground uppercase tracking-tight">{tr('Log a New Mutashabih Group', 'سجّل مجموعة متشابهة جديدة')}</h2>
@@ -384,7 +384,7 @@ const MutashabihatLog = () => {
               <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
             </div>
           ) : records.length === 0 ? (
-            <div className="text-center py-20 bg-card/20 rounded-[2.5rem] border border-dashed border-white/10 backdrop-blur-sm">
+            <div className="text-center py-20 bg-card/20 rounded-2xl border border-dashed border-white/10 backdrop-blur-sm">
               <GitMerge className="h-16 w-16 text-slate-700 mx-auto mb-4 opacity-30" />
               <p className="text-slate-500 font-black uppercase tracking-widest text-xs">{tr('No Mutashabihat logged yet.', 'لا توجد متشابهات مسجلة بعد.')}</p>
             </div>
@@ -394,7 +394,7 @@ const MutashabihatLog = () => {
                 const due = formatDue(rec.srs.nextReviewDate);
                 const level = rec.srs.masteryLevel;
                 return (
-                  <div key={rec._id} className="bg-card/40 backdrop-blur-md rounded-[2rem] border border-white/5 shadow-xl p-6 transition-all hover:shadow-2xl hover:border-white/10 group">
+                  <div key={rec._id} className="bg-card/40 backdrop-blur-md rounded-2xl border border-white/5 shadow-xl p-6 transition-all hover:shadow-2xl hover:border-white/10 group">
                     <div className="flex items-center justify-between mb-5">
                       <span className={`text-[10px] font-black px-3 py-1.5 rounded-full uppercase tracking-widest shadow-lg ${MASTERY_COLORS[level]}`}>
                         {tr(MASTERY_LABELS[level], MASTERY_LABELS_AR[level])}

@@ -472,7 +472,7 @@ const Recite = (props) => {
                     >
                         <motion.div 
                             initial={{ scale: 0.9, y: 20 }} animate={{ scale: 1, y: 0 }}
-                            className="max-w-2xl w-full bg-zinc-900 border border-amber-500/20 rounded-[2.5rem] p-8 lg:p-12 shadow-2xl overflow-hidden relative"
+                            className="max-w-2xl w-full bg-zinc-900 border border-amber-500/20 rounded-2xl p-8 lg:p-12 shadow-2xl overflow-hidden relative"
                         >
                             {/* Decorative Background */}
                             <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 blur-[80px] rounded-full -mr-32 -mt-32" />
@@ -487,7 +487,7 @@ const Recite = (props) => {
                                 </p>
                             </div>
 
-                            <div className="space-y-6 max-h-[400px] overflow-y-auto pr-4 scrollbar-hide py-4" dir="rtl">
+                            <div className="space-y-4 max-h-[400px] overflow-y-auto pr-4 scrollbar-hide py-4" dir="rtl">
                                 {previousVerses.map(v => (
                                     <div key={v.numberInSurah} className="flex gap-4 p-4 rounded-2xl bg-white/5 border border-white/5 hover:border-amber-500/20 transition-colors">
                                         <span className="shrink-0 w-8 h-8 rounded-full bg-amber-500/10 text-amber-500 flex items-center justify-center text-xs font-black border border-amber-500/20">

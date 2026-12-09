@@ -35,7 +35,7 @@ const RECITERS = [
     name: 'Al-Minshawi',
     arabicName: 'المنشاوي',
     avatar: 'من',
-    gradient: 'from-amber-500 to-orange-500',
+    tone: 'bg-amber-600',
   },
   {
     id: 'husary',
@@ -43,7 +43,7 @@ const RECITERS = [
     name: 'Al-Hosary',
     arabicName: 'الحصري',
     avatar: 'حص',
-    gradient: 'from-emerald-500 to-teal-500',
+    tone: 'bg-[color:var(--theme-accent)]',
   },
   {
     id: 'alafasy',
@@ -51,7 +51,7 @@ const RECITERS = [
     name: 'Al-Afasy',
     arabicName: 'العفاسي',
     avatar: 'عف',
-    gradient: 'from-sky-500 to-indigo-500',
+    tone: 'bg-sky-700',
   },
 ];
 
@@ -89,17 +89,17 @@ const ReciterPicker = ({ isArabic, isOpen, onSelect, selectedReciter, setIsOpen 
     <button
       type="button"
       onClick={() => setIsOpen((current) => !current)}
-      className="glass-card flex w-full items-center justify-between rounded-[1.75rem] px-4 py-4 text-left"
+      className="surface-input flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-start"
     >
-      <span className="flex min-w-0 items-center gap-4">
-        <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${selectedReciter.gradient} text-sm font-black text-white shadow-lg`}>
+      <span className="flex min-w-0 items-center gap-2.5">
+        <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-bold text-white ${selectedReciter.tone}`}>
           {selectedReciter.avatar}
         </span>
         <span className="min-w-0">
-          <span className="block text-[10px] font-black uppercase tracking-[0.24em] text-[color:var(--theme-text-muted)]">
+          <span className="block text-2xs text-[color:var(--theme-text-muted)]">
             {isArabic ? 'القارئ' : 'Reciter'}
           </span>
-          <span className="block truncate text-base font-black text-foreground">
+          <span className="block truncate text-sm font-semibold text-foreground">
             {isArabic ? selectedReciter.arabicName : selectedReciter.name}
           </span>
         </span>
@@ -122,7 +122,7 @@ const ReciterPicker = ({ isArabic, isOpen, onSelect, selectedReciter, setIsOpen 
             initial={{ opacity: 0, y: 10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
-            className="glass-card-strong absolute inset-x-0 top-[calc(100%+0.75rem)] z-[100] overflow-hidden rounded-[1.75rem] p-2"
+            className="glass-card-strong absolute inset-x-0 top-[calc(100%+0.75rem)] z-[100] overflow-hidden rounded-xl p-2"
           >
             {RECITERS.map((reciter) => {
               const active = reciter.id === selectedReciter.id;
@@ -135,17 +135,17 @@ const ReciterPicker = ({ isArabic, isOpen, onSelect, selectedReciter, setIsOpen 
                     onSelect(reciter);
                     setIsOpen(false);
                   }}
-                  className={`flex w-full items-center gap-4 rounded-2xl px-3 py-3 text-left transition-all ${
+                  className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2.5 text-start transition-colors ${
                     active
                       ? 'bg-emerald-500/12 text-foreground'
                       : 'text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)] hover:text-foreground'
                   }`}
                 >
-                  <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${reciter.gradient} text-sm font-black text-white`}>
+                  <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-xs font-bold text-white ${reciter.tone}`}>
                     {reciter.avatar}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-black">{isArabic ? reciter.arabicName : reciter.name}</span>
+                    <span className="block truncate text-sm font-semibold">{isArabic ? reciter.arabicName : reciter.name}</span>
                     <span className="block truncate text-xs text-[color:var(--theme-text-muted)]">{reciter.identifier}</span>
                   </span>
                   {active && <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-500" />}
@@ -177,7 +177,7 @@ const DesktopPlayer = ({
   selectedSurahMeta,
 }) => (
   <div className={`pointer-events-none fixed bottom-5 z-[9999] hidden md:block ${isRtl ? 'left-6 right-24 lg:right-72' : 'left-24 right-6 lg:left-72'}`}>
-    <div className="glass-card-strong border-emerald-500/10 pointer-events-auto flex items-center gap-5 rounded-[1.9rem] px-5 py-4">
+    <div className="glass-card-strong border-emerald-500/10 pointer-events-auto flex items-center gap-5 rounded-xl px-5 py-4">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span className="eyebrow">{isArabic ? 'محطة الاستماع' : 'Listening Station'}</span>
@@ -188,7 +188,7 @@ const DesktopPlayer = ({
           )}
         </div>
         <div className="mt-2 flex items-center gap-3">
-          <span className={`flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${selectedReciter.gradient} text-sm font-black text-white`}>
+          <span className={`flex h-10 w-10 items-center justify-center rounded-lg text-xs font-bold text-white ${selectedReciter.tone}`}>
             {selectedReciter.avatar}
           </span>
           <div className="min-w-0">
@@ -265,16 +265,21 @@ const MobilePlayerSheet = ({
   selectedReciter,
   selectedSurahMeta,
 }) => (
-  <div className="fixed inset-x-0 bottom-0 z-[9999] md:hidden">
+  <div className="fixed inset-x-0 z-[calc(var(--z-tabbar)+1)] md:hidden" style={{ bottom: 'calc(var(--tabbar-height) + env(safe-area-inset-bottom))' }}>
     <motion.div
       animate={{ y: 0 }}
       transition={{ type: 'spring', stiffness: 280, damping: 28 }}
-      className="glass-card-strong rounded-t-[2rem] border-zinc-700 bg-zinc-900/95 shadow-[0_-8px_40px_rgba(0,0,0,0.5)] border-b-0 px-4 pb-[calc(env(safe-area-inset-bottom)+1.25rem)] pt-3"
+      className="rounded-t-xl border-x border-t border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] px-3 pb-2.5 pt-1.5"
     >
-      <button type="button" onClick={onToggleExpanded} className="mx-auto mb-3 block h-1.5 w-14 rounded-full bg-white/20" />
+      <button
+        type="button"
+        onClick={onToggleExpanded}
+        aria-label={isArabic ? 'توسيع المشغل' : 'Expand player'}
+        className="mx-auto mb-1 block h-1 w-10 rounded-full bg-[color:var(--theme-border-strong)]"
+      />
 
       <div className="flex items-center gap-3">
-        <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${selectedReciter.gradient} text-sm font-black text-white`}>
+        <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-xs font-bold text-white ${selectedReciter.tone}`}>
           {selectedReciter.avatar}
         </span>
         <div className="min-w-0 flex-1">
@@ -303,7 +308,7 @@ const MobilePlayerSheet = ({
             exit={{ opacity: 0, y: 8 }}
             className="mt-4 space-y-4"
           >
-            <div className="surface-inset rounded-[1.6rem] p-4">
+            <div className="surface-inset rounded-xl p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="text-[10px] font-black uppercase tracking-[0.24em] text-[color:var(--theme-text-muted)]">
@@ -749,7 +754,7 @@ const ListeningStation = (props) => {
   }, []);
 
   return (
-    <div className="space-y-6 pb-52 md:pb-44">
+    <div className="space-y-4">
       <audio ref={audioRef} preload="metadata" />
 
       <LinkingModal 
@@ -758,29 +763,26 @@ const ListeningStation = (props) => {
         nextSurah={nextSurah}
       />
 
-      <section className="glass-card overflow-hidden rounded-[2rem] p-5 sm:p-6 lg:p-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl space-y-3">
-            <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.24em] text-emerald-500">
-              <Headphones className="h-4 w-4" />
-              {headerCopy.title}
-            </div>
-            <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
+      <section className="glass-card p-4">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
+            <h1 className="flex items-center gap-2 text-xl font-bold text-foreground">
+              <Headphones className="h-[1.15rem] w-[1.15rem] text-[color:var(--theme-accent)]" />
               {headerCopy.title}
             </h1>
-            <p className="max-w-2xl text-sm leading-7 text-[color:var(--theme-text-soft)] sm:text-base">
+            <p className="mt-1 text-sm text-[color:var(--theme-text-muted)]">
               {headerCopy.subtitle}
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {isTargetSurah && (
-              <span className="rounded-full border border-emerald-500/15 bg-emerald-500/10 px-4 py-2 text-xs font-black text-emerald-500">
+              <span className="rounded-full border border-[color:var(--theme-border)] px-2.5 py-1 text-2xs font-semibold text-[color:var(--theme-accent)]">
                 {headerCopy.targetTag}
               </span>
             )}
             {isMarkedListened && (
-              <span className="rounded-full border border-emerald-500/20 bg-emerald-500/12 px-4 py-2 text-xs font-black text-emerald-500">
+              <span className="rounded-full border border-[color:var(--theme-border)] px-2.5 py-1 text-2xs font-semibold text-[color:var(--theme-text-muted)]">
                 {headerCopy.listenedTag}
               </span>
             )}
@@ -789,16 +791,13 @@ const ListeningStation = (props) => {
       </section>
 
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[340px,minmax(0,1fr)]">
-        <div className="space-y-6 relative z-20">
-          <div className="glass-card rounded-[2rem] p-5 sm:p-6">
-            <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-500/10 text-emerald-500">
-                <Disc3 className="h-5 w-5" />
+        <div className="space-y-4 relative z-20">
+          <div className="glass-card rounded-2xl p-5 sm:p-6">
+            <div className="mb-3 flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--theme-accent-soft)] text-[color:var(--theme-accent)]">
+                <Disc3 className="h-4 w-4" />
               </span>
-              <div>
-                <p className="eyebrow">{headerCopy.selectReciter}</p>
-                <h2 className="text-xl font-black text-foreground">{isArabic ? 'اختيار القارئ' : 'Reciter Selection'}</h2>
-              </div>
+              <h2 className="text-base font-bold text-foreground">{isArabic ? 'اختيار القارئ' : 'Reciter'}</h2>
             </div>
 
             <ReciterPicker
@@ -818,32 +817,32 @@ const ListeningStation = (props) => {
                     key={reciter.id}
                     type="button"
                     onClick={() => setSelectedReciterId(reciter.id)}
-                    className={`rounded-2xl px-2 py-3 text-center transition-all ${active ? 'bg-emerald-500/12 text-foreground' : 'surface-input text-[color:var(--theme-text-muted)]'}`}
+                    className={`rounded-lg border px-1.5 py-2 text-center transition-colors ${active ? 'border-[color:var(--theme-accent)] bg-[color:var(--theme-accent-soft)] text-foreground' : 'border-[color:var(--theme-border)] text-[color:var(--theme-text-muted)]'}`}
                   >
-                    <span className={`mx-auto flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br ${reciter.gradient} text-sm font-black text-white`}>
+                    <span className={`mx-auto flex h-7 w-7 items-center justify-center rounded-md text-xs font-bold text-white ${reciter.tone}`}>
                       {reciter.avatar}
                     </span>
-                    <span className="mt-2 block text-[11px] font-black">{isArabic ? reciter.arabicName : reciter.name}</span>
+                    <span className="mt-1.5 block truncate text-2xs font-semibold">{isArabic ? reciter.arabicName : reciter.name}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="glass-card rounded-[2rem] p-5 sm:p-6">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-500">
-                <Volume2 className="h-5 w-5" />
+          <div className="glass-card rounded-2xl p-5 sm:p-6">
+            <div className="mb-3 flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--theme-surface-muted)] text-[color:var(--theme-text-muted)]">
+                <Volume2 className="h-4 w-4" />
               </span>
-              <div>
+              <div className="min-w-0">
                 <p className="eyebrow">{headerCopy.nowListening}</p>
-                <h3 className="text-lg font-black text-foreground">
+                <h3 className="truncate text-base font-bold text-foreground">
                   {selectedSurahMeta ? (isArabic ? selectedSurahMeta.name : selectedSurahMeta.englishName) : headerCopy.chooseSurah}
                 </h3>
               </div>
             </div>
 
-            <div className="surface-inset rounded-[1.6rem] p-4">
+            <div className="surface-inset rounded-xl p-4">
               <div className="flex items-center justify-between gap-3">
                 <div className="min-w-0">
                   <p className="truncate text-sm font-black text-foreground">
@@ -864,32 +863,33 @@ const ListeningStation = (props) => {
             )}
           </div>
         </div>
-        <div className="space-y-6">
-          <div className="glass-card rounded-[2rem] p-5 sm:p-6">
-            <div className="mb-5 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div>
-                <p className="eyebrow">{headerCopy.chooseSurah}</p>
-                <h2 className="text-xl font-black text-foreground">{isArabic ? 'مكتبة السور' : 'Surah Library'}</h2>
-              </div>
+        <div className="space-y-4">
+          <div className="glass-card p-4">
+            <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="text-base font-bold text-foreground">{isArabic ? 'مكتبة السور' : 'Surah Library'}</h2>
 
-              <div className="relative w-full lg:max-w-sm">
+              <div className="relative w-full sm:max-w-xs">
                 <Search className={`pointer-events-none absolute top-1/2 h-4 w-4 -translate-y-1/2 text-[color:var(--theme-text-muted)] ${isRtl ? 'right-3' : 'left-3'}`} />
                 <input
                   type="text"
+                  aria-label={headerCopy.searchPlaceholder}
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder={headerCopy.searchPlaceholder}
-                  className={`surface-input h-11 w-full rounded-xl text-sm text-foreground outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10 ${isRtl ? 'pr-10 pl-3 text-right' : 'pl-10 pr-3 text-left'}`}
+                  className={`surface-input h-10 w-full rounded-lg text-sm text-foreground outline-none ${isRtl ? 'pr-9 pl-3 text-right' : 'pl-9 pr-3 text-left'}`}
                 />
               </div>
             </div>
 
             {isLoadingList ? (
-              <div className="flex min-h-[200px] items-center justify-center">
-                <Loader2 className="h-8 w-8 animate-spin text-emerald-500" />
+              <div className="flex min-h-[160px] items-center justify-center">
+                <Loader2 className="h-6 w-6 animate-spin text-[color:var(--theme-accent)]" />
               </div>
             ) : (
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              /* 114 rows: a scannable list, not 114 cards. Each row is one line of
+                 type plus a quiet ayah count, so the whole library fits a few
+                 screens instead of fifteen. */
+              <ul className="divide-y divide-[color:var(--theme-border)] overflow-hidden rounded-lg border border-[color:var(--theme-border)] sm:grid sm:grid-cols-2 sm:divide-y-0 sm:gap-px sm:bg-[color:var(--theme-border)]">
                 {filteredSurahs.map((surah) => {
                   const active = surah.number === selectedSurahNumber;
                   const isCurrentTarget = [surah.englishName, surah.name]
@@ -898,53 +898,49 @@ const ListeningStation = (props) => {
                   const listened = listenedToday.some((entry) => entry.surahNumber === surah.number);
 
                   return (
-                    <button
-                      key={surah.number}
-                      type="button"
-                      onClick={() => handleSelectSurah(surah.number)}
-                      className={`rounded-[1.6rem] border p-4 text-left transition-all ${
-                        active
-                          ? 'border-emerald-500/30 bg-emerald-500/10 shadow-[0_12px_30px_rgba(16,185,129,0.08)]'
-                          : 'surface-input hover:border-emerald-500/20'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="min-w-0">
-                          <p className="text-lg font-black text-foreground">{isArabic ? surah.name : surah.englishName}</p>
-                          <p className="mt-1 text-xs text-[color:var(--theme-text-muted)]">
-                            {surah.number}. {tr(surah.englishNameTranslation, '')}
-                          </p>
-                        </div>
-                        <span className="rounded-full bg-[color:var(--theme-surface-muted)] px-3 py-1 text-xs font-black text-foreground">
-                          {surah.numberOfAyahs}
+                    <li key={surah.number}>
+                      <button
+                        type="button"
+                        onClick={() => handleSelectSurah(surah.number)}
+                        aria-current={active ? 'true' : undefined}
+                        className={`flex w-full items-center gap-3 px-3 py-2.5 text-start transition-colors ${
+                          active
+                            ? 'bg-[color:var(--theme-accent-soft)]'
+                            : 'bg-[color:var(--theme-surface-raised)] hover:bg-[color:var(--theme-surface-muted)]'
+                        }`}
+                      >
+                        <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-2xs font-semibold tabular-nums ${
+                          active
+                            ? 'bg-[color:var(--theme-accent)] text-[color:var(--theme-background)]'
+                            : 'bg-[color:var(--theme-surface-muted)] text-[color:var(--theme-text-muted)]'
+                        }`}>
+                          {surah.number}
                         </span>
-                      </div>
-
-                      <div className="mt-4 flex flex-wrap items-center gap-2">
-                        {active && (
-                          <span className="rounded-full bg-emerald-500 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-white">
-                            {isArabic ? 'يتم التحميل' : 'Selected'}
+                        <span className="min-w-0 flex-1">
+                          <span className={`block truncate text-sm font-semibold ${active ? 'text-[color:var(--theme-accent)]' : 'text-foreground'}`}>
+                            {isArabic ? surah.name : surah.englishName}
                           </span>
-                        )}
-                        {isCurrentTarget && (
-                          <span className="rounded-full bg-emerald-500/12 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-emerald-500">
-                            {headerCopy.targetTag}
-                          </span>
-                        )}
-                        {listened && (
-                          <span className="rounded-full bg-sky-500/12 px-3 py-1 text-[10px] font-black uppercase tracking-[0.16em] text-sky-500">
-                            {isArabic ? 'مسموعة اليوم' : 'Listened today'}
-                          </span>
-                        )}
-                      </div>
-                    </button>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-1.5">
+                          {isCurrentTarget && (
+                            <span className="rounded-full bg-[color:var(--theme-accent-soft)] px-1.5 py-0.5 text-2xs font-semibold text-[color:var(--theme-accent)]">
+                              {headerCopy.targetTag}
+                            </span>
+                          )}
+                          {listened && (
+                            <CheckCircle2 className="h-3.5 w-3.5 text-sky-600" aria-label={isArabic ? 'مسموعة اليوم' : 'Listened today'} />
+                          )}
+                          <span className="text-2xs tabular-nums text-[color:var(--theme-text-muted)]">{surah.numberOfAyahs}</span>
+                        </span>
+                      </button>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             )}
           </div>
 
-          <div className="glass-card rounded-[2rem] p-5 sm:p-6">
+          <div className="glass-card rounded-2xl p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between gap-3">
               <div>
                 <p className="eyebrow">{headerCopy.nowListening}</p>
@@ -991,7 +987,7 @@ const ListeningStation = (props) => {
             )}
 
             {loadError ? (
-              <div className="rounded-[1.6rem] border border-rose-500/20 bg-rose-500/8 p-4 text-sm font-bold text-rose-400">
+              <div className="rounded-xl border border-rose-500/20 bg-rose-500/8 p-4 text-sm font-bold text-rose-400">
                 {loadError}
               </div>
             ) : isLoadingSurah ? (
@@ -1032,7 +1028,7 @@ const ListeningStation = (props) => {
                         ayahRefs.current[ayah.numberInSurah] = node;
                       }}
                       onClick={() => playSpecificAyah(index)}
-                      className={`w-full rounded-[1.6rem] border p-4 text-right transition-all ${
+                      className={`w-full rounded-xl border p-4 text-right transition-all ${
                         active
                           ? isDark
                             ? 'border-emerald-500/35 bg-emerald-500/10 shadow-[0_0_28px_rgba(16,185,129,0.14)]'
@@ -1079,12 +1075,12 @@ const ListeningStation = (props) => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
-            className="fixed right-6 z-[9998] flex flex-col items-center gap-2"
+            className="fixed right-6 z-[80] hidden flex-col items-center gap-2 md:flex"
             style={{ bottom: selectedSurahMeta ? "16.5rem" : "11rem" }}
           >
             <button
               onClick={scrollToTop}
-              className="sync-fab flex h-12 w-12 items-center justify-center rounded-full bg-zinc-900 border border-zinc-800 text-emerald-500 shadow-xl backdrop-blur-md transition-transform active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] text-[color:var(--theme-text-muted)] transition-transform active:scale-95"
             >
               <ArrowUp className="h-5 w-5" />
             </button>
@@ -1103,11 +1099,11 @@ const ListeningStation = (props) => {
                 bottom: selectedSurahMeta ? "11.5rem" : "6rem"
             }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
-            className="fixed right-6 z-[9998] flex flex-col items-center gap-2"
+            className="fixed right-6 z-[80] hidden flex-col items-center gap-2 md:flex"
           >
             <button
               onClick={() => setIsAutoScrollEnabled(true)}
-              className="sync-fab flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-xl shadow-emerald-500/30 transition-transform active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] text-[color:var(--theme-accent)] transition-transform active:scale-95"
             >
               <Crosshair className="h-6 w-6" />
             </button>
@@ -1126,12 +1122,12 @@ const ListeningStation = (props) => {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 20 }}
-            className="fixed right-6 z-[9998] flex flex-col items-center gap-2"
+            className="fixed right-6 z-[80] hidden flex-col items-center gap-2 md:flex"
             style={{ bottom: selectedSurahMeta ? "6.5rem" : "1rem" }}
           >
             <button
               onClick={scrollToBottom}
-              className="sync-fab flex h-12 w-12 items-center justify-center rounded-full bg-zinc-900 border border-zinc-800 text-emerald-500 shadow-xl backdrop-blur-md transition-transform active:scale-95"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] text-[color:var(--theme-text-muted)] transition-transform active:scale-95"
             >
               <ArrowDown className="h-5 w-5" />
             </button>

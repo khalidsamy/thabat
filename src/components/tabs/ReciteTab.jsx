@@ -78,7 +78,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
           <VoiceRecitation onComplete={handleVoiceComplete} />
         </div>
 
-        <div className="bg-card/40 rounded-[2rem] border border-white/5 p-8 shadow-2xl shadow-black/5 flex-1 max-w-2xl mx-auto w-full backdrop-blur-md">
+        <div className="bg-card/40 rounded-2xl border border-white/5 p-8 shadow-2xl shadow-black/5 flex-1 max-w-2xl mx-auto w-full backdrop-blur-md">
           <div className="flex items-center gap-3 mb-6">
             <div className="p-2.5 bg-emerald-500/10 rounded-xl text-emerald-400">
                <Mic className="h-6 w-6" />
@@ -89,7 +89,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
             </div>
           </div>
 
-          <form onSubmit={handleUpdateSubmit} className="space-y-6">
+          <form onSubmit={handleUpdateSubmit} className="space-y-4">
             <div className="bg-amber-900/20 border border-amber-700/50 p-5 rounded-2xl flex items-start gap-4 shadow-sm transition-all hover:shadow-md">
               <Lightbulb className="h-5 w-5 text-amber-400 shrink-0 mt-0.5" />
               <p className="text-sm font-medium text-amber-200 leading-relaxed">
@@ -122,7 +122,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
 
         <div className="max-w-2xl mx-auto w-full">
           <div 
-            className={`relative overflow-hidden group p-8 rounded-[2rem] border-2 transition-all duration-500 backdrop-blur-md ${
+            className={`relative overflow-hidden group p-8 rounded-2xl border-2 transition-all duration-500 backdrop-blur-md ${
               progress?.sunnahCompletedToday 
                 ? 'bg-emerald-500/10 border-emerald-500/20 shadow-[0_0_25px_rgba(16,185,129,0.1)]' 
                 : 'bg-slate-800/80 border-slate-700 shadow-lg shadow-black/5'

@@ -186,7 +186,7 @@ const MutashabihatReview = () => {
           slideOut ? 'opacity-0 scale-95 -translate-y-3' : 'opacity-100 scale-100 translate-y-0'
         }`}
       >
-        <div className="bg-slate-900 rounded-[2.5rem] shadow-2xl shadow-black/80 overflow-hidden border border-white/5 backdrop-blur-md">
+        <div className="bg-slate-900 rounded-2xl shadow-2xl shadow-black/80 overflow-hidden border border-white/5 backdrop-blur-md">
 
           {/* Card header */}
           <div className="bg-teal-700 px-6 py-4 flex items-center justify-between">

@@ -165,7 +165,7 @@ const Profile = () => {
             </button>
           </div>
 
-          <form onSubmit={handleProfileSave} className="px-8 py-10 space-y-6">
+          <form onSubmit={handleProfileSave} className="px-8 py-10 space-y-4">
             <Input
               label={tr('Full Name', 'الاسم الكامل')}
               id="name"
@@ -417,7 +417,7 @@ const Profile = () => {
             </div>
           </div>
 
-          <form onSubmit={handlePasswordChange} className="px-8 py-10 space-y-6">
+          <form onSubmit={handlePasswordChange} className="px-8 py-10 space-y-4">
             <Input
               label={tr('Current Password', 'كلمة المرور الحالية')}
               id="currentPassword"

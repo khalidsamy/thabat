@@ -14,7 +14,7 @@ const StatCard = ({ title, value, icon, subtitle, className = "", variant = "gri
       }}
       className={`relative group overflow-hidden transition-all duration-300 inner-glow premium-shadow ${
         isList
-          ? 'bg-slate-900/60 rounded-[1.5rem] p-4 flex items-center gap-4 border border-white/5'
+          ? 'bg-slate-900/60 rounded-xl p-4 flex items-center gap-4 border border-white/5'
           : 'bg-card/40 rounded-3xl p-6 flex flex-col justify-between border border-white/5'
       } ${className}`}
     >

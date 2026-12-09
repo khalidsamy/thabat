@@ -100,12 +100,12 @@ const SetupWizard = ({ user, onComplete }) => {
 
   // --- RENDER HELPERS ---
   const renderProgress = () => (
-    <div className="flex gap-2 mb-10" dir="rtl">
+    <div className="mb-5 flex gap-1.5" dir="rtl">
       {[...Array(totalSteps)].map((_, i) => (
         <div 
           key={i} 
-          className={`h-1.5 flex-1 rounded-full transition-all duration-500 ${
-            i + 1 <= step ? 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]' : 'bg-white/10'
+          className={`h-1 flex-1 rounded-full transition-colors ${
+            i + 1 <= step ? 'bg-[color:var(--theme-accent)]' : 'bg-[color:var(--theme-surface-muted)]'
           }`} 
         />
       ))}
@@ -113,16 +113,15 @@ const SetupWizard = ({ user, onComplete }) => {
   );
 
   return (
-    <div className="min-h-[80vh] flex items-center justify-center p-4 pb-28">
+    <div className="flex min-h-[70vh] items-center justify-center pb-6">
       <motion.div 
         layout
-        className="glass-card w-full max-w-xl rounded-[2.5rem] p-6 sm:p-12 relative overflow-hidden"
+        className="glass-card relative w-full max-w-xl overflow-hidden p-4 sm:p-6"
       >
-        <div className="absolute top-0 left-0 w-64 h-64 bg-emerald-500/5 blur-[100px] rounded-full -ml-32 -mt-32" />
         
         {welcomeName && (
-          <div className="relative mb-6 rounded-3xl border border-emerald-500/20 bg-emerald-500/10 p-5 text-center">
-            <p className="text-lg font-black text-foreground">
+          <div className="relative mb-4 rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] p-3 text-center">
+            <p className="text-lg font-bold text-foreground">
               {isAr ? `أهلاً بك يا ${welcomeName} 👋` : `Welcome, ${welcomeName} 👋`}
             </p>
             <p className="mt-1 text-xs font-bold text-[var(--theme-text-muted)]">
@@ -141,13 +140,13 @@ const SetupWizard = ({ user, onComplete }) => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
-              className="space-y-8"
+              className="space-y-5"
             >
               <div className="space-y-3">
-                <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
-                  <Compass className="h-8 w-8 text-emerald-500" />
+                <div className="w-10 h-10 bg-[color:var(--theme-accent-soft)] rounded-lg flex items-center justify-center border border-emerald-500/20">
+                  <Compass className="h-5 w-5 text-[color:var(--theme-accent)]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">{tr('How much have you memorized so far?', 'ما هو مقدار حفظك الحالي؟')}</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-foreground leading-tight">{tr('How much have you memorized so far?', 'ما هو مقدار حفظك الحالي؟')}</h2>
                 <p className="text-sm text-[var(--theme-text-muted)] font-medium">{tr('Tell us how far you have come in memorizing the Quran so we can build your plan.', 'أخبرنا بمدى إنجازك في حفظ القرآن الكريم حتى نتمكن من بناء خطتك.')}</p>
               </div>
 
@@ -161,14 +160,14 @@ const SetupWizard = ({ user, onComplete }) => {
                   <button
                     key={opt.val}
                     onClick={() => setJuzCount(opt.val)}
-                    className={`text-start p-6 rounded-3xl border-2 transition-all active:scale-[0.98] ${
+                    className={`text-start p-3.5 rounded-xl border transition-all active:scale-[0.98] ${
                       formData?.hifzStatus?.juzCount === opt.val 
                         ? 'border-emerald-500 bg-emerald-500/10 shadow-xl shadow-emerald-500/10' 
-                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-[color:var(--theme-surface-muted)]'
                     }`}
                   >
-                    <p className="font-black text-foreground">{isAr ? opt.label : opt.labelEn}</p>
-                    <p dir={isAr ? 'rtl' : 'ltr'} className="text-xs text-slate-500 mt-1 font-bold">{isAr ? opt.desc : opt.descEn}</p>
+                    <p className="font-bold text-foreground">{isAr ? opt.label : opt.labelEn}</p>
+                    <p dir={isAr ? 'rtl' : 'ltr'} className="text-xs text-[color:var(--theme-text-muted)] mt-1 font-bold">{isAr ? opt.desc : opt.descEn}</p>
                   </button>
                 ))}
               </div>
@@ -182,13 +181,13 @@ const SetupWizard = ({ user, onComplete }) => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
-              className="space-y-8"
+              className="space-y-5"
             >
               <div className="space-y-3">
-                <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
-                  <ListRestart className="h-8 w-8 text-emerald-500" />
+                <div className="w-10 h-10 bg-[color:var(--theme-accent-soft)] rounded-lg flex items-center justify-center border border-emerald-500/20">
+                  <ListRestart className="h-5 w-5 text-[color:var(--theme-accent)]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">{tr('Which way do you memorize?', 'ما هو مسار حفظك المفضل؟')}</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-foreground leading-tight">{tr('Which way do you memorize?', 'ما هو مسار حفظك المفضل؟')}</h2>
                 <p className="text-sm text-[var(--theme-text-muted)] font-medium">{tr('Choose the direction you follow for your new memorization.', 'حدد الاتجاه الذي تتبعه في حفظك الجديد.')}</p>
               </div>
 
@@ -200,18 +199,18 @@ const SetupWizard = ({ user, onComplete }) => {
                   <button
                     key={id}
                     onClick={() => setHifzDirection(id)}
-                    className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-start ${
+                    className={`w-full flex items-center gap-6 p-3.5 rounded-xl border transition-all text-start ${
                       formData?.hifzDirection === id 
                         ? 'border-emerald-500 bg-emerald-500/10' 
-                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-[color:var(--theme-surface-muted)]'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-[var(--theme-surface-muted)] rounded-2xl flex items-center justify-center">
-                      <Icon className={`h-6 w-6 ${formData?.hifzDirection === id ? 'text-emerald-500' : 'text-slate-500'}`} />
+                    <div className="w-9 h-9 bg-[var(--theme-surface-muted)] rounded-lg flex items-center justify-center">
+                      <Icon className={`h-6 w-6 ${formData?.hifzDirection === id ? 'text-emerald-500' : 'text-[color:var(--theme-text-muted)]'}`} />
                     </div>
                     <div>
-                      <p className="font-black text-foreground">{isAr ? label : labelEn}</p>
-                      <p className="text-sm text-slate-500 font-medium">{isAr ? desc : descEn}</p>
+                      <p className="font-bold text-foreground">{isAr ? label : labelEn}</p>
+                      <p className="text-sm text-[color:var(--theme-text-muted)] font-medium">{isAr ? desc : descEn}</p>
                     </div>
                   </button>
                 ))}
@@ -226,13 +225,13 @@ const SetupWizard = ({ user, onComplete }) => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
-              className="space-y-8"
+              className="space-y-5"
             >
               <div className="space-y-3">
-                <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
-                  <Target className="h-8 w-8 text-emerald-500" />
+                <div className="w-10 h-10 bg-[color:var(--theme-accent-soft)] rounded-lg flex items-center justify-center border border-emerald-500/20">
+                  <Target className="h-5 w-5 text-[color:var(--theme-accent)]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">{tr('What is your main goal?', 'ما هو هدفك الأساسي؟')}</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-foreground leading-tight">{tr('What is your main goal?', 'ما هو هدفك الأساسي؟')}</h2>
                 <p className="text-sm text-[var(--theme-text-muted)] font-medium">{tr('Pick the main focus of your schedule at this stage.', 'اختر التركيز الرئيسي لجدولك في هذه المرحلة.')}</p>
               </div>
 
@@ -244,18 +243,18 @@ const SetupWizard = ({ user, onComplete }) => {
                   <button
                     key={id}
                     onClick={() => setCurrentGoal(id)}
-                    className={`w-full flex items-center gap-6 p-6 rounded-3xl border-2 transition-all text-start ${
+                    className={`w-full flex items-center gap-6 p-3.5 rounded-xl border transition-all text-start ${
                       formData?.currentGoal === id 
                         ? 'border-emerald-500 bg-emerald-500/10' 
-                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-white/10'
+                        : 'border-[var(--theme-border)] bg-[var(--theme-surface-muted)] hover:bg-[color:var(--theme-surface-muted)]'
                     }`}
                   >
-                    <div className="w-12 h-12 bg-[var(--theme-surface-muted)] rounded-2xl flex items-center justify-center">
-                      <Icon className={`h-6 w-6 ${formData?.currentGoal === id ? 'text-emerald-500' : 'text-slate-500'}`} />
+                    <div className="w-9 h-9 bg-[var(--theme-surface-muted)] rounded-lg flex items-center justify-center">
+                      <Icon className={`h-6 w-6 ${formData?.currentGoal === id ? 'text-emerald-500' : 'text-[color:var(--theme-text-muted)]'}`} />
                     </div>
                     <div>
-                      <p className="font-black text-foreground">{isAr ? label : labelEn}</p>
-                      <p className="text-sm text-slate-500 font-medium">{isAr ? desc : descEn}</p>
+                      <p className="font-bold text-foreground">{isAr ? label : labelEn}</p>
+                      <p className="text-sm text-[color:var(--theme-text-muted)] font-medium">{isAr ? desc : descEn}</p>
                     </div>
                   </button>
                 ))}
@@ -270,23 +269,23 @@ const SetupWizard = ({ user, onComplete }) => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
-              className="space-y-8"
+              className="space-y-5"
             >
               <div className="space-y-3">
-                <div className="w-16 h-16 bg-emerald-500/10 rounded-3xl flex items-center justify-center border border-emerald-500/20">
-                  <Flame className="h-8 w-8 text-emerald-500" />
+                <div className="w-10 h-10 bg-[color:var(--theme-accent-soft)] rounded-lg flex items-center justify-center border border-emerald-500/20">
+                  <Flame className="h-5 w-5 text-[color:var(--theme-accent)]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-foreground leading-tight">{tr('Set your daily pace', 'حدد وتيرة إنجازك')}</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-foreground leading-tight">{tr('Set your daily pace', 'حدد وتيرة إنجازك')}</h2>
                 <p className="text-sm text-[var(--theme-text-muted)] font-medium">{tr('How much can you commit to each day of review?', 'ما هو مقدار الورد الذي يمكنك الالتزام به يومياً في (المراجعة)؟')}</p>
               </div>
 
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-500 mb-4 px-1">{tr('Revision intensity (daily portion)', 'شدة المراجعة (الورد اليومي)')}</p>
+                  <p className="text-[10px] font-semibold text-[color:var(--theme-text-muted)] mb-4 px-1">{tr('Revision intensity (daily portion)', 'شدة المراجعة (الورد اليومي)')}</p>
                   <select 
                     value={formData?.revisionIntensity || 'HIZB'}
                     onChange={(e) => setFormData(d => ({ ...d, revisionIntensity: e.target.value }))}
-                    className="w-full bg-[var(--theme-surface-muted)] border-2 border-[var(--theme-border)] rounded-2xl p-5 text-foreground font-bold outline-none focus:border-emerald-500 transition-all cursor-pointer appearance-none"
+                    className="w-full bg-[var(--theme-surface-muted)] border-2 border-[var(--theme-border)] rounded-xl p-3 text-foreground font-semibold outline-none focus:border-emerald-500 transition-all cursor-pointer appearance-none"
                   >
                     <option value="HIZB" className="bg-slate-900">{tr('1 hizb a day (balanced)', '1 حزب / يوم (متوازن)')}</option>
                     <option value="1_JUZ" className="bg-slate-900">{tr('1 juz a day (strong)', '1 جزء / يوم (قوي)')}</option>
@@ -306,32 +305,32 @@ const SetupWizard = ({ user, onComplete }) => {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: 20 }}
-              className="space-y-8 text-center"
+              className="space-y-5 text-center"
             >
               <div className="space-y-3">
-                <div className="w-20 h-20 bg-emerald-500/10 rounded-full flex items-center justify-center mx-auto mb-6 border border-emerald-500/20">
-                  <Trophy className="h-10 w-10 text-emerald-500" />
+                <div className="w-12 h-12 bg-[color:var(--theme-accent-soft)] rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Trophy className="h-6 w-6 text-[color:var(--theme-accent)]" />
                 </div>
-                <h2 className="text-2xl sm:text-3xl font-black text-foreground">{tr('Consistency is the secret of success', 'الاستمرارية سر النجاح')}</h2>
+                <h2 className="text-lg sm:text-xl font-bold text-foreground">{tr('Consistency is the secret of success', 'الاستمرارية سر النجاح')}</h2>
                 <p className="text-sm text-[var(--theme-text-muted)] leading-relaxed font-medium">
                   {tr('"The deeds most beloved to Allah are those done consistently, even if they are small."', '"أحب الأعمال إلى الله أدومها وإن قل."')}
                 </p>
               </div>
 
-              <div className="surface-inset p-8 rounded-[2rem] text-start border border-[var(--theme-border)] bg-white/[0.02]">
-                <p className="text-[10px] font-black uppercase tracking-widest text-emerald-500/80 mb-6">{tr('Summary of your starting plan', 'ملخص خطتك الأولية')}</p>
+              <div className="surface-inset p-4 rounded-xl text-start border border-[var(--theme-border)] bg-white/[0.02]">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-emerald-500/80 mb-6">{tr('Summary of your starting plan', 'ملخص خطتك الأولية')}</p>
                 <div className="space-y-4">
                   <div className="flex items-center gap-4">
                     <Check className="h-5 w-5 text-emerald-500" />
-                    <span className="text-foreground font-bold">{isAr ? `المحفوظ الحالي: ${formData?.hifzStatus?.juzCount || 0} جزء.` : `Current memorization: ${formData?.hifzStatus?.juzCount || 0} juz.`}</span>
+                    <span className="text-foreground font-semibold">{isAr ? `المحفوظ الحالي: ${formData?.hifzStatus?.juzCount || 0} جزء.` : `Current memorization: ${formData?.hifzStatus?.juzCount || 0} juz.`}</span>
                   </div>
                   <div className="flex items-center gap-4">
                     <Check className="h-5 w-5 text-emerald-500" />
-                    <span className="text-foreground font-bold">{isAr ? `المسار: ${formData?.hifzDirection === 'START_FROM_BEGINNING' ? 'من البداية' : 'من جزء عم'}.` : `Path: ${formData?.hifzDirection === 'START_FROM_BEGINNING' ? 'From the beginning' : 'From Juz Amma'}.`}</span>
+                    <span className="text-foreground font-semibold">{isAr ? `المسار: ${formData?.hifzDirection === 'START_FROM_BEGINNING' ? 'من البداية' : 'من جزء عم'}.` : `Path: ${formData?.hifzDirection === 'START_FROM_BEGINNING' ? 'From the beginning' : 'From Juz Amma'}.`}</span>
                   </div>
                   <div className="flex items-center gap-4">
                     <Check className="h-5 w-5 text-emerald-500" />
-                    <span className="text-foreground font-bold">{isAr ? `التركيز: ${formData?.currentGoal === 'MEMORIZING_NEW' ? 'حفظ جديد' : 'تثبيت المراجعة'}.` : `Focus: ${formData?.currentGoal === 'MEMORIZING_NEW' ? 'New memorization' : 'Firm up revision'}.`}</span>
+                    <span className="text-foreground font-semibold">{isAr ? `التركيز: ${formData?.currentGoal === 'MEMORIZING_NEW' ? 'حفظ جديد' : 'تثبيت المراجعة'}.` : `Focus: ${formData?.currentGoal === 'MEMORIZING_NEW' ? 'New memorization' : 'Firm up revision'}.`}</span>
                   </div>
                 </div>
               </div>
@@ -340,11 +339,11 @@ const SetupWizard = ({ user, onComplete }) => {
         </AnimatePresence>
 
         {/* Footer Navigation */}
-        <div className="mt-12 flex gap-4">
+        <div className="mt-6 flex gap-3">
           <button
             onClick={handleNext}
             disabled={isSubmitting || !isStepValid()}
-            className={`flex-[2] py-5 rounded-2xl bg-emerald-500 text-foreground font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-3 ${isSubmitting || !isStepValid() ? 'opacity-40 grayscale-[0.5] pointer-events-none' : 'hover:bg-emerald-600'}`}
+            className={`flex-[2] py-3 rounded-xl bg-emerald-500 text-foreground font-semibold  active:scale-95 transition-all flex items-center justify-center gap-3 ${isSubmitting || !isStepValid() ? 'opacity-40 grayscale-[0.5] pointer-events-none' : 'hover:bg-emerald-600'}`}
           >
             {isSubmitting ? (
               <span className="h-5 w-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -359,7 +358,7 @@ const SetupWizard = ({ user, onComplete }) => {
           {step > 1 && (
             <button
               onClick={handleBack}
-              className="flex-1 py-5 rounded-2xl bg-[var(--theme-surface-muted)] text-[var(--theme-text-muted)] font-black uppercase tracking-[0.2em] hover:bg-white/10 transition-all"
+              className="flex-1 py-3 rounded-xl bg-[var(--theme-surface-muted)] text-[var(--theme-text-muted)] font-semibold hover:bg-[color:var(--theme-surface-muted)] transition-all"
             >
               {tr('Back', 'رجوع')}
             </button>
