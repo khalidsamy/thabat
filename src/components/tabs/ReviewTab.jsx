@@ -9,7 +9,8 @@ import { useTr } from '../../i18n/tr';
 
 const ReviewTab = ({ progress, itemVariants }) => {
   const tr = useTr();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isArabicUi = i18n.language === 'ar';
   const [isMindMapOpen, setIsMindMapOpen] = useState(false);
 
   const reviewTools = [
@@ -48,11 +49,11 @@ const ReviewTab = ({ progress, itemVariants }) => {
                 <div>
                   <h4 className="font-bold text-sm text-foreground">{t(`tasks.${task.id}`)}</h4>
                   <span className="text-[10px] font-black text-amber-400 uppercase tracking-widest leading-none block mt-1">
-                    {task.pages} {t('dashboard.pages')}
+                    {t('dashboard.pages', { count: task.pages })}
                   </span>
                 </div>
               </div>
-              <p dir="ltr" className="text-xs text-slate-500 leading-relaxed font-medium opacity-70">{task.desc}</p>
+              <p dir={isArabicUi ? 'rtl' : 'ltr'} className="text-xs text-slate-500 leading-relaxed font-medium opacity-70">{isArabicUi ? (task.descAr || task.desc) : task.desc}</p>
             </div>
           ))}
         </div>

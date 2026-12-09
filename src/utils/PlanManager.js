@@ -22,12 +22,14 @@ export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
   const newStart = currentPage + 1;
   const newEnd = currentPage + THABAT_PLAN.DAILY_PORTION;
   const newRange = newEnd > newStart ? `Page ${newStart} to ${newEnd}` : `Page ${newStart}`;
+  const newRangeAr = newEnd > newStart ? `من صفحة ${newStart} إلى ${newEnd}` : `صفحة ${newStart}`;
 
   if (isWeekend) {
     return [{
       id: 'weekly_review',
       title: 'مراجعة الأسبوع (Weekly Cumulative)',
       desc: 'Review everything you memorized this week to ensure it is rock-solid.',
+      descAr: 'راجع كل ما حفظته هذا الأسبوع ليثبت في صدرك.',
       pages: THABAT_PLAN.DAILY_PORTION * 5,
       icon: 'Calendar',
     }];
@@ -39,6 +41,7 @@ export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
       title: 'الحفظ الجديد (New Hifz)',
       pages: THABAT_PLAN.DAILY_PORTION,
       desc: newRange,
+      descAr: newRangeAr,
       icon: 'BookOpen',
     },
     {
@@ -48,6 +51,9 @@ export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
       desc: intensivePages > 0
         ? `Stabilizing the last ${intensivePages} ${intensivePages === 1 ? 'page' : 'pages'} mastered.`
         : 'Stabilizing the pages you have mastered.',
+      descAr: intensivePages > 0
+        ? `تثبيت آخر ${intensivePages} صفحة من محفوظك.`
+        : 'تثبيت الصفحات التي أتقنتها.',
       icon: 'Flame',
     },
     {
@@ -55,6 +61,7 @@ export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
       title: 'المراجعة البعيدة (Distant)',
       pages: THABAT_PLAN.DISTANT_REVIEW_FRACTION,
       desc: '1/8 Juz of older memorization.',
+      descAr: 'ثُمن جزء من محفوظك القديم.',
       icon: 'Calendar',
     }
   ];

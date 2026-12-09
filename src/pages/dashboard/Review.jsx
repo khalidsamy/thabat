@@ -10,7 +10,8 @@ import { useTr } from '../../i18n/tr';
 
 const Review = (props) => {
   const tr = useTr();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const isArabicUi = i18n.language === 'ar';
   const context = useOutletContext() || {};
   const { progress, itemVariants } = {
     progress: {}, 
@@ -59,11 +60,11 @@ const Review = (props) => {
                 <div>
                   <h4 className="font-black text-base text-foreground uppercase tracking-tight">{t(`tasks.${task.id}`)}</h4>
                   <span className="text-[10px] font-black text-amber-400 uppercase tracking-[0.3em] leading-none block mt-1.5">
-                    {task.pages} {t('dashboard.pages')}
+                    {t('dashboard.pages', { count: task.pages })}
                   </span>
                 </div>
               </div>
-              <p dir="ltr" className="relative text-sm text-slate-500 leading-relaxed font-bold opacity-80">{task.desc}</p>
+              <p dir={isArabicUi ? 'rtl' : 'ltr'} className="relative text-sm text-slate-500 leading-relaxed font-bold opacity-80">{isArabicUi ? (task.descAr || task.desc) : task.desc}</p>
             </div>
           ))}
         </div>
