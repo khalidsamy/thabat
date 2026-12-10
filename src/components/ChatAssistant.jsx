@@ -29,6 +29,14 @@ const ChatAssistant = () => {
     setMounted(true);
   }, []);
 
+  // The assistant is opened from the tab bar and from the dashboard card, so it
+  // listens for one event instead of every caller reaching into its state.
+  useEffect(() => {
+    const open = () => setIsOpen(true);
+    window.addEventListener('thabat:assistant-open', open);
+    return () => window.removeEventListener('thabat:assistant-open', open);
+  }, []);
+
   useEffect(() => {
     if (isOpen) {
       messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -161,7 +169,7 @@ const ChatAssistant = () => {
                   aria-label={tr('Ask the assistant', 'اسأل المساعد')}
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
-                  placeholder={tr('Ask your coach...', 'اسأل مدربك...')}
+                  placeholder={tr('Ask about your portion, an ayah or your plan...', 'اسأل عن وردك أو آية أو خطتك...')}
                   className="min-w-0 flex-1 bg-transparent py-3 text-sm text-foreground outline-none placeholder:text-[color:var(--theme-text-muted)]"
                 />
                 <button

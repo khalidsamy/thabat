@@ -162,7 +162,7 @@ const MobileTabBar = () => {
         aria-label={tr('Main navigation', 'التنقل الرئيسي')}
         className="fixed inset-x-0 bottom-0 z-[var(--z-tabbar)] border-t border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] pb-[env(safe-area-inset-bottom)] md:hidden"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {PRIMARY.map((item) => {
             const active = isPrimaryActive(item);
             return (
@@ -180,6 +180,15 @@ const MobileTabBar = () => {
               </NavLink>
             );
           })}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('thabat:assistant-open'))}
+            aria-label={tr('Assistant', 'المساعد')}
+            className="flex h-[var(--tabbar-height)] flex-col items-center justify-center gap-1 text-[0.6875rem] font-semibold text-[color:var(--theme-text-muted)]"
+          >
+            <Sparkles className="h-[1.35rem] w-[1.35rem]" strokeWidth={1.9} />
+            <span className="truncate px-0.5">{tr('Assistant', 'المساعد')}</span>
+          </button>
           <button
             type="button"
             onClick={() => setIsMoreOpen(true)}
