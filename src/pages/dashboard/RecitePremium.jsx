@@ -21,6 +21,7 @@ import VoiceChecker from '../../components/VoiceChecker';
 import { useTranslation } from 'react-i18next';
 import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
+import { recordConsolidationResult } from '../../services/consolidations';
 import { fetchAyah, fetchSurahList, isAbortedRequest } from '../../services/quranApi';
 import { useTr } from '../../i18n/tr';
 
@@ -188,9 +189,14 @@ const RecitePremium = (props) => {
     const surahName = surahData?.name || surahData?.englishName || '';
     
     try {
+      const consolidateId = new URLSearchParams(window.location.search).get('consolidate');
       await Promise.all([
         api.post('/progress/mastery', { score: masteryScore, surah: surahName }),
-        api.post('/progress/update', { pages: Math.max(1, Math.ceil(targetVerses.length / 2)) }),
+        // A ladder check is not a new page: it must not move the daily target.
+        consolidateId
+          ? Promise.resolve(null)
+          : api.post('/progress/update', { pages: Math.max(1, Math.ceil(targetVerses.length / 2)) }),
+        consolidateId ? recordConsolidationResult(consolidateId, masteryScore) : Promise.resolve(null),
       ]);
       setSessionDone(true);
       if (refreshData) refreshData();
