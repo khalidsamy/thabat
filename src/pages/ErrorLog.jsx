@@ -248,7 +248,7 @@ const ErrorLog = () => {
               ].map(({ name, label, labelAr, placeholder, placeholderAr, required }) => (
                 <div key={name}>
                   <label htmlFor={`error-${name}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-2 uppercase tracking-widest px-1">
-                    {isAr ? labelAr : label}{required && <span className="text-rose-500 ms-1">*</span>}
+                    {isAr ? labelAr : label}{required && <> <span className="text-rose-500">*</span></>}
                   </label>
                   <input id={`error-${name}`}
                     type="number"

@@ -115,7 +115,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
           <label htmlFor={`surah-number-${index}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-1.5 uppercase tracking-wider">
-            {tr('Surah #', 'السورة')} <span className="text-rose-500">*</span>
+            {tr('Surah #', 'السورة')}{' '}<span className="text-rose-500">*</span>
           </label>
           <input id={`surah-number-${index}`}
             type="number"
@@ -128,7 +128,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
         </div>
         <div>
           <label htmlFor={`ayah-number-${index}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-1.5 uppercase tracking-wider">
-            {tr('Ayah #', 'الآية')} <span className="text-rose-500">*</span>
+            {tr('Ayah #', 'الآية')}{' '}<span className="text-rose-500">*</span>
           </label>
           <input id={`ayah-number-${index}`}
             type="number"

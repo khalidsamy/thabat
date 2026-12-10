@@ -27,7 +27,7 @@ const IslamicPattern = () => (
 
 const QURAN_VERSE = {
   arabic: 'وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ',
-  reference: 'سورة القمر — ٥٤:١٧',
+  reference: 'سورة القمر — 54:17',
   english: '"And We have certainly made the Quran easy for remembrance, so is there any who will remember?"',
 };
 

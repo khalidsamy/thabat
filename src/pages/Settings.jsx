@@ -6,6 +6,7 @@ import api from '../services/api';
 import { useToast } from '../context/ToastContext';
 import { REVISION_PLANS } from '../utils/RevisionEngine';
 import { useTr } from '../i18n/tr';
+import { pagesLabel } from '../utils/arabicNumber';
 
 const OPTIONS = [
   {
@@ -155,7 +156,7 @@ const Settings = () => {
                       <p className="text-sm text-[color:var(--theme-text-muted)]">
                         {option.id === 'NONE' 
                           ? tr('Manual revision only. Gatekeeping disabled.', 'مراجعة يدوية فقط. البوابة معطّلة.')
-                          : tr(`Maintain consistency by reviewing ${option.pages} pages daily.`, `حافظ على الاستمرار بمراجعة ${option.pages} صفحة يوميًا.`)}
+                          : tr(`Maintain consistency by reviewing ${option.pages} pages daily.`, `حافظ على الاستمرار بمراجعة ${pagesLabel(option.pages)} يوميًا.`)}
                       </p>
                     </div>
                   </div>

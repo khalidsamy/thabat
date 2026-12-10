@@ -15,7 +15,7 @@ const ITEMS = [
   },
   {
     arabic: "﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾",
-    reference: "سورة القمر — الآية ١٧",
+    reference: "سورة القمر — الآية 17",
     english: "\"And We have certainly made the Quran easy for remembrance, so is there any who will remember?\"",
   },
   {
@@ -25,7 +25,7 @@ const ITEMS = [
   },
   {
     arabic: "﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾",
-    reference: "سورة الحجر — الآية ٩",
+    reference: "سورة الحجر — الآية 9",
     english: "\"Indeed, it is We who sent down the message [i.e., the Quran], and indeed, We will be its guardian.\"",
   },
 ];

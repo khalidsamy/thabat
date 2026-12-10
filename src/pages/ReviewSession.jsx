@@ -52,7 +52,7 @@ const NothingDueScreen = () => (
       </div>
       <h2 className="text-2xl font-black text-foreground mb-2">لا أخطاء مستحقة اليوم</h2>
       <p className="text-zinc-400 mb-6 text-sm">
-        عودوا غداً، أو سجّلوا أخطاءً جديدة من جلسة التلاوة.
+        عُد غدًا، أو سجّل أخطاءً جديدة من جلسة التلاوة.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link to="/dashboard/errors" className="px-6 py-3 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl font-bold shadow-md hover:bg-[color:var(--theme-accent-fill-hover)] transition-all">

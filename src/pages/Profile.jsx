@@ -436,7 +436,7 @@ const Profile = () => {
               name="newPassword"
               type="password"
               required
-              placeholder={tr('Min. 6 characters', '٦ أحرف على الأقل')}
+              placeholder={tr('Min. 6 characters', '6 أحرف على الأقل')}
               value={passwords.newPassword}
               onChange={handlePasswordInput}
               icon={<Lock className="h-5 w-5" />}

@@ -16,10 +16,10 @@ const BADGE_ICONS = {
 
 // Short labels so five badges fit across a 390px phone without truncation.
 const BADGE_LABELS = {
-  juz_30: ['Juz 30', 'الجزء ٣٠'],
+  juz_30: ['Juz 30', 'الجزء 30'],
   al_baqarah: ['Al-Baqarah', 'البقرة'],
-  juz_10: ['10 juz', '١٠ أجزاء'],
-  juz_20: ['20 juz', '٢٠ جزءًا'],
+  juz_10: ['10 juz', '10 أجزاء'],
+  juz_20: ['20 juz', '20 جزءًا'],
   full_quran: ['The crown', 'الختم'],
 };
 
