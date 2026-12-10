@@ -6,6 +6,7 @@
 import { REVISION_PLANS, planLabelOf } from './RevisionEngine';
 import { trNow } from '../i18n/tr';
 import { toLocalDayKey, dayKeyOfEntry } from './dateKey';
+import { pagesLabel } from './arabicNumber';
 
 export const detectMissedTasks = (progress) => {
   if (!progress || !progress.history) return false;
@@ -81,9 +82,9 @@ export const generateTodayMission = (user, progress) => {
     const currentPage = progress.currentPage || 1;
     
     mission.part2 = {
-      title: mission.isCatchUp ? trNow('Double Hifz (Catch-up)', 'حفظ مضاعف (تعويض)') : trNow('New Hifz (الورد الجديد)', 'الحفظ الجديد (الورد الجديد)'),
+      title: mission.isCatchUp ? trNow('Double Hifz (Catch-up)', 'حفظ مضاعف (تعويض)') : trNow('New Hifz', 'الحفظ الجديد (الورد الجديد)'),
       description: trNow(`Memorize ${dailyPages} page(s) starting from Page ${currentPage}`, `احفظ ${dailyPages} صفحة بدءًا من الصفحة ${currentPage}`),
-      tag: mission.isCatchUp ? trNow('Enhanced Goal', 'هدف مضاعف') : trNow(`${dailyPages} Page/Day`, `${dailyPages} صفحة يوميًا`),
+      tag: mission.isCatchUp ? trNow('Enhanced Goal', 'هدف مضاعف') : trNow(`${dailyPages} Page/Day`, `${pagesLabel(dailyPages)} يوميًا`),
       completed: progress.doneToday >= dailyPages,
       type: 'NEW',
       id: 'new-hifz-task'

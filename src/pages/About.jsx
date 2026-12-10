@@ -106,10 +106,10 @@ const About = () => {
 
         <h2 className="mt-10 text-lg font-black text-foreground">{tr('How a day works', 'يومك في ثبات')}</h2>
         <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[color:var(--theme-text-soft)]">
-          <li>{tr('1. Open the dashboard and read today\'s mission.', '١. افتح الرئيسية واقرأ مهمة اليوم.')}</li>
-          <li>{tr('2. Take the new pages, then the review it asks for.', '٢. خد الصفحات الجديدة، وبعدها المراجعة اللي بيطلبها.')}</li>
-          <li>{tr('3. Recite it out loud and check the result word by word.', '٣. سمّع بصوتك وشوف النتيجة كلمة بكلمة.')}</li>
-          <li>{tr('4. Log anything that confused you so it comes back in review.', '٤. سجّل أي حاجة لخبطتك عشان ترجع في المراجعة.')}</li>
+          <li>{tr('1. Open the dashboard and read today\'s mission.', '1. افتح الرئيسية واقرأ مهمة اليوم.')}</li>
+          <li>{tr('2. Take the new pages, then the review it asks for.', '2. خد الصفحات الجديدة، وبعدها المراجعة اللي بيطلبها.')}</li>
+          <li>{tr('3. Recite it out loud and check the result word by word.', '3. سمّع بصوتك وشوف النتيجة كلمة بكلمة.')}</li>
+          <li>{tr('4. Log anything that confused you so it comes back in review.', '4. سجّل أي حاجة لخبطتك عشان ترجع في المراجعة.')}</li>
         </ol>
 
         <p className="mt-10 text-xs leading-relaxed text-[color:var(--theme-text-muted)]">

@@ -43,7 +43,7 @@ const DailyMotivationCard = ({ dailyVerse, itemVariants }) => {
           </p>
           <div className="flex flex-col items-center sm:items-end gap-2">
             <p className="text-[11px] font-black uppercase tracking-[0.2em] text-emerald-500/80" dir="rtl">
-              — {dailyVerse?.reference || tr('Taha: 114', 'طه: ١١٤')}
+              — {dailyVerse?.reference || tr('Taha: 114', 'طه: 114')}
             </p>
             <p className="text-sm sm:text-base font-medium italic leading-relaxed max-w-xl text-center sm:text-right text-[color:var(--theme-text-soft)]">
               {dailyVerse?.english || fallbackEnglish}

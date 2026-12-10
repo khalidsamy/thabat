@@ -38,7 +38,7 @@ export const getDailyTasks = (totalMemorized = 0, currentPage = 1) => {
   return [
     {
       id: 'new_hifz',
-      title: 'الحفظ الجديد (New Hifz)',
+      title: 'الحفظ الجديد (الورد الجديد)',
       pages: THABAT_PLAN.DAILY_PORTION,
       desc: newRange,
       descAr: newRangeAr,

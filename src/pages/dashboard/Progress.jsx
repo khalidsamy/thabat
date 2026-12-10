@@ -176,7 +176,7 @@ const Progress = (props) => {
             title={isArabic ? 'خطة المراجعة' : 'Revision Plan'}
             value={revisionTargetLabel} 
             icon={<CalendarCheck className="h-6 w-6 text-sky-500" />}
-            subtitle={currentPlan ? (isArabic ? `${currentPlan.pages} صفحة يومياً` : `${currentPlan.pages} pages daily`) : (isArabic ? 'فعل الخطة من الإعدادات' : 'Enable in settings')}
+            subtitle={currentPlan ? (isArabic ? `${pagesLabel(currentPlan.pages)} يوميًا` : `${currentPlan.pages} pages daily`) : (isArabic ? 'فعل الخطة من الإعدادات' : 'Enable in settings')}
             className="border-sky-500/10"
           />
         </div>

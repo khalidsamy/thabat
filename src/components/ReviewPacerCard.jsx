@@ -49,7 +49,7 @@ const ReviewPacerCard = ({ data = [], itemVariants }) => {
             <div className="w-2 h-2 bg-indigo-500 rounded-full animate-pulse" />
             <span className="text-xs font-bold text-[color:var(--theme-text-muted)]">{tr('Live Pacer', 'وتيرة المراجعة')}</span>
           </div>
-          <span className="text-sm font-black text-foreground">{tr('30-min pacer', 'وتيرة ٣٠ دقيقة')}</span>
+          <span className="text-sm font-black text-foreground">{tr('30-min pacer', 'وتيرة 30 دقيقة')}</span>
         </div>
       </div>
     </motion.div>
