@@ -16,7 +16,7 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
       variants={itemVariants} initial="hidden" animate="visible"
       className={`lg:col-span-4 group h-full ${isLocked ? 'filter grayscale-[0.3]' : ''}`}
     >
-      <div className={`glass-card relative h-full ${percentage > 0 ? 'min-h-[460px]' : 'min-h-0'} overflow-hidden rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 inner-glow ${isLocked ? 'hover:shadow-amber-900/40' : 'hover:shadow-rose-900/60'}`}>
+      <div className={`glass-card relative h-full ${percentage > 0 ? 'min-h-[460px] justify-between' : 'min-h-0 justify-start gap-6'} overflow-hidden rounded-3xl p-8 sm:p-10 flex flex-col transition-all duration-500 inner-glow ${isLocked ? 'hover:shadow-amber-900/40' : 'hover:shadow-rose-900/60'}`}>
         {/* Ruby Accents */}
         <div className={`absolute top-0 right-0 w-64 h-64 rounded-full -mr-32 -mt-32 blur-3xl opacity-50 transition-transform duration-1000 group-hover:scale-125 ${isLocked ? 'bg-amber-500/10' : 'bg-[color:var(--theme-rose-soft)]'}`} />
         <div className={`absolute bottom-0 left-0 w-48 h-48 rounded-full -ml-24 -mb-24 blur-3xl ${isLocked ? 'bg-amber-500/5' : 'bg-[color:var(--theme-accent-soft)]'}`} />
@@ -67,7 +67,7 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
         </div>
 
         {/* Progress Logic: The Red Bar */}
-        <div className="relative mt-auto pt-6 border-t border-[color:var(--theme-border)]">
+        <div className={`relative pt-6 border-t border-[color:var(--theme-border)] ${percentage > 0 ? 'mt-auto' : ''}`}>
           <div className="flex justify-between items-end mb-3">
              <div className="flex flex-col">
                 <span className="text-[9px] font-black uppercase tracking-widest leading-none mb-2 px-1 text-[color:var(--theme-text-muted)]">
