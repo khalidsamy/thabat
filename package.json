@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "audit:contrast": "node scripts/audit-contrast.mjs",
-    "audit:numerals": "node scripts/audit-numerals.mjs"
+    "audit:numerals": "node scripts/audit-numerals.mjs",
+    "check:widths": "node scripts/width-check.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
