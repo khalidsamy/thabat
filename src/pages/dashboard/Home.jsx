@@ -181,7 +181,9 @@ const Home = (props) => {
           <TodayMissionCard mission={mission} itemVariants={itemVariants} history={progress?.history} />
 
           {/* The consolidation ladder sits beside the mission, never inside it */}
-          <ConsolidationCard />
+          <DashboardLayout.Item cols={12}>
+            <ConsolidationCard />
+          </DashboardLayout.Item>
 
           {/* Row 1 — 8/4: wide motivation card + compact target tracker */}
           <DashboardLayout.Item cols={8}>
