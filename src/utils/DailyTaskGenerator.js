@@ -66,7 +66,7 @@ export const generateTodayMission = (user, progress) => {
       const endPage = Math.min(startPage + Math.ceil(dailyPages) - 1, 604);
       
       mission.part1 = {
-        title: mission.isCatchUp ? trNow('Intensive Review (Catch-up)', 'مراجعة مكثفة (تعويض)') : trNow('Daily Review (الورد القديم)', 'المراجعة اليومية (الورد القديم)'),
+        title: mission.isCatchUp ? trNow('Intensive Review (Catch-up)', 'مراجعة مكثفة (تعويض)') : trNow('Daily Review', 'المراجعة اليومية (الورد القديم)'),
         description: trNow(`Pages ${startPage} to ${endPage}`, `الصفحات ${startPage} إلى ${endPage}`),
         tag: mission.isCatchUp ? trNow('Double Wird', 'ورد مضاعف') : planLabelOf(plan),
         completed: progress.revisionCompletedToday,
