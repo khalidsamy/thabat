@@ -29,12 +29,12 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
                     <AlertCircle className="h-8 w-8" />
                   </div>
                   <div>
-                    <h2 className="text-2xl font-black text-white tracking-tight">{tr('Missed a day?', 'فاتك يوم؟')}</h2>
-                    <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">{tr('Consistency is key', 'الاستمرار هو الأساس')}</p>
+                    <h2 className="text-2xl font-black text-foreground tracking-tight">{tr('Missed a day?', 'فاتك يوم؟')}</h2>
+                    <p className="text-sm font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest">{tr('Consistency is key', 'الاستمرار هو الأساس')}</p>
                   </div>
                 </div>
 
-                <p className="text-slate-300 leading-relaxed font-medium">
+                <p className="text-foreground leading-relaxed font-medium">
                   {tr("We noticed you couldn't complete your hifz mission yesterday. Don't worry, life happens! How would you like to handle your progress?", 'لاحظنا أنك لم تُكمل مهمة الحفظ أمس. لا تقلق، هذا يحدث. كيف تحب أن نتعامل مع تقدمك؟')}
                 </p>
 
@@ -48,8 +48,8 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
                         <Zap className="h-6 w-6" />
                       </div>
                       <div>
-                        <p className="font-black text-white">{tr('Start Catch-up', 'ابدأ التعويض')}</p>
-                        <p className="text-[10px] font-bold text-emerald-400 uppercase tracking-tight">{tr("Double today's goal & repair your streak.", 'ضاعف هدف اليوم وأصلح سلسلتك.')}</p>
+                        <p className="font-black text-foreground">{tr('Start Catch-up', 'ابدأ التعويض')}</p>
+                        <p className="text-[10px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-tight">{tr("Double today's goal & repair your streak.", 'ضاعف هدف اليوم وأصلح سلسلتك.')}</p>
                       </div>
                     </div>
                     <ArrowRight className="h-5 w-5 rtl:-scale-x-100 text-emerald-500 group-hover:translate-x-1 transition-transform" />
@@ -57,15 +57,15 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
 
                   <button
                     onClick={onReschedule}
-                    className="w-full group p-6 rounded-3xl bg-white/5 border-2 border-[color:var(--theme-border)] hover:bg-white/10 transition-all text-start flex items-center justify-between active:scale-[0.98]"
+                    className="w-full group p-6 rounded-3xl bg-[color:var(--theme-surface-muted)] border-2 border-[color:var(--theme-border)] hover:bg-[color:var(--theme-surface)] transition-all text-start flex items-center justify-between active:scale-[0.98]"
                   >
                     <div className="flex items-center gap-5">
-                      <div className="w-12 h-12 bg-white/10 text-white rounded-2xl flex items-center justify-center">
+                      <div className="w-12 h-12 bg-[color:var(--theme-surface)] text-foreground rounded-2xl flex items-center justify-center">
                         <Calendar className="h-6 w-6" />
                       </div>
                       <div>
-                        <p className="font-black text-white">{tr('Reschedule Plan', 'أعد جدولة الخطة')}</p>
-                        <p className="text-[10px] font-bold text-slate-500 uppercase tracking-tight">{tr('Shift the schedule forward (Streak resets).', 'تأخير الجدول للأمام (تبدأ السلسلة من جديد).')}</p>
+                        <p className="font-black text-foreground">{tr('Reschedule Plan', 'أعد جدولة الخطة')}</p>
+                        <p className="text-[10px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-tight">{tr('Shift the schedule forward (Streak resets).', 'تأخير الجدول للأمام (تبدأ السلسلة من جديد).')}</p>
                       </div>
                     </div>
                     <ArrowRight className="h-5 w-5 rtl:-scale-x-100 text-slate-500 group-hover:translate-x-1 transition-transform" />
@@ -74,7 +74,7 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
 
                 <button
                   onClick={onIgnore}
-                  className="w-full py-4 text-[10px] font-black uppercase tracking-[0.3em] text-slate-600 hover:text-slate-400 transition-colors"
+                  className="w-full py-4 text-[10px] font-black uppercase tracking-[0.3em] text-[color:var(--theme-text-muted)] hover:text-foreground transition-colors"
                 >
                   {tr('Maybe later', 'لاحقًا')}
                 </button>

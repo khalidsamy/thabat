@@ -13,7 +13,7 @@ const DailyMotivationCard = ({ dailyVerse, itemVariants }) => {
 
   return (
     <motion.div 
-      variants={itemVariants}
+      variants={itemVariants} initial="hidden" animate="visible"
       className="lg:col-span-8 group h-full"
     >
       <div className="glass-card relative h-full min-h-[320px] sm:min-h-[400px] overflow-hidden rounded-3xl p-6 sm:p-10 flex flex-col justify-between transition-all duration-500 hover:shadow-emerald-500/10 group">

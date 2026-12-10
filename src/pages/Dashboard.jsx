@@ -277,19 +277,42 @@ const Dashboard = () => {
   const isDashboardRoot = location.pathname === '/dashboard' || location.pathname === '/dashboard/';
 
   if (isLoading) {
+    // The shell paints immediately and the cards fill in. A full-screen spinner
+    // here meant the app looked frozen for as long as the first fetch took.
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center">
-        <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
-        <p className="text-foreground font-black text-lg animate-pulse">
-          {(typeof t === 'function' ? t('dashboard.syncing') : null) || 'جاري المزامنة...'}
+      <div className="space-y-4" aria-busy="true" aria-live="polite">
+        <div className="glass-card flex items-center justify-between gap-3 rounded-2xl px-4 py-3.5">
+          <div className="flex items-center gap-3">
+            <div className="h-10 w-10 animate-pulse rounded-xl bg-[color:var(--theme-surface-muted)]" />
+            <div className="space-y-2">
+              <div className="h-3 w-32 animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+              <div className="h-2.5 w-24 animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+            </div>
+          </div>
+          <div className="h-8 w-14 animate-pulse rounded-lg bg-[color:var(--theme-surface-muted)]" />
+        </div>
+
+        <div className="glass-card space-y-3 rounded-2xl p-5">
+          <div className="h-3 w-24 animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+          <div className="h-7 w-48 animate-pulse rounded-xl bg-[color:var(--theme-surface-muted)]" />
+          <div className="h-2.5 w-full animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+          <div className="h-2.5 w-2/3 animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+        </div>
+
+        <div className="glass-card min-h-[220px] rounded-2xl p-5">
+          <div className="h-3 w-28 animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+          <div className="mt-4 grid grid-cols-7 gap-2">
+            {Array.from({ length: 7 }).map((_, i) => (
+              <div key={i} className="h-8 animate-pulse rounded-full bg-[color:var(--theme-surface-muted)]" />
+            ))}
+          </div>
+        </div>
+
+        <p className="text-center text-xs font-bold text-[color:var(--theme-text-muted)]">
+          {(typeof t === 'function' ? t('dashboard.syncing') : null) || 'جارٍ مزامنة بياناتك...'}
         </p>
-        {loadStage >= 1 && (
-          <p className="max-w-xs text-xs font-bold text-[color:var(--theme-text-muted)]">
-            {(typeof t === 'function' ? t('dashboard.waking') : null) || 'الخادم يستيقظ الآن، قد يستغرق التحميل دقيقة في أول مرة.'}
-          </p>
-        )}
         {loadStage >= 2 && (
-          <div className="mt-2 flex items-center gap-3">
+          <div className="flex items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => loadInitialData()}
@@ -297,10 +320,7 @@ const Dashboard = () => {
             >
               {(typeof t === 'function' ? t('dashboard.retry') : null) || 'إعادة المحاولة'}
             </button>
-            <a
-              href="/login"
-              className="text-sm font-bold text-[color:var(--theme-text-muted)] underline"
-            >
+            <a href="/login" className="text-sm font-bold text-[color:var(--theme-text-muted)] underline">
               {(typeof t === 'function' ? t('dashboard.signin_again') : null) || 'تسجيل الدخول من جديد'}
             </a>
           </div>

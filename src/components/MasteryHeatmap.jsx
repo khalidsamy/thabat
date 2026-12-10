@@ -11,6 +11,10 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
   }, [user, progress]);
 
   const [tip, setTip] = useState(null);
+  // Nothing logged yet means the grid would be thirty identical empty cells, so
+  // say that in one line and keep the grid behind a tap for anyone curious.
+  const [showAllJuz, setShowAllJuz] = useState(false);
+  const hasLoggedJuz = useMemo(() => juzData.some((j) => (j.reviewCount || 0) > 0), [juzData]);
 
   const showTip = (e, idx) => {
     const cell = e.currentTarget.getBoundingClientRect();
@@ -35,7 +39,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
   };
 
   return (
-    <motion.div variants={itemVariants} className="lg:col-span-12">
+    <motion.div variants={itemVariants} initial="hidden" animate="visible" className="lg:col-span-12">
       <div className="glass-card relative overflow-hidden p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-base font-semibold text-foreground">
@@ -54,7 +58,20 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
           </div>
         </div>
 
-        {/* The 30 Juz Grid: six across so all thirty fit four rows on a phone */}
+        {!hasLoggedJuz && !showAllJuz ? (
+          <div className="flex flex-col gap-3 rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-sm font-medium leading-relaxed text-[color:var(--theme-text-muted)]">
+              {tr('Nothing logged yet. Your first recitation fills the first cell.', 'لسه مفيش تسميع مسجّل. أول تسميع هيملا أول خانة.')}
+            </p>
+            <button
+              type="button"
+              onClick={() => setShowAllJuz(true)}
+              className="shrink-0 self-start rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface)] px-4 py-2 text-xs font-bold text-foreground sm:self-auto"
+            >
+              {tr('Show all 30 juz', 'اعرض الأجزاء الثلاثين')}
+            </button>
+          </div>
+        ) : (
         <div className="relative z-10 grid grid-cols-6 gap-1.5 sm:grid-cols-10">
           {juzData.map((juz, idx) => (
             <motion.div
@@ -87,6 +104,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
             </motion.div>
           ))}
         </div>
+        )}
 
         <div className="mt-3 flex flex-wrap gap-2 border-t border-[color:var(--theme-border)] pt-3">
             <div className="flex items-start gap-2">
