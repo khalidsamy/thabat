@@ -98,14 +98,14 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
   return (
     <div className="relative bg-teal-950/20 rounded-2xl border border-[color:var(--theme-border)] p-5 mb-4 backdrop-blur-sm">
       <div className="flex items-center justify-between mb-4">
-        <span className="text-[10px] font-black text-teal-400 uppercase tracking-widest">
+        <span className="text-[10px] font-black text-[color:var(--theme-teal-ink)] uppercase tracking-widest">
           {tr('Verse', 'الآية')} {index + 1}
         </span>
         {canRemove && (
           <button
             type="button"
             onClick={() => onRemove(index)}
-            className="p-1.5 text-slate-500 hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors"
+            className="p-1.5 text-[color:var(--theme-text-muted)] hover:text-rose-500 hover:bg-rose-500/10 rounded-lg transition-colors"
           >
             <Trash2 className="h-4 w-4" />
           </button>
@@ -114,7 +114,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
 
       <div className="grid grid-cols-2 gap-4 mb-4">
         <div>
-          <label htmlFor={`surah-number-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
+          <label htmlFor={`surah-number-${index}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-1.5 uppercase tracking-wider">
             {tr('Surah #', 'السورة')} <span className="text-rose-500">*</span>
           </label>
           <input id={`surah-number-${index}`}
@@ -127,7 +127,7 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
           />
         </div>
         <div>
-          <label htmlFor={`ayah-number-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
+          <label htmlFor={`ayah-number-${index}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-1.5 uppercase tracking-wider">
             {tr('Ayah #', 'الآية')} <span className="text-rose-500">*</span>
           </label>
           <input id={`ayah-number-${index}`}
@@ -159,8 +159,8 @@ const VerseBlock = ({ index, verse, onChange, onRemove, canRemove }) => {
       )}
 
       <div>
-        <label htmlFor={`distinction-note-${index}`} className="block text-[10px] font-black text-slate-500 mb-1.5 uppercase tracking-wider">
-          {tr('Distinction Note', 'ملاحظة التمييز')} <span className="text-slate-600 opacity-50">({tr('optional', 'اختياري')})</span>
+        <label htmlFor={`distinction-note-${index}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-1.5 uppercase tracking-wider">
+          {tr('Distinction Note', 'ملاحظة التمييز')} <span className="text-[color:var(--theme-text-muted)]">({tr('optional', 'اختياري')})</span>
         </label>
         <input id={`distinction-note-${index}`}
           type="text"
@@ -284,23 +284,23 @@ const MutashabihatLog = () => {
         <div className="mb-4 flex items-center justify-between">
           <div className="flex items-center gap-4">
             <div className="p-3 bg-teal-500/10 rounded-2xl border border-teal-500/20 shadow-lg shadow-teal-500/5">
-              <GitMerge className="h-7 w-7 text-teal-400" />
+              <GitMerge className="h-7 w-7 text-[color:var(--theme-teal-ink)]" />
             </div>
             <div>
               <h1 className="text-xl font-bold text-foreground tracking-tight">{tr('Mutashabihat', 'المتشابهات')}</h1>
-              <p className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">{tr('Mutashabihat Tracker', 'متتبع المتشابهات')}</p>
+              <p className="text-xs font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Mutashabihat Tracker', 'متتبع المتشابهات')}</p>
             </div>
           </div>
           <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-[color:var(--theme-surface-muted)] rounded-full border border-[color:var(--theme-border)]">
              <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-             <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{tr('Mastery System Active', 'نظام الإتقان مفعّل')}</span>
+             <span className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest">{tr('Mastery System Active', 'نظام الإتقان مفعّل')}</span>
           </div>
         </div>
 
         {/* ── LOG FORM ─────────────────────────────────────────── */}
         <div className="bg-card/40 backdrop-blur-md rounded-2xl border border-[color:var(--theme-border)] shadow-2xl mb-4 overflow-hidden">
           <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-teal-500/5">
-            <PlusCircle className="h-5 w-5 text-teal-400" />
+            <PlusCircle className="h-5 w-5 text-[color:var(--theme-teal-ink)]" />
             <h2 className="text-base font-black text-foreground uppercase tracking-tight">{tr('Log a New Mutashabih Group', 'سجّل مجموعة متشابهة جديدة')}</h2>
           </div>
 
@@ -320,7 +320,7 @@ const MutashabihatLog = () => {
               <button
                 type="button"
                 onClick={addVerse}
-                className="w-full py-4 mb-6 border-2 border-dashed border-[color:var(--theme-border)] text-slate-400 rounded-2xl text-xs font-black uppercase tracking-widest hover:border-teal-500/40 hover:text-teal-400 hover:bg-teal-500/5 transition-all flex items-center justify-center gap-2"
+                className="w-full py-4 mb-6 border-2 border-dashed border-[color:var(--theme-border)] text-[color:var(--theme-text-muted)] rounded-2xl text-xs font-black uppercase tracking-widest hover:border-teal-500/40 hover:text-[color:var(--theme-teal-ink)] hover:bg-teal-500/5 transition-all flex items-center justify-center gap-2"
               >
                 <PlusCircle className="h-4 w-4" />
                 {tr(`Add another Ayah (${verses.length}/${MAX_VERSES})`, `أضف آية أخرى (${verses.length}/${MAX_VERSES})`)}
@@ -328,7 +328,7 @@ const MutashabihatLog = () => {
             )}
 
             <div className="mb-6">
-              <label htmlFor="mnemonic-note" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
+              <label htmlFor="mnemonic-note" className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-2 uppercase tracking-wider">
                 {tr('Custom Mnemonic', 'العلامة الذهنية')} <span className="opacity-50">({tr('optional', 'اختياري')})</span>
               </label>
               <textarea id="mnemonic-note"
@@ -342,7 +342,7 @@ const MutashabihatLog = () => {
             </div>
 
             <div className="mb-8">
-              <label htmlFor="confusion-category" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-wider">
+              <label htmlFor="confusion-category" className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-2 uppercase tracking-wider">
                 {tr('Category', 'التصنيف')}
               </label>
               <div className="relative">
@@ -357,7 +357,7 @@ const MutashabihatLog = () => {
                     </option>
                   ))}
                 </select>
-                <ChevronDown className="absolute end-5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500 pointer-events-none" />
+                <ChevronDown className="absolute end-5 top-1/2 -translate-y-1/2 h-4 w-4 text-[color:var(--theme-text-muted)] pointer-events-none" />
               </div>
             </div>
 
@@ -373,7 +373,7 @@ const MutashabihatLog = () => {
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-black text-foreground uppercase tracking-tight">{tr('Active Groups', 'المجموعات النشطة')}</h2>
             {records.length > 0 && (
-              <span className="bg-teal-500 text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg shadow-teal-500/20">
+              <span className="bg-[color:var(--theme-teal-fill)] text-white text-[10px] font-black px-3 py-1 rounded-full shadow-lg shadow-teal-500/20">
                 {records.length} TOTAL
               </span>
             )}
@@ -386,7 +386,7 @@ const MutashabihatLog = () => {
           ) : records.length === 0 ? (
             <div className="text-center py-20 bg-card/20 rounded-2xl border border-dashed border-[color:var(--theme-border)] backdrop-blur-sm">
               <GitMerge className="h-16 w-16 text-slate-700 mx-auto mb-4 opacity-30" />
-              <p className="text-slate-500 font-black uppercase tracking-widest text-xs">{tr('No Mutashabihat logged yet.', 'لا توجد متشابهات مسجلة بعد.')}</p>
+              <p className="text-[color:var(--theme-text-muted)] font-black uppercase tracking-widest text-xs">{tr('No Mutashabihat logged yet.', 'لا توجد متشابهات مسجلة بعد.')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6">
@@ -400,7 +400,7 @@ const MutashabihatLog = () => {
                         {tr(MASTERY_LABELS[level], MASTERY_LABELS_AR[level])}
                       </span>
                       <div className="flex items-center gap-4">
-                        <span className={`text-[10px] font-black uppercase tracking-[0.15em] flex items-center gap-1.5 ${due.urgent ? 'text-rose-500 animate-pulse' : 'text-slate-500'}`}>
+                        <span className={`text-[10px] font-black uppercase tracking-[0.15em] flex items-center gap-1.5 ${due.urgent ? 'text-rose-500 animate-pulse' : 'text-[color:var(--theme-text-muted)]'}`}>
                           <Clock className="h-3.5 w-3.5" />
                           {due.label}
                         </span>
@@ -416,7 +416,7 @@ const MutashabihatLog = () => {
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-5">
                       {rec.verses.map((v, i) => (
                         <div key={i} className="bg-[color:var(--theme-surface-muted)] rounded-2xl p-4 border border-[color:var(--theme-border)] hover:border-teal-500/20 transition-colors">
-                          <p className="text-[10px] text-teal-400 font-black uppercase mb-2 tracking-tighter">
+                          <p className="text-[10px] text-[color:var(--theme-teal-ink)] font-black uppercase mb-2 tracking-tighter">
                             {v.surahName} : {v.ayahNumber}
                           </p>
                           {v.ayahText && (
@@ -425,7 +425,7 @@ const MutashabihatLog = () => {
                             </p>
                           )}
                           {v.distinctionNote && (
-                            <p className="text-[11px] text-slate-500 italic mt-3 border-t border-[color:var(--theme-border)] pt-2">
+                            <p className="text-[11px] text-[color:var(--theme-text-muted)] italic mt-3 border-t border-[color:var(--theme-border)] pt-2">
                               {v.distinctionNote}
                             </p>
                           )}

@@ -44,7 +44,7 @@ const CatchUpModal = ({ isOpen, onCatchUp, onReschedule, onIgnore }) => {
                     className="w-full group p-6 rounded-3xl bg-emerald-500/10 border-2 border-emerald-500/30 hover:bg-emerald-500/20 transition-all text-start flex items-center justify-between active:scale-[0.98]"
                   >
                     <div className="flex items-center gap-5">
-                      <div className="w-12 h-12 bg-emerald-500 text-white rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
+                      <div className="w-12 h-12 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
                         <Zap className="h-6 w-6" />
                       </div>
                       <div>

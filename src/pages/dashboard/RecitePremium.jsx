@@ -235,7 +235,7 @@ const RecitePremium = (props) => {
               <p className="mt-2 text-4xl font-black text-rose-400">{words.filter(w => w.status === 'wrong').length}</p>
             </div>
           </div>
-          <button onClick={() => { setSessionDone(false); resetAnyEngine(); setShowSelectorOnMobile(true); }} className="mt-8 w-full bg-emerald-500 px-6 py-4 rounded-2xl font-black text-white flex items-center justify-center gap-2">
+          <button onClick={() => { setSessionDone(false); resetAnyEngine(); setShowSelectorOnMobile(true); }} className="mt-8 w-full bg-[color:var(--theme-accent-fill)] px-6 py-4 rounded-2xl font-black text-white flex items-center justify-center gap-2">
             <RotateCcw className="h-5 w-5" /> {isArabic ? 'جلسة جديدة' : 'New Session'}
           </button>
         </motion.div>
@@ -283,7 +283,7 @@ const RecitePremium = (props) => {
                     <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] px-1">{isArabic ? 'من' : 'From'}</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                     <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] px-1">{isArabic ? 'إلى' : 'To'}</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                   </div>
-                  <button onClick={loadVerses} disabled={isLoadingVerses} className="w-full h-12 bg-emerald-500 text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
+                  <button onClick={loadVerses} disabled={isLoadingVerses} className="w-full h-12 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
                     {isLoadingVerses ? <RefreshCw className="h-5 w-5 animate-spin" /> : <><Sparkles className="h-4 w-4" /> {isArabic ? 'تحميل الآيات' : 'Load Ayahs'}</>}
                   </button>
                 </div>

@@ -38,6 +38,14 @@
 
   /* Accent — one green, plus amber for the heart/streak only */
   --theme-accent: #34d399;
+  /* Accent as a fill: dark enough to carry white text in both themes. */
+  --theme-accent-fill: #067a58;
+  --theme-accent-fill-hover: #056a4c;
+  /* Ink versions of the secondary accents: readable on the dark surface. */
+  --theme-amber-ink: #fbbf24;
+  --theme-teal-ink: #5eead4;
+  --theme-rose-ink: #fb7185;
+  --theme-teal-fill: #0f766e;
   --theme-accent-soft: rgba(52, 211, 153, 0.12);
   --theme-amber-soft: rgba(245, 158, 11, 0.12);
   --theme-rose-soft: rgba(244, 63, 94, 0.12);
@@ -83,6 +91,14 @@
   --theme-shadow-soft: 0 1px 3px rgba(16, 35, 28, 0.06);
 
   --theme-accent: #047857;
+  /* Accent as a fill: dark enough to carry white text in both themes. */
+  --theme-accent-fill: #047857;
+  --theme-accent-fill-hover: #065f46;
+  /* Ink versions of the secondary accents: readable on paper. */
+  --theme-amber-ink: #92400e;
+  --theme-teal-ink: #0f766e;
+  --theme-rose-ink: #be123c;
+  --theme-teal-fill: #0f766e;
   --theme-accent-soft: rgba(4, 120, 87, 0.09);
   --theme-amber-soft: rgba(180, 110, 10, 0.1);
   --theme-rose-soft: rgba(190, 30, 60, 0.08);

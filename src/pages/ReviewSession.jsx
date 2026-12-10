@@ -33,7 +33,7 @@ const AllDoneScreen = ({ reviewed }) => (
         </Link>
         <Link
           to="/dashboard"
-          className="flex items-center gap-2 px-6 py-3 bg-emerald-500 text-white rounded-2xl font-bold hover:bg-emerald-600 transition-all shadow-md shadow-emerald-500/20"
+          className="flex items-center gap-2 px-6 py-3 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl font-bold hover:bg-[color:var(--theme-accent-fill-hover)] transition-all shadow-md shadow-emerald-500/20"
         >
           <BookOpen className="h-4 w-4" />
           لوحة التحكم
@@ -55,7 +55,7 @@ const NothingDueScreen = () => (
         عودوا غداً، أو سجّلوا أخطاءً جديدة من جلسة التلاوة.
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
-        <Link to="/dashboard/errors" className="px-6 py-3 bg-emerald-500 text-white rounded-2xl font-bold shadow-md hover:bg-emerald-600 transition-all">
+        <Link to="/dashboard/errors" className="px-6 py-3 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl font-bold shadow-md hover:bg-[color:var(--theme-accent-fill-hover)] transition-all">
           كراسة الأخطاء
         </Link>
         <Link to="/dashboard" className="px-6 py-3 bg-card border border-[color:var(--theme-border)] text-foreground rounded-2xl font-bold hover:bg-white/5 transition-colors">

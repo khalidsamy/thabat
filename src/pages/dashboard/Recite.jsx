@@ -254,7 +254,7 @@ const Recite = (props) => {
           </div>
           <button
             onClick={() => { setSessionDone(false); resetSession(); }}
-            className="w-full h-13 bg-emerald-500 hover:bg-emerald-600 text-white rounded-2xl font-black flex items-center justify-center gap-2 transition-all active:scale-95 py-4"
+            className="w-full h-13 bg-[color:var(--theme-accent-fill)] hover:bg-[color:var(--theme-accent-fill-hover)] text-white rounded-2xl font-black flex items-center justify-center gap-2 transition-all active:scale-95 py-4"
           >
             <RotateCcw className="h-5 w-5" /> جلسة جديدة
           </button>
@@ -306,7 +306,7 @@ const Recite = (props) => {
               </div>
               <button
                 onClick={loadVerses} disabled={isLoadingVerses}
-                className="w-full h-12 bg-emerald-500 hover:bg-emerald-600 disabled:opacity-50 text-white rounded-2xl font-black flex items-center justify-center gap-2 transition-all active:scale-95"
+                className="w-full h-12 bg-[color:var(--theme-accent-fill)] hover:bg-[color:var(--theme-accent-fill-hover)] disabled:opacity-50 text-white rounded-2xl font-black flex items-center justify-center gap-2 transition-all active:scale-95"
               >
                 {isLoadingVerses
                   ? <div className="h-5 w-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />

@@ -15,29 +15,29 @@ const AllDoneScreen = ({ reviewed }) => {
   <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/50 border-2 border-teal-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl shadow-teal-950/50">
-        <Sparkles className="h-12 w-12 text-teal-400" />
+        <Sparkles className="h-12 w-12 text-[color:var(--theme-teal-ink)]" />
       </div>
-      <h2 className="text-3xl font-extrabold text-white mb-2">أحسنت! 🌟</h2>
-      <p className="text-teal-400 text-lg font-bold mb-2">
+      <h2 className="text-3xl font-extrabold text-foreground mb-2">أحسنت! 🌟</h2>
+      <p className="text-[color:var(--theme-teal-ink)] text-lg font-bold mb-2">
         {tr('All Mutashabihat reviewed for today!', 'تمت مراجعة كل المتشابهات اليوم!')}
       </p>
-      <p className="text-slate-400 mb-2">
-        {tr('You reviewed', 'راجعت')} <strong className="text-white">{reviewed}</strong> {tr('groups, each session brings you closer to certainty.', 'مجموعة، وكل جلسة تقرّبك من اليقين.')}
+      <p className="text-[color:var(--theme-text-muted)] mb-2">
+        {tr('You reviewed', 'راجعت')} <strong className="text-foreground">{reviewed}</strong> {tr('groups, each session brings you closer to certainty.', 'مجموعة، وكل جلسة تقرّبك من اليقين.')}
       </p>
-      <p className="text-sm text-teal-400/80 italic mb-8" dir="rtl">
+      <p className="text-sm text-[color:var(--theme-teal-ink)]/80 italic mb-8" dir="rtl">
         «وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ»
       </p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link
           to="/dashboard/mutashabihat"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-foreground rounded-xl font-semibold hover:bg-[color:var(--theme-surface-muted)] transition-colors"
         >
           <RotateCcw className="h-4 w-4" />
           {tr('Back to Mutashabihat', 'العودة إلى المتشابهات')}
         </Link>
         <Link
           to="/dashboard"
-          className="flex items-center justify-center gap-2 px-6 py-3 bg-teal-500 text-white rounded-xl font-semibold hover:bg-teal-600 transition-all shadow-lg shadow-teal-900/20"
+          className="flex items-center justify-center gap-2 px-6 py-3 bg-[color:var(--theme-teal-fill)] text-white rounded-xl font-semibold hover:bg-teal-600 transition-all shadow-lg shadow-teal-900/20"
         >
           <BookOpen className="h-4 w-4" />
           {tr('Dashboard', 'اللوحة')}
@@ -55,20 +55,20 @@ const NothingDueScreen = () => {
   <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex flex-col items-center justify-center px-4 text-center">
     <div className="max-w-md mx-auto">
       <div className="w-24 h-24 bg-teal-900/40 border-2 border-teal-600 rounded-full flex items-center justify-center mx-auto mb-6">
-        <GitMerge className="h-10 w-10 text-teal-400" />
+        <GitMerge className="h-10 w-10 text-[color:var(--theme-teal-ink)]" />
       </div>
-      <h2 className="text-2xl font-extrabold text-white mb-2">{tr('All caught up!', 'لا يوجد متأخرات!')}</h2>
-      <p className="text-slate-400 mb-6">{tr('No Mutashabihat are due for review today. Come back tomorrow or log new groups.', 'لا توجد متشابهات مستحقة للمراجعة اليوم. عُد غدًا أو سجّل مجموعات جديدة.')}</p>
+      <h2 className="text-2xl font-extrabold text-foreground mb-2">{tr('All caught up!', 'لا يوجد متأخرات!')}</h2>
+      <p className="text-[color:var(--theme-text-muted)] mb-6">{tr('No Mutashabihat are due for review today. Come back tomorrow or log new groups.', 'لا توجد متشابهات مستحقة للمراجعة اليوم. عُد غدًا أو سجّل مجموعات جديدة.')}</p>
       <div className="flex flex-col sm:flex-row gap-3 justify-center">
         <Link
           to="/dashboard/mutashabihat"
-          className="px-6 py-3 bg-teal-500 text-white rounded-xl font-semibold shadow-md hover:shadow-lg transition-all shadow-teal-900/20"
+          className="px-6 py-3 bg-[color:var(--theme-teal-fill)] text-white rounded-xl font-semibold shadow-md hover:shadow-lg transition-all shadow-teal-900/20"
         >
           {tr('Go to the Mutashabihat log', 'اذهب إلى سجل المتشابهات')}
         </Link>
         <Link
           to="/dashboard"
-          className="px-6 py-3 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-white rounded-xl font-semibold hover:bg-slate-700 transition-colors"
+          className="px-6 py-3 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-foreground rounded-xl font-semibold hover:bg-[color:var(--theme-surface-muted)] transition-colors"
         >
           {tr('Dashboard', 'اللوحة')}
         </Link>
@@ -145,7 +145,7 @@ const MutashabihatReview = () => {
   if (isLoading) {
     return (
       <div dir="ltr" className="surface-dark bg-[color:var(--theme-background)] flex items-center justify-center">
-        <Loader2 className="h-10 w-10 text-teal-400 animate-spin" />
+        <Loader2 className="h-10 w-10 text-[color:var(--theme-teal-ink)] animate-spin" />
       </div>
     );
   }
@@ -165,10 +165,10 @@ const MutashabihatReview = () => {
       {/* Progress bar */}
       <div className="w-full max-w-2xl mb-6 relative z-10">
         <div className="flex items-center justify-between mb-2">
-          <span className="text-sm font-semibold text-white/50">
+          <span className="text-sm font-semibold text-foreground/50">
             Reviewing {currentIndex + 1} of {queue.length}
           </span>
-          <span className="text-sm font-bold text-teal-400">
+          <span className="text-sm font-bold text-[color:var(--theme-teal-ink)]">
             Mastery: {MASTERY_LABELS[level]}
           </span>
         </div>
@@ -194,7 +194,7 @@ const MutashabihatReview = () => {
               <GitMerge className="h-5 w-5 text-teal-200" />
               <div>
                 <p className="text-teal-100/70 text-sm font-black uppercase tracking-tighter">{tr('Mutashabih Group', 'مجموعة متشابهة')}</p>
-                <p className="text-white font-extrabold text-lg">
+                <p className="text-foreground font-extrabold text-lg">
                   {current.verses.length} Similar Verses
                 </p>
               </div>
@@ -207,7 +207,7 @@ const MutashabihatReview = () => {
 
           {/* Verses display */}
           <div className="px-6 pt-6 pb-4 border-b border-[color:var(--theme-border)]">
-            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-4">
+            <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mb-4">
               {tr('Can you distinguish these?', 'هل تستطيع التمييز بينها؟')}
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -217,22 +217,22 @@ const MutashabihatReview = () => {
                   className="bg-[color:var(--theme-surface-muted)] rounded-2xl p-4 border border-[color:var(--theme-border)] transition-all hover:border-teal-500/20"
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-teal-400">
+                    <span className="text-xs font-bold text-[color:var(--theme-teal-ink)]">
                       {v.surahName}
                     </span>
-                    <span className="text-[10px] font-black uppercase text-slate-400 bg-[color:var(--theme-surface-muted)] px-2 py-0.5 rounded-full border border-[color:var(--theme-border)]">
+                    <span className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] bg-[color:var(--theme-surface-muted)] px-2 py-0.5 rounded-full border border-[color:var(--theme-border)]">
                       Ayah {v.ayahNumber}
                     </span>
                   </div>
                   {v.ayahText ? (
                     <p
-                      className="text-lg font-quran font-bold text-white leading-loose text-right"
+                      className="text-lg font-quran font-bold text-foreground leading-loose text-right"
                       dir="rtl"
                     >
                       {v.ayahText}
                     </p>
                   ) : (
-                    <p className="text-sm text-slate-500 italic text-center py-2">
+                    <p className="text-sm text-[color:var(--theme-text-muted)] italic text-center py-2">
                       {tr('Refer to your mushaf.', 'ارجع إلى مصحفك.')}
                     </p>
                   )}
@@ -246,7 +246,7 @@ const MutashabihatReview = () => {
             <button
               type="button"
               onClick={() => setHintRevealed((prev) => !prev)}
-              className="flex items-center gap-2 text-xs font-black text-amber-400 uppercase tracking-widest hover:text-amber-300 transition-colors"
+              className="flex items-center gap-2 text-xs font-black text-[color:var(--theme-amber-ink)] uppercase tracking-widest hover:text-amber-300 transition-colors"
             >
               {hintRevealed ? (
                 <><EyeOff className="h-4 w-4" /> {tr('Hide Hint', 'إخفاء التلميح')}</>
@@ -260,7 +260,7 @@ const MutashabihatReview = () => {
                 {/* Global mnemonic */}
                 {current.customMnemonic && (
                   <div className="flex items-start gap-3 bg-amber-950/20 rounded-xl px-4 py-3 border border-amber-800/30">
-                    <Sparkles className="h-4 w-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                    <Sparkles className="h-4 w-4 text-[color:var(--theme-amber-ink)] flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="text-[10px] font-black text-amber-500 uppercase mb-1">العلامة الذهنية</p>
                       <p className="text-sm text-amber-100/80">{current.customMnemonic}</p>
@@ -277,7 +277,7 @@ const MutashabihatReview = () => {
                           key={i}
                           className="bg-[color:var(--theme-surface-muted)] rounded-lg px-3 py-2 border border-[color:var(--theme-border)] text-sm"
                         >
-                          <span className="font-bold text-teal-400 me-2 text-xs uppercase tracking-tighter">
+                          <span className="font-bold text-[color:var(--theme-teal-ink)] me-2 text-xs uppercase tracking-tighter">
                             {v.surahName}:{v.ayahNumber} →
                           </span>
                           <span className="text-slate-300 italic">{v.distinctionNote}</span>
@@ -307,10 +307,10 @@ const MutashabihatReview = () => {
             <button
               onClick={() => handleReview(0)}
               disabled={isSubmitting}
-              className="flex flex-col items-center justify-center gap-1.5 py-5 px-2 bg-amber-950/20 hover:bg-amber-950/30 border-2 border-amber-900 text-amber-400 font-bold rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-50"
+              className="flex flex-col items-center justify-center gap-1.5 py-5 px-2 bg-amber-950/20 hover:bg-amber-950/30 border-2 border-amber-900 text-[color:var(--theme-amber-ink)] font-bold rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-50"
             >
               <span className="text-2xl">🟡</span>
-              <span className="text-[10px] uppercase font-black text-amber-400 text-center leading-tight">
+              <span className="text-[10px] uppercase font-black text-[color:var(--theme-amber-ink)] text-center leading-tight">
                 Unsure
               </span>
               <span className="text-[9px] text-amber-500/50 font-bold uppercase" dir="rtl">متردد</span>

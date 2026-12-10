@@ -390,7 +390,7 @@ const CommunityDashboard = (props) => {
              onClick={() => setActiveTab(tab.id)}
              className={`flex items-center gap-2 px-6 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest transition-all ${
                activeTab === tab.id 
-                 ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
+                 ? 'bg-[color:var(--theme-accent-fill)] text-white shadow-lg shadow-emerald-500/20' 
                  : 'bg-white/5 text-[color:var(--theme-text-muted)] hover:bg-white/10'
              }`}
            >

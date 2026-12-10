@@ -54,17 +54,17 @@ const Review = (props) => {
                <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:scale-150 transition-transform duration-1000"></div>
               
               <div className="relative flex items-center gap-5 mb-6">
-                <div className="p-4 bg-amber-500/10 rounded-2xl text-amber-400 group-hover:bg-amber-500/20 transition-all">
+                <div className="p-4 bg-amber-500/10 rounded-2xl text-[color:var(--theme-amber-ink)] group-hover:bg-amber-500/20 transition-all">
                   {task.id === 'new_hifz' ? <BookOpen className="h-6 w-6" /> : task.id === 'intensive_review' ? <Flame className="h-6 w-6" /> : <Calendar className="h-6 w-6" />}
                 </div>
                 <div>
                   <h4 className="font-black text-base text-foreground uppercase tracking-tight">{t(`tasks.${task.id}`)}</h4>
-                  <span className="text-[10px] font-black text-amber-400 uppercase tracking-[0.3em] leading-none block mt-1.5">
+                  <span className="text-[10px] font-black text-[color:var(--theme-amber-ink)] uppercase tracking-[0.3em] leading-none block mt-1.5">
                     {t('dashboard.pages', { count: task.pages })}
                   </span>
                 </div>
               </div>
-              <p dir={isArabicUi ? 'rtl' : 'ltr'} className="relative text-sm text-slate-500 leading-relaxed font-bold opacity-80">{isArabicUi ? (task.descAr || task.desc) : task.desc}</p>
+              <p dir={isArabicUi ? 'rtl' : 'ltr'} className="relative text-sm text-[color:var(--theme-text-muted)] leading-relaxed font-bold opacity-80">{isArabicUi ? (task.descAr || task.desc) : task.desc}</p>
             </div>
           ))}
         </div>

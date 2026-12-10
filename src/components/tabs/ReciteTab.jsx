@@ -66,7 +66,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                             className="bg-transparent border-none text-sm font-bold focus:ring-0 w-32 px-2 text-foreground"
                             autoFocus
                         />
-                        <button type="submit" className="p-2 bg-emerald-500 text-white rounded-xl">
+                        <button type="submit" className="p-2 bg-[color:var(--theme-accent-fill)] text-white rounded-xl">
                             <CheckCircle2 className="h-4 w-4" />
                         </button>
                     </form>
@@ -113,7 +113,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
                 disabled={isUpdating}
                 className="bg-[color:var(--theme-surface-muted)] border-none h-14 text-lg font-bold text-foreground"
               />
-              <Button type="submit" isLoading={isUpdating} className="h-14 text-lg shadow-emerald-950/20 bg-emerald-500 hover:bg-emerald-600 text-white">
+              <Button type="submit" isLoading={isUpdating} className="h-14 text-lg shadow-emerald-950/20 bg-[color:var(--theme-accent-fill)] hover:bg-[color:var(--theme-accent-fill-hover)] text-white">
                 {isUpdating ? t('dashboard.saving') : t('dashboard.save_progress')}
               </Button>
             </div>
@@ -131,7 +131,7 @@ const ReciteTab = ({ progress, user, pagesInput, setPagesInput, handleUpdateSubm
             <div className="relative flex flex-col items-center text-center gap-6">
                 <div className={`p-4 rounded-2xl transition-all duration-500 ${
                   progress?.sunnahCompletedToday 
-                    ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/30' 
+                    ? 'bg-[color:var(--theme-accent-fill)] text-white shadow-lg shadow-emerald-500/30' 
                     : 'bg-blue-900/40 text-blue-400'
                 }`}>
                   <Sparkles className={`h-8 w-8 ${progress?.sunnahCompletedToday ? 'animate-pulse' : ''}`} />

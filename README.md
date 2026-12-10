@@ -44,7 +44,11 @@ Every colour comes from a token, and every token has a light and a dark value, s
 
 The screens were checked with a contrast audit at 390 wide in both themes: dashboard, recite, listen, progress, community and profile. Text that belongs to a permanently dark panel is the exception, because it is designed for one mode only.
 
-Known open item: the green family in `src/index.css` maps to `--theme-accent`, which is bright in dark mode, so a filled button using `bg-emerald-500 text-white` sits at about 1.9:1 in dark. The fix is one `--theme-accent-fill` token (a darker green that carries white text in both modes) plus the call sites that pair an emerald fill with white text.
+The green family in `src/index.css` maps to `--theme-accent`, which is the ink colour and is bright in dark mode. Anything that fills a button and puts white text on it uses `--theme-accent-fill` instead, a green dark enough to carry white in both modes. The same idea covers the secondary accents: `--theme-amber-ink`, `--theme-teal-ink` and `--theme-rose-ink` are the readable versions of amber, teal and rose on each theme's surface, and `--theme-teal-fill` is the teal equivalent of the fill.
+
+### Pre-deploy contrast check
+
+`npm run audit:contrast` signs in, walks every themed route in both themes at 390 wide and fails on any text below WCAG AA. It needs Playwright, which is not a project dependency so it never lands in a Vercel build: install it with `npm i --no-save playwright && npx playwright install chromium`, build and preview first, then point it at that build with `BASE_URL=http://127.0.0.1:4173`. Run it before any deploy that touches styling; it exits non-zero when something fails.
 
 ## Headers
 

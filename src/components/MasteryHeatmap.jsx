@@ -26,7 +26,7 @@ const MasteryHeatmap = ({ user, progress, itemVariants }) => {
   const getLevelColor = (level) => {
     switch (level) {
       case 0: return 'bg-[color:var(--theme-surface-muted)] border-[color:var(--theme-border)] text-[color:var(--theme-text-muted)]';
-      case 1: return 'bg-rose-500/25 border-rose-500/50 text-rose-700';
+      case 1: return 'bg-rose-500/25 border-rose-500/50 text-[color:var(--theme-rose-ink)]';
       case 2: return 'bg-[color:var(--theme-accent-soft)] border-[color:var(--theme-border)] text-foreground';
       case 3: return 'bg-[color:var(--theme-accent)]/45 border-[color:var(--theme-accent)]/50 text-foreground';
       case 4: return 'bg-[color:var(--theme-accent)] border-[color:var(--theme-accent)] text-[color:var(--theme-background)]';

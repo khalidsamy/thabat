@@ -104,7 +104,7 @@ const LinkingModal = ({ isOpen, onClose, nextSurah }) => {
                    {!isRevealed ? (
                       <button
                         onClick={() => setIsRevealed(true)}
-                        className="w-full h-16 rounded-2xl bg-emerald-500 text-white font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 hover:bg-emerald-600 active:scale-[0.98] transition-all flex items-center justify-center gap-3"
+                        className="w-full h-16 rounded-2xl bg-[color:var(--theme-accent-fill)] text-white font-black uppercase tracking-[0.2em] shadow-xl shadow-emerald-500/20 hover:bg-[color:var(--theme-accent-fill-hover)] active:scale-[0.98] transition-all flex items-center justify-center gap-3"
                       >
                         <Eye className="h-5 w-5" />
                         {tr('Check Thabat (Reveal)', 'تحقّق مع ثبات (اكشف)')}

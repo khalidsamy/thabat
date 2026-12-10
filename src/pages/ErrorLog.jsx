@@ -226,7 +226,7 @@ const ErrorLog = () => {
               <h1 className="text-xl font-bold text-foreground tracking-tight leading-none mb-1">
                 {tr('Error Log', 'كراسة الأخطاء')}
               </h1>
-              <p className="text-sm font-bold text-slate-500 uppercase tracking-widest">{tr('Hifz Error Log', 'سجل أخطاء الحفظ')} — {tr('cure your mistakes', 'عالج أخطاءك')}</p>
+              <p className="text-sm font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest">{tr('Hifz Error Log', 'سجل أخطاء الحفظ')} — {tr('cure your mistakes', 'عالج أخطاءك')}</p>
             </div>
           </div>
         </div>
@@ -247,7 +247,7 @@ const ErrorLog = () => {
                 { name: 'juzNumber', label: 'Juz #', labelAr: 'الجزء', placeholder: '1–30' },
               ].map(({ name, label, labelAr, placeholder, placeholderAr, required }) => (
                 <div key={name}>
-                  <label htmlFor={`error-${name}`} className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                  <label htmlFor={`error-${name}`} className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-2 uppercase tracking-widest px-1">
                     {isAr ? labelAr : label}{required && <span className="text-rose-500 ms-1">*</span>}
                   </label>
                   <input id={`error-${name}`}
@@ -281,7 +281,7 @@ const ErrorLog = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
               <div>
-                <label htmlFor="errorlog-11493" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                <label htmlFor="errorlog-11493" className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-2 uppercase tracking-widest px-1">
                   {tr('Error Type', 'نوع الخطأ')} <span className="text-rose-500 ms-1">*</span>
                 </label>
                 <select id="errorlog-11493"
@@ -299,7 +299,7 @@ const ErrorLog = () => {
               </div>
 
               <div>
-                <label htmlFor="errorlog-12325" className="block text-[10px] font-black text-slate-500 mb-2 uppercase tracking-widest px-1">
+                <label htmlFor="errorlog-12325" className="block text-[10px] font-black text-[color:var(--theme-text-muted)] mb-2 uppercase tracking-widest px-1">
                   {tr('Your Note', 'ملاحظتك')}
                 </label>
                 <input id="errorlog-12325"
@@ -329,7 +329,7 @@ const ErrorLog = () => {
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-black text-foreground uppercase tracking-tight">{tr('Active Errors', 'الأخطاء النشطة')}</h2>
             {errors.length > 0 && (
-                <span className="bg-rose-500 text-white text-xs font-black px-3 py-1 rounded-full shadow-lg shadow-rose-500/20">
+                <span className="bg-rose-500 text-foreground text-xs font-black px-3 py-1 rounded-full shadow-lg shadow-rose-500/20">
                     {errors.length} Sessions
                 </span>
             )}
@@ -343,7 +343,7 @@ const ErrorLog = () => {
             <div className="text-center py-24 bg-card/40 rounded-2xl border border-dashed border-[color:var(--theme-border)] shadow-sm">
               <BookOpen className="h-16 w-16 text-slate-700 mx-auto mb-4" />
               <p className="text-foreground font-black text-lg">{tr('No active errors logged yet.', 'لا توجد أخطاء مسجلة بعد.')}</p>
-              <p className="text-sm text-slate-500 mt-2 max-w-sm mx-auto">{tr("Use the system above to log your first mistake, it's the first step to curing it!", 'استخدم النموذج أعلاه لتسجيل أول خطأ، فهي الخطوة الأولى لعلاجه!')}</p>
+              <p className="text-sm text-[color:var(--theme-text-muted)] mt-2 max-w-sm mx-auto">{tr("Use the system above to log your first mistake, it's the first step to curing it!", 'استخدم النموذج أعلاه لتسجيل أول خطأ، فهي الخطوة الأولى لعلاجه!')}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 gap-6">
@@ -356,10 +356,10 @@ const ErrorLog = () => {
                   >
                     {/* Left: Location Badge */}
                     <div className="flex-shrink-0 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-2xl p-4 text-center min-w-[80px] shadow-sm">
-                      <p className="text-[10px] text-slate-500 font-black uppercase tracking-widest mb-1">
+                      <p className="text-[10px] text-[color:var(--theme-text-muted)] font-black uppercase tracking-widest mb-1">
                         {err.location.surahName}
                       </p>
-                      <p className="text-xl font-bold text-white">
+                      <p className="text-xl font-bold text-foreground">
                         {err.location.ayahNumber}
                       </p>
                       <p className="text-[10px] text-emerald-400 font-black uppercase tracking-widest">Ayah</p>
@@ -375,16 +375,16 @@ const ErrorLog = () => {
                       <div className="flex flex-wrap items-center gap-3">
                         <ErrorTypeBadge value={err.errorType} lang={i18n.language} />
                         {err.note && (
-                          <span className="text-sm font-bold text-slate-500 italic px-2 border-s-2 border-[color:var(--theme-border)]">"{err.note}"</span>
+                          <span className="text-sm font-bold text-[color:var(--theme-text-muted)] italic px-2 border-s-2 border-[color:var(--theme-border)]">"{err.note}"</span>
                         )}
                       </div>
                       <div className="flex items-center gap-4 mt-6">
-                        <div className={`flex items-center gap-2 text-[10px] font-black uppercase tracking-widest ${due.urgent ? 'text-rose-500' : 'text-slate-500'}`}>
+                        <div className={`flex items-center gap-2 text-[10px] font-black uppercase tracking-widest ${due.urgent ? 'text-rose-500' : 'text-[color:var(--theme-text-muted)]'}`}>
                           <Clock className="h-4 w-4" />
                           {due.label}
                         </div>
                         <div className="h-1 w-1 rounded-full bg-white/10" />
-                        <span className="text-[10px] font-black text-slate-500 uppercase tracking-widest">
+                        <span className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest">
                           {err.srs.consecutiveCorrect}/{5} Mastery Level
                         </span>
                       </div>

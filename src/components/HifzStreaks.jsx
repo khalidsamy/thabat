@@ -66,7 +66,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
             {onVisualize && (
                 <button 
                     onClick={onVisualize}
-                    className="p-3 bg-slate-800 text-white rounded-2xl hover:bg-emerald-500 hover:text-white transition-all shadow-xl shadow-black/5 border border-[color:var(--theme-border)] active:scale-95 group/btn"
+                    className="p-3 bg-slate-800 text-white rounded-2xl hover:bg-[color:var(--theme-accent-fill)] hover:text-white transition-all shadow-xl shadow-black/5 border border-[color:var(--theme-border)] active:scale-95 group/btn"
                     title={tr('Visualize Surah', 'تصوّر السورة')}
                 >
                     <Sparkles className="h-5 w-5 group-hover/btn:animate-spin" />

@@ -80,7 +80,7 @@ const VoiceRecitation = ({ onComplete }) => {
                     >
                         {t('voice.listening')}
                         {masteryScore && (
-                          <span className="ms-2 px-2 py-0.5 bg-emerald-500 text-white text-[10px] rounded-full shadow-lg shadow-emerald-500/30 animate-bounce">
+                          <span className="ms-2 px-2 py-0.5 bg-[color:var(--theme-accent-fill)] text-white text-[10px] rounded-full shadow-lg shadow-emerald-500/30 animate-bounce">
                             {masteryScore}%
                           </span>
                         )}

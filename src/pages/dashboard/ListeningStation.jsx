@@ -217,7 +217,7 @@ const DesktopPlayer = ({
           type="button"
           onClick={onTogglePlay}
           disabled={!selectedSurahMeta || isLoadingAudio}
-          className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 transition-all hover:bg-emerald-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-14 w-14 items-center justify-center rounded-full bg-[color:var(--theme-accent-fill)] text-white shadow-lg shadow-emerald-500/20 transition-all hover:bg-[color:var(--theme-accent-fill-hover)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoadingAudio ? <Loader2 className="h-5 w-5 animate-spin" /> : isPlaying ? <Pause className="h-6 w-6" /> : <Play className="h-6 w-6" />}
         </button>
@@ -294,7 +294,7 @@ const MobilePlayerSheet = ({
           type="button"
           onClick={onTogglePlay}
           disabled={!selectedSurahMeta || isLoadingAudio}
-          className="flex h-11 w-11 items-center justify-center rounded-full bg-emerald-500 text-white shadow-lg shadow-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex h-11 w-11 items-center justify-center rounded-full bg-[color:var(--theme-accent-fill)] text-white shadow-lg shadow-emerald-500/20 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {isLoadingAudio ? <Loader2 className="h-4 w-4 animate-spin" /> : isPlaying ? <Pause className="h-5 w-5" /> : <Play className="h-5 w-5 translate-x-[1px]" />}
         </button>
@@ -950,7 +950,7 @@ const ListeningStation = (props) => {
                     </h2>
                     <button 
                         onClick={() => setIsReadingMode(!isReadingMode)}
-                        className={`flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${isReadingMode ? 'bg-emerald-500 text-white' : 'bg-zinc-800 text-zinc-400'}`}
+                        className={`flex items-center gap-2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest transition-all ${isReadingMode ? 'bg-[color:var(--theme-accent-fill)] text-white' : 'bg-zinc-800 text-zinc-400'}`}
                     >
                         {isReadingMode ? <Book className="h-3 w-3" /> : <Layout className="h-3 w-3" />}
                         {isReadingMode ? (isArabic ? 'وضع القراءة' : 'Mushaf View') : (isArabic ? 'وضع القوائم' : 'List View')}
@@ -1039,7 +1039,7 @@ const ListeningStation = (props) => {
                     >
                       <div className="flex items-start gap-4">
                         <span className={`mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-black ${
-                          active ? 'bg-emerald-500 text-white' : 'bg-[color:var(--theme-surface-muted)] text-foreground'
+                          active ? 'bg-[color:var(--theme-accent-fill)] text-white' : 'bg-[color:var(--theme-surface-muted)] text-foreground'
                         }`}>
                           {ayah.numberInSurah === 0 ? 'ث' : ayah.numberInSurah}
                         </span>
