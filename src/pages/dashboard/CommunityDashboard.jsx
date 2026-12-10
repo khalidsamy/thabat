@@ -148,7 +148,7 @@ const CommunityDashboard = (props) => {
                     className="h-full rounded-full bg-[color:var(--theme-accent)]"
                   />
                </div>
-               <p className="text-center text-xs font-bold text-slate-500 italic">
+               <p className="text-center text-xs font-bold text-[color:var(--theme-text-muted)] italic">
                   {isArabic 
                     ? '"وتعاونوا على البر والتقوى..." - فلنصل للهدف معاً!' 
                     : '"Help one another in acts of piety and righteousness..." — Let’s reach it together!'}
@@ -181,7 +181,7 @@ const CommunityDashboard = (props) => {
                       </div>
                       <div className="min-w-0">
                          <p className="text-xs font-bold text-white truncate">{activity.anonymizedName}</p>
-                         <p className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">{activity.milestoneValue}</p>
+                         <p className="text-[10px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest">{activity.milestoneValue}</p>
                       </div>
                    </div>
                    
@@ -195,7 +195,7 @@ const CommunityDashboard = (props) => {
                         className={`flex items-center gap-2 px-3 py-1.5 rounded-xl transition-all ${
                           activity.cheeredBy?.includes(user?._id)
                             ? 'bg-amber-500 text-white' 
-                            : 'bg-white/5 text-slate-500 hover:text-white hover:bg-white/10'
+                            : 'bg-white/5 text-[color:var(--theme-text-muted)] hover:text-white hover:bg-white/10'
                         }`}
                       >
                          <span className="text-[10px] font-bold">{activity.cheersCount || 0}</span>
@@ -261,7 +261,7 @@ const CommunityDashboard = (props) => {
                     </div>
                  </div>
                  <div className="hidden sm:block text-right">
-                    <p className="text-[9px] font-bold text-slate-500 uppercase tracking-widest mb-1">Rank</p>
+                    <p className="text-[9px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest mb-1">Rank</p>
                     <p className="text-xs font-bold text-white">{idx === 0 ? tr('Gold', 'ذهبي') : idx === 1 ? tr('Silver', 'فضي') : idx === 2 ? tr('Bronze', 'برونزي') : tr('Warrior', 'محارب')}</p>
                  </div>
                </div>
@@ -292,7 +292,7 @@ const CommunityDashboard = (props) => {
                <p className="text-amber-200 font-bold text-lg uppercase tracking-tight">
                  {isArabic ? 'أكمل وردك أولاً لتشارك!' : 'Daily Goal Required'}
                </p>
-               <p className="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] leading-relaxed">
+               <p className="text-[10px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-[0.2em] leading-relaxed">
                   {isArabic 
                     ? 'أتمم وردك اليومي لتتمكن من مشاركة تأملاتك الروحانية مع المجتمع.'
                     : 'Complete your daily Hifz target to unlock spiritual sharing.'}
@@ -308,7 +308,7 @@ const CommunityDashboard = (props) => {
                 className="w-full h-40 bg-[color:var(--theme-surface-muted)] shadow-inner rounded-2xl p-6 text-foreground border-none focus:ring-4 focus:ring-emerald-500/10 transition-all resize-none font-bold text-xl leading-relaxed text-center"
               />
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
+                <span className="text-[10px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest">
                   {newReflection.length} / 200
                 </span>
                 <Button 
@@ -341,13 +341,13 @@ const CommunityDashboard = (props) => {
                           {reflection.userName.charAt(0).toUpperCase()}
                        </div>
                        <span className="text-sm font-bold text-white">{reflection.userName}</span>
-                        <span className="text-[10px] text-slate-500">• {new Date(reflection.createdAt).toLocaleDateString()}</span>
+                        <span className="text-[10px] text-[color:var(--theme-text-muted)]">• {new Date(reflection.createdAt).toLocaleDateString()}</span>
                     </div>
                     <p className="text-slate-200 leading-relaxed font-bold italic">
                       "{reflection.content}"
                     </p>
                   </div>
-                  <button className="shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-white/5 text-slate-500 hover:text-rose-400 transition-colors">
+                  <button className="shrink-0 flex flex-col items-center gap-1.5 p-3 rounded-2xl bg-white/5 text-[color:var(--theme-text-muted)] hover:text-rose-400 transition-colors">
                     <Heart className="h-5 w-5" />
                     <span className="text-[10px] font-bold">{reflection.duaCount}</span>
                   </button>
@@ -391,7 +391,7 @@ const CommunityDashboard = (props) => {
              className={`flex items-center gap-2 px-6 py-4 rounded-2xl text-xs font-bold uppercase tracking-widest transition-all ${
                activeTab === tab.id 
                  ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' 
-                 : 'bg-white/5 text-slate-500 hover:bg-white/10'
+                 : 'bg-white/5 text-[color:var(--theme-text-muted)] hover:bg-white/10'
              }`}
            >
              <tab.icon className="h-4 w-4" />
@@ -404,7 +404,7 @@ const CommunityDashboard = (props) => {
         {isLoading ? (
           <div className="flex flex-col items-center justify-center py-20 gap-4">
              <div className="animate-spin rounded-full h-12 w-12 border-4 border-emerald-500 border-t-transparent" />
-             <p className="text-slate-500 font-bold animate-pulse uppercase text-xs tracking-widest">{tr('Gathering the Ummah...', 'جارٍ جمع الأمة...')}</p>
+             <p className="text-[color:var(--theme-text-muted)] font-bold animate-pulse uppercase text-xs tracking-widest">{tr('Gathering the Ummah...', 'جارٍ جمع الأمة...')}</p>
           </div>
         ) : (
           <div className="space-y-12">

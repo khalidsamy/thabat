@@ -38,6 +38,10 @@ const Dashboard = () => {
   // slow profile fetch makes a finished account look unfinished, and Home shows
   // the onboarding wizard to someone who already completed it.
   const [profileLoaded, setProfileLoaded] = useState(false);
+  // The backend sleeps on the free tier, so a first load can sit here for a
+  // while. After eight seconds say why, and after twenty-five offer a way out
+  // instead of leaving the user watching a spinner.
+  const [loadStage, setLoadStage] = useState(0);
 
   useEffect(() => {
     if (authUser) setUser(authUser);
@@ -155,6 +159,19 @@ const Dashboard = () => {
 
   useEffect(() => { loadInitialData(); }, [loadInitialData]);
 
+  useEffect(() => {
+    if (!isLoading) {
+      setLoadStage(0);
+      return undefined;
+    }
+    const wakeHint = setTimeout(() => setLoadStage(1), 8000);
+    const escape = setTimeout(() => setLoadStage(2), 25000);
+    return () => {
+      clearTimeout(wakeHint);
+      clearTimeout(escape);
+    };
+  }, [isLoading]);
+
   const fireConfetti = useCallback(() => {
     const end = Date.now() + 1500;
     const colors = ['#10B981', '#F59E0B', '#FFFFFF'];
@@ -261,11 +278,33 @@ const Dashboard = () => {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center">
         <Loader2 className="h-10 w-10 text-emerald-500 animate-spin" />
         <p className="text-foreground font-black text-lg animate-pulse">
           {(typeof t === 'function' ? t('dashboard.syncing') : null) || 'جاري المزامنة...'}
         </p>
+        {loadStage >= 1 && (
+          <p className="max-w-xs text-xs font-bold text-[color:var(--theme-text-muted)]">
+            {(typeof t === 'function' ? t('dashboard.waking') : null) || 'الخادم يستيقظ الآن، قد يستغرق التحميل دقيقة في أول مرة.'}
+          </p>
+        )}
+        {loadStage >= 2 && (
+          <div className="mt-2 flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => loadInitialData()}
+              className="rounded-xl bg-[color:var(--theme-accent)] px-4 py-2 text-sm font-black text-white"
+            >
+              {(typeof t === 'function' ? t('dashboard.retry') : null) || 'إعادة المحاولة'}
+            </button>
+            <a
+              href="/login"
+              className="text-sm font-bold text-[color:var(--theme-text-muted)] underline"
+            >
+              {(typeof t === 'function' ? t('dashboard.signin_again') : null) || 'تسجيل الدخول من جديد'}
+            </a>
+          </div>
+        )}
       </div>
     );
   }

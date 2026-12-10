@@ -35,7 +35,7 @@ const RECITERS = [
     name: 'Al-Minshawi',
     arabicName: 'المنشاوي',
     avatar: 'من',
-    tone: 'bg-amber-600',
+    tone: 'bg-amber-700',
   },
   {
     id: 'husary',

@@ -43,13 +43,13 @@ const HifzProgress = ({ current = 0, total = 604, label = "Hifz Journey" }) => {
         {/* Percentage Text */}
         <div className="absolute flex flex-col items-center">
           <span className="text-3xl font-black text-foreground">{percentage}%</span>
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">{tr('Complete', 'مكتمل')}</span>
+          <span className="text-[10px] font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest leading-none">{tr('Complete', 'مكتمل')}</span>
         </div>
       </div>
 
       <div className="mt-4 text-center">
         <h4 className="text-sm font-bold text-foreground">{label}</h4>
-        <p className="text-xs text-slate-400 mt-1">
+        <p className="text-xs text-[color:var(--theme-text-muted)] mt-1">
           {tr(`${current} of ${total} Pages`, `${current} من ${total} صفحة`)}
         </p>
       </div>

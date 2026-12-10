@@ -32,7 +32,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
   return (
     <motion.div variants={itemVariants} className="lg:col-span-12">
       <div className="glass-card rounded-2xl p-8 sm:p-10 relative overflow-hidden group">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/5 blur-[100px] rounded-full -mr-40 -mt-40 transition-transform duration-1000 group-hover:scale-110" />
+        <div className="absolute top-0 right-0 w-80 h-80 bg-[color:var(--theme-accent-soft)] blur-[100px] rounded-full -mr-40 -mt-40 transition-transform duration-1000 group-hover:scale-110" />
         
         <div className="relative flex flex-col md:flex-row md:items-center justify-between gap-8 mb-10">
           <div>
@@ -40,33 +40,33 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
               <span className="text-[10px] font-black uppercase tracking-[0.3em] text-emerald-500">{tr("Today's Mission", 'مهمة اليوم')}</span>
               <div className="h-px w-12 bg-emerald-500/30"></div>
             </div>
-            <h2 className="text-3xl font-black text-white tracking-tight">{tr('Your Spiritual Goals', 'أهدافك الإيمانية')}</h2>
+            <h2 className="text-3xl font-black text-foreground tracking-tight">{tr('Your Spiritual Goals', 'أهدافك الإيمانية')}</h2>
           </div>
           
           <div className="flex items-center gap-6">
             {/* Weekly Streak Dots */}
             <div className="flex flex-col items-center gap-2">
-              <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest leading-none">{tr('Weekly Streak', 'سلسلة الأسبوع')}</p>
+              <p className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest leading-none">{tr('Weekly Streak', 'سلسلة الأسبوع')}</p>
               <div className="flex gap-1.5">
                 {last7Days.map((active, i) => (
                   <div 
                     key={i} 
                     className={`w-2.5 h-2.5 rounded-full ${
-                      active ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'bg-white/10'
-                    } ${i === 6 ? 'scale-125 border border-white/20' : ''}`}
+                      active ? 'bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]' : 'bg-[color:var(--theme-border)]'
+                    } ${i === 6 ? 'scale-125 border border-[color:var(--theme-border-strong)]' : ''}`}
                   />
                 ))}
               </div>
             </div>
 
-            <div className="flex items-center gap-4 bg-white/5 p-2 rounded-2xl border border-[color:var(--theme-border)]">
+            <div className="flex items-center gap-4 bg-[color:var(--theme-surface-muted)] p-2 rounded-2xl border border-[color:var(--theme-border)]">
               <div className="px-4 py-2 bg-emerald-500/10 rounded-xl border border-emerald-500/20">
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">{tr('Focus', 'التركيز')}</p>
+                <p className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mb-0.5">{tr('Focus', 'التركيز')}</p>
                 <p className="text-sm font-black text-emerald-400 capitalize">{({ new: tr('New hifz', 'حفظ جديد'), review: tr('Review', 'مراجعة'), stability: tr('Stability', 'تثبيت') }[mission.part2?.type.toLowerCase()] || mission.part2?.type)}</p>
               </div>
               <div className="px-4 py-2 hidden sm:block">
-                <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-0.5">{tr('Level', 'المستوى')}</p>
-                <p className="text-sm font-black text-white">{mission.part1?.tag || tr('Balanced', 'متوازن')}</p>
+                <p className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mb-0.5">{tr('Level', 'المستوى')}</p>
+                <p className="text-sm font-black text-foreground">{mission.part1?.tag || tr('Balanced', 'متوازن')}</p>
               </div>
             </div>
           </div>
@@ -80,8 +80,8 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
               onClick={() => handleTaskClick(task.type)}
               className={`p-6 rounded-2xl border-2 transition-all cursor-pointer relative overflow-hidden group/task ${
                 task.completed 
-                  ? 'border-emerald-500/30 bg-emerald-500/5' 
-                  : 'border-[color:var(--theme-border)] bg-white/[0.03] hover:border-emerald-500/20'
+                  ? 'border-emerald-500/30 bg-[color:var(--theme-accent-soft)]' 
+                  : 'border-[color:var(--theme-border)] bg-[color:var(--theme-inset)] hover:border-emerald-500/20'
               }`}
             >
               {task.completed && (
@@ -92,30 +92,30 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
 
               <div className="flex items-start gap-5">
                 <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${
-                  task.completed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-white/5 text-slate-500'
+                  task.completed ? 'bg-emerald-500/20 text-emerald-400' : 'bg-[color:var(--theme-surface-muted)] text-[color:var(--theme-text-muted)]'
                 }`}>
                   {task.type === 'REVIEW' ? <ShieldCheck className="h-7 w-7" /> : <Zap className="h-7 w-7" />}
                 </div>
                 
                 <div className="flex-1 min-w-0">
                   <p className={`text-[10px] font-black uppercase tracking-widest mb-1 ${
-                    task.completed ? 'text-emerald-500/80' : 'text-slate-500'
+                    task.completed ? 'text-emerald-500/80' : 'text-[color:var(--theme-text-muted)]'
                   }`}>
                     {task.tag}
                   </p>
-                  <h4 className="text-xl font-black text-white truncate mb-1">{task.title}</h4>
-                  <p className="text-sm text-slate-400 leading-relaxed truncate">{task.description}</p>
+                  <h4 className="text-xl font-black text-foreground truncate mb-1">{task.title}</h4>
+                  <p className="text-sm text-[color:var(--theme-text-muted)] leading-relaxed truncate">{task.description}</p>
                 </div>
               </div>
 
               <div className="mt-6 pt-6 border-t border-[color:var(--theme-border)] flex items-center justify-between">
                 <span className={`text-[10px] font-black uppercase tracking-[0.15em] ${
-                  task.completed ? 'text-emerald-400' : 'text-slate-500'
+                  task.completed ? 'text-emerald-400' : 'text-[color:var(--theme-text-muted)]'
                 }`}>
                   {task.completed ? tr('Completed', 'مكتملة') : tr('Start Task', 'ابدأ المهمة')}
                 </span>
                 <ArrowRight className={`h-4 w-4 transition-transform ${
-                  task.completed ? 'text-emerald-500' : 'text-slate-700 group-hover/task:translate-x-1 group-hover/task:text-emerald-500'
+                  task.completed ? 'text-emerald-500' : 'text-[color:var(--theme-text-soft)] group-hover/task:translate-x-1 group-hover/task:text-emerald-500'
                 }`} />
               </div>
             </motion.div>
@@ -124,7 +124,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
 
         {!mission.part1 && !mission.part2 && (
           <div className="text-center py-12">
-            <p className="text-slate-500 font-bold">{tr('No tasks generated. Complete the setup wizard.', 'لا توجد مهام بعد. أكمل معالج الإعداد.')}</p>
+            <p className="text-[color:var(--theme-text-muted)] font-bold">{tr('No tasks generated. Complete the setup wizard.', 'لا توجد مهام بعد. أكمل معالج الإعداد.')}</p>
           </div>
         )}
       </div>

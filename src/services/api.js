@@ -76,6 +76,8 @@ const retryRequest = (config) =>
   });
 
 api.interceptors.request.use((config) => {
+  // Remembered so the retry below can tell a fast 502 from a long timeout.
+  config._startedAt = Date.now();
   const token = localStorage.getItem('thabat_token');
   config.headers = config.headers || {};
   if (token) config.headers.Authorization = `Bearer ${token}`;
@@ -96,7 +98,11 @@ api.interceptors.response.use(
 
     // Single automatic retry on network timeout or 502/503 (Railway cold start)
     const status = error.response?.status;
-    const isRetryable = !error.response || status === 502 || status === 503 || status === 504;
+    // A request that already waited out the 90s timeout is not retried: retrying
+    // it would hold the loading screen for around three minutes.
+    const elapsed = error.config?._startedAt ? Date.now() - error.config._startedAt : 0;
+    const isRetryable =
+      (!error.response || status === 502 || status === 503 || status === 504) && elapsed < 20000;
     if (isRetryable && error.config && !error.config._retried) {
       error.config._retried = true;
       try {

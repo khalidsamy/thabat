@@ -254,7 +254,7 @@ const RecitePremium = (props) => {
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-400"><SlidersHorizontal className="h-5 w-5" /></span>
             <span className="text-left">
               <span className="block text-sm font-black">{isArabic ? 'إعداد الجلسة' : 'Session Setup'}</span>
-              <span className="block text-xs text-slate-500">{targetVerses.length > 0 ? (isArabic ? `تم تحميل ${targetVerses.length} آية` : `Loaded ${targetVerses.length} ayahs`) : (isArabic ? 'اختر السورة والآيات' : 'Select Surah')}</span>
+              <span className="block text-xs text-[color:var(--theme-text-muted)]">{targetVerses.length > 0 ? (isArabic ? `تم تحميل ${targetVerses.length} آية` : `Loaded ${targetVerses.length} ayahs`) : (isArabic ? 'اختر السورة والآيات' : 'Select Surah')}</span>
             </span>
           </span>
           <ChevronDown className={`h-5 w-5 transition-transform ${shouldShowSelector ? 'rotate-180' : ''}`} />
@@ -273,15 +273,15 @@ const RecitePremium = (props) => {
                 </div>
                 <div className="space-y-4">
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[color:var(--theme-text-muted)]" />
                     <input type="text" value={surahSearch} onChange={e => setSurahSearch(e.target.value)} placeholder={isArabic ? 'ابحث عن سورة...' : 'Search Surah'} className="surface-input h-11 w-full rounded-xl pl-10 pr-3 text-sm outline-none" />
                   </div>
                   <select dir="ltr" aria-label={tr('Select Surah', 'اختر سورة')} value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
                     {filteredSurahs.map(s => <option key={s.number} value={s.number} dir={isArabic ? 'rtl' : 'ltr'}>{s.number}. {isArabic ? (s.name || s.englishName) : s.englishName}</option>)}
                   </select>
                   <div className="grid grid-cols-2 gap-3">
-                    <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-slate-500 px-1">{isArabic ? 'من' : 'From'}</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
-                    <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-slate-500 px-1">{isArabic ? 'إلى' : 'To'}</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
+                    <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] px-1">{isArabic ? 'من' : 'From'}</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
+                    <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] px-1">{isArabic ? 'إلى' : 'To'}</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                   </div>
                   <button onClick={loadVerses} disabled={isLoadingVerses} className="w-full h-12 bg-emerald-500 text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
                     {isLoadingVerses ? <RefreshCw className="h-5 w-5 animate-spin" /> : <><Sparkles className="h-4 w-4" /> {isArabic ? 'تحميل الآيات' : 'Load Ayahs'}</>}
@@ -290,7 +290,7 @@ const RecitePremium = (props) => {
               </div>
               <div className="glass-card rounded-2xl p-6">
                  <p className="text-[10px] font-black uppercase text-emerald-500/70">{isArabic ? 'دقة التلاوة' : 'Accuracy'}</p>
-                 <div className="mt-3 flex items-end justify-between"><p className="text-4xl font-black text-emerald-400">{masteryScore}%</p><p className="text-[10px] text-slate-500 uppercase">{isListening ? tr('Live', 'مباشر') : tr('Ready', 'جاهز')}</p></div>
+                 <div className="mt-3 flex items-end justify-between"><p className="text-4xl font-black text-emerald-400">{masteryScore}%</p><p className="text-[10px] text-[color:var(--theme-text-muted)] uppercase">{isListening ? tr('Live', 'مباشر') : tr('Ready', 'جاهز')}</p></div>
                  <div className="mt-4 h-1.5 bg-black/20 rounded-full overflow-hidden"><motion.div animate={{ width: `${masteryScore}%` }} className="h-full bg-emerald-500" /></div>
               </div>
             </motion.div>

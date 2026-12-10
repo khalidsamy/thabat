@@ -35,6 +35,25 @@ Everything runs in the browser on the Web Speech API (`SpeechRecognition`, `ar-S
 
 The UI follows one direction: a quiet mushaf margin. Paper surfaces, hairline rules, one green ink for anything active, amber kept for the heart and streak only. No glass, no glow, no gradients, flat cards, one radius scale, one type scale. Colour, radius, spacing and shadow come from CSS variables in `src/index.css` (with dark and light mappings in `src/styles/theme.css`) so screens never hardcode palette values. Navigation on a phone is a single docked tab bar (Home, Recite, Listen, Progress, More); there are no floating action buttons.
 
+## Contrast and theming rules
+
+Every colour comes from a token, and every token has a light and a dark value, so text never sits on a surface that cannot carry it. Two rules follow from that:
+
+- Text on a themed surface uses `text-foreground`, `text-[color:var(--theme-text-muted)]` or `text-[color:var(--theme-text-soft)]`. Never a fixed `text-white` or `text-slate-500`, which only work in one mode.
+- Fills use `bg-[color:var(--theme-surface-muted)]`, `bg-[color:var(--theme-inset)]` or `bg-[color:var(--theme-accent-soft)]` instead of `bg-white/5` and friends.
+
+The screens were checked with a contrast audit at 390 wide in both themes: dashboard, recite, listen, progress, community and profile. Text that belongs to a permanently dark panel is the exception, because it is designed for one mode only.
+
+Known open item: the green family in `src/index.css` maps to `--theme-accent`, which is bright in dark mode, so a filled button using `bg-emerald-500 text-white` sits at about 1.9:1 in dark. The fix is one `--theme-accent-fill` token (a darker green that carries white text in both modes) plus the call sites that pair an emerald fill with white text.
+
+## Headers
+
+`vercel.json` sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: DENY` and a `Permissions-Policy` that keeps the microphone available for the recitation screen and turns everything else off. Vercel adds HSTS itself.
+
+## Loading state
+
+The dashboard shows a syncing screen while `/progress` and `/profile` answer. Because the free backend sleeps, the screen explains the wait after eight seconds and, after twenty-five, offers a retry and a way back to the login page, so it can never leave someone watching a spinner. A request that has already waited out the 90-second timeout is not retried, which used to be able to stretch that wait to about three minutes.
+
 ## Run locally
 
 Requirements: Node.js 18+ and npm.

@@ -138,7 +138,7 @@ const Profile = () => {
           <h1 className="text-xl font-bold text-foreground tracking-tight mb-2">
             {tr('Account Settings', 'إعدادات الحساب')}
           </h1>
-          <p className="text-sm font-bold text-slate-500 uppercase tracking-widest leading-relaxed">
+          <p className="text-sm font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest leading-relaxed">
             {tr('Manage your personal data and Hifz commitment.', 'أدر بياناتك الشخصية والتزامك في الحفظ.')}
           </p>
         </div>
@@ -152,7 +152,7 @@ const Profile = () => {
               </div>
               <div>
                 <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Personal Information', 'المعلومات الشخصية')}</h2>
-                <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Manage your identity and export progress', 'أدر هويتك وصدّر تقدمك')}</p>
+                <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Manage your identity and export progress', 'أدر هويتك وصدّر تقدمك')}</p>
               </div>
             </div>
             <button
@@ -184,7 +184,7 @@ const Profile = () => {
                 {tr('Email Address', 'البريد الإلكتروني')}
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-slate-500">
+                <div className="absolute inset-y-0 start-0 flex items-center ps-3.5 pointer-events-none text-[color:var(--theme-text-muted)]">
                   <Mail className="h-4 w-4" />
                 </div>
                 <input id="profile-7028"
@@ -194,7 +194,7 @@ const Profile = () => {
                   className="appearance-none block w-full py-3.5 ps-11 pe-4 border rounded-xl shadow-sm bg-[color:var(--theme-surface-muted)] text-foreground text-sm border-[color:var(--theme-border)] cursor-not-allowed opacity-70"
                 />
               </div>
-              <p dir="ltr" className="mt-1.5 text-xs text-slate-500 opacity-70">
+              <p dir="ltr" className="mt-1.5 text-xs text-[color:var(--theme-text-muted)] opacity-70">
                 {tr('Email cannot be changed for security reasons.', 'لا يمكن تغيير البريد الإلكتروني لأسباب أمنية.')}
               </p>
             </div>
@@ -217,7 +217,7 @@ const Profile = () => {
             </div>
             <div>
               <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Mission Goal', 'هدف المهمة')} ({tr('Daily Wird', 'الورد اليومي')})</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Select your daily revision intensity', 'اختر كثافة مراجعتك اليومية')}</p>
+              <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Select your daily revision intensity', 'اختر كثافة مراجعتك اليومية')}</p>
             </div>
           </div>
 
@@ -247,7 +247,7 @@ const Profile = () => {
                         <CheckCircle className="h-4 w-4 text-emerald-400" />
                     )}
                   </div>
-                  <p className="text-[9px] font-bold text-slate-500 mt-1 uppercase tracking-widest">{tr(plan.sub, plan.subAr)}</p>
+                  <p className="text-[9px] font-bold text-[color:var(--theme-text-muted)] mt-1 uppercase tracking-widest">{tr(plan.sub, plan.subAr)}</p>
                 </button>
               ))}
             </div>
@@ -269,7 +269,7 @@ const Profile = () => {
             </div>
             <div>
               <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Hifz Achievements', 'إنجازات الحفظ')}</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Your spiritual milestones and honors', 'محطاتك وأوسمتك الإيمانية')}</p>
+              <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Your spiritual milestones and honors', 'محطاتك وأوسمتك الإيمانية')}</p>
             </div>
           </div>
 
@@ -288,7 +288,7 @@ const Profile = () => {
                         ? `bg-${badge.color}-500/20 border-2 border-${badge.color}-500 shadow-[0_0_20px_rgba(0,0,0,0.3)]` 
                         : 'bg-white/5 border border-[color:var(--theme-border)] grayscale opacity-40'
                     }`}>
-                      <Icon className={`w-8 h-8 sm:w-10 sm:h-10 ${isUnlocked ? `text-${badge.color}-400` : 'text-slate-500'}`} />
+                      <Icon className={`w-8 h-8 sm:w-10 sm:h-10 ${isUnlocked ? `text-${badge.color}-400` : 'text-[color:var(--theme-text-muted)]'}`} />
                       
                       {/* Unlock Glow */}
                       {isUnlocked && (
@@ -320,7 +320,7 @@ const Profile = () => {
                       <h4 className={`text-xs sm:text-sm font-black uppercase tracking-tight ${isUnlocked ? 'text-white' : 'text-slate-600'}`}>
                         {t(badge.nameKey)}
                       </h4>
-                      <p className="text-[9px] font-bold text-slate-500 leading-tight px-1 uppercase tracking-tighter">
+                      <p className="text-[9px] font-bold text-[color:var(--theme-text-muted)] leading-tight px-1 uppercase tracking-tighter">
                         {t(badge.descKey)}
                       </p>
                     </div>
@@ -346,18 +346,18 @@ const Profile = () => {
             </div>
             <div>
               <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Exam Readiness', 'الجاهزية للاختبار')}</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Random test performance history', 'سجل أداء الاختبارات العشوائية')}</p>
+              <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Random test performance history', 'سجل أداء الاختبارات العشوائية')}</p>
             </div>
           </div>
 
           <div className="px-4 py-5">
             <div className="grid grid-cols-2 gap-6 mb-8">
                <div className="p-6 bg-white/[0.03] rounded-2xl border border-[color:var(--theme-border)] text-center">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{tr('Total Tests', 'إجمالي الاختبارات')}</p>
+                  <p className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mb-1">{tr('Total Tests', 'إجمالي الاختبارات')}</p>
                   <p className="text-xl font-bold text-white">{examsTotal}</p>
                </div>
                <div className="p-6 bg-white/[0.03] rounded-2xl border border-[color:var(--theme-border)] text-center">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">{tr('Success Rate', 'نسبة النجاح')}</p>
+                  <p className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mb-1">{tr('Success Rate', 'نسبة النجاح')}</p>
                   <p className="text-xl font-bold text-emerald-400">
                     {examRate}%
                   </p>
@@ -367,7 +367,7 @@ const Profile = () => {
             {user?.examHistory?.length > 0 ? (
               <div className="space-y-3">
                 <div className="mb-3 flex items-center justify-between">
-                  <p className="text-[9px] font-black text-slate-500 uppercase tracking-widest">{tr('Recent Attempts', 'المحاولات الأخيرة')}</p>
+                  <p className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest">{tr('Recent Attempts', 'المحاولات الأخيرة')}</p>
                   <button
                     type="button"
                     onClick={() => setIsExamHistoryOpen(true)}
@@ -381,7 +381,7 @@ const Profile = () => {
                       <div className="flex items-center gap-3">
                          <div className={`w-2 h-2 rounded-full ${exam.status === 'PASSED' ? 'bg-emerald-500' : 'bg-rose-500'}`} />
                          <span className="text-xs font-bold text-white">{exam.surah}</span>
-                         <span className="text-[9px] font-black text-slate-500 uppercase">Juz {exam.juz}</span>
+                         <span className="text-[9px] font-black text-[color:var(--theme-text-muted)] uppercase">Juz {exam.juz}</span>
                       </div>
                       <span className="text-[9px] font-black text-slate-600">
                         {new Date(exam.date).toLocaleDateString()}
@@ -391,7 +391,7 @@ const Profile = () => {
               </div>
             ) : (
                 <div className="text-center py-4">
-                   <p className="text-xs font-bold text-slate-500">{tr('No exams taken yet. Test your stability on the Progress page!', 'لا توجد اختبارات بعد. اختبر ثباتك من صفحة التقدم!')}</p>
+                   <p className="text-xs font-bold text-[color:var(--theme-text-muted)]">{tr('No exams taken yet. Test your stability on the Progress page!', 'لا توجد اختبارات بعد. اختبر ثباتك من صفحة التقدم!')}</p>
                    <button
                      type="button"
                      onClick={() => setIsExamHistoryOpen(true)}
@@ -413,7 +413,7 @@ const Profile = () => {
             </div>
             <div>
               <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Security', 'الأمان')}</h2>
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mt-1">{tr('Change your account password', 'غيّر كلمة مرور حسابك')}</p>
+              <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Change your account password', 'غيّر كلمة مرور حسابك')}</p>
             </div>
           </div>
 
