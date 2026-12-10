@@ -17,6 +17,12 @@ export const detectMissedTasks = (progress) => {
 
   // Check if yesterday is logged in history
   const history = progress.history || [];
+
+  // A brand new account has nothing to miss. Without this the catch-up modal
+  // greets someone on their very first load and tells them they missed a day
+  // they never had.
+  const loggedDays = history.filter((h) => (h.pages || 0) > 0);
+  if (loggedDays.length === 0) return false;
   const yesterdayEntry = history.find((h) => dayKeyOfEntry(h) === yesterdayStr);
 
   // If no entry for yesterday, it's a potential miss

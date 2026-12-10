@@ -30,7 +30,7 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
   });
 
   return (
-    <motion.div variants={itemVariants} className="lg:col-span-12">
+    <motion.div variants={itemVariants} initial="hidden" animate="visible" className="lg:col-span-12">
       <div className="glass-card rounded-2xl p-8 sm:p-10 relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-80 h-80 bg-[color:var(--theme-accent-soft)] blur-[100px] rounded-full -mr-40 -mt-40 transition-transform duration-1000 group-hover:scale-110" />
         

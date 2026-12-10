@@ -12,7 +12,7 @@ const MemorizedGaugeCard = ({ percentage, itemVariants }) => {
 
   return (
     <motion.div 
-      variants={itemVariants}
+      variants={itemVariants} initial="hidden" animate="visible"
       className="lg:col-span-4 group h-full"
     >
       <div className="glass-card rounded-3xl p-8 h-full min-h-[320px] flex flex-col justify-between transition-all duration-300 hover:shadow-emerald-500/10 inner-glow">

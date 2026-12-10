@@ -13,10 +13,10 @@ const TargetSurahCard = ({ surahName, progress, isLocked, itemVariants }) => {
 
   return (
     <motion.div 
-      variants={itemVariants}
+      variants={itemVariants} initial="hidden" animate="visible"
       className={`lg:col-span-4 group h-full ${isLocked ? 'filter grayscale-[0.3]' : ''}`}
     >
-      <div className={`glass-card relative h-full min-h-[460px] overflow-hidden rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 inner-glow ${isLocked ? 'hover:shadow-amber-900/40' : 'hover:shadow-rose-900/60'}`}>
+      <div className={`glass-card relative h-full ${percentage > 0 ? 'min-h-[460px]' : 'min-h-0'} overflow-hidden rounded-3xl p-8 sm:p-10 flex flex-col justify-between transition-all duration-500 inner-glow ${isLocked ? 'hover:shadow-amber-900/40' : 'hover:shadow-rose-900/60'}`}>
         {/* Ruby Accents */}
         <div className={`absolute top-0 right-0 w-64 h-64 rounded-full -mr-32 -mt-32 blur-3xl opacity-50 transition-transform duration-1000 group-hover:scale-125 ${isLocked ? 'bg-amber-500/10' : 'bg-[color:var(--theme-rose-soft)]'}`} />
         <div className={`absolute bottom-0 left-0 w-48 h-48 rounded-full -ml-24 -mb-24 blur-3xl ${isLocked ? 'bg-amber-500/5' : 'bg-[color:var(--theme-accent-soft)]'}`} />

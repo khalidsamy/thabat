@@ -75,6 +75,12 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
           </div>
         </div>
 
+        {streak === 0 && (
+          <p className="relative mt-3 text-sm font-medium leading-relaxed text-[color:var(--theme-text-muted)]">
+            {tr('Your streak starts with your first page. Log one today and tomorrow it reads one.', 'سلسلتك تبدأ بأول صفحة. سجّل صفحة النهاردة وبكرة تبقى يوم واحد.')}
+          </p>
+        )}
+
         {/* Action Button: Visualize (as shown in image) */}
         <div className="relative mt-auto">
             <button
