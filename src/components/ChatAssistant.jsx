@@ -243,8 +243,8 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
                 className="flex w-full flex-col items-start gap-0.5 rounded-xl px-3 py-2.5 text-start hover:bg-[color:var(--theme-surface-muted)]"
               >
                 <span className="w-full truncate text-sm font-semibold text-foreground">{c.title}</span>
-                <span className="w-full truncate text-2xs text-[color:var(--theme-text-muted)]">{c.preview}</span>
-                <span className="text-2xs text-[color:var(--theme-text-muted)]">
+                <span className="w-full truncate text-2xs leading-[1.85] text-[color:var(--theme-text-muted)]">{c.preview}</span>
+                <span className="text-2xs leading-[1.85] text-[color:var(--theme-text-muted)]">
                   {c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) : ''}
                   {' · '}
                   {c.messageCount} {tr('turns', 'رسالة')}

@@ -14,11 +14,15 @@ API: https://thabat-backend-ifhu.onrender.com/api (separate repo: [thabat-backen
 - **Review** - spaced revision queue, review sessions, error log (mistakes with their type and ayah), mutashabihat log (similar-sounding passages you confuse, with a dedicated review mode).
 - **Community** - shared progress, leaderboard.
 - **Profile / Settings** - goal, daily capacity, revision intensity, review pace, language, theme, account.
-- **Assistant** - a chat sheet that answers from the backend.
+- **Assistant** - a chat sheet that answers from the backend and remembers. Past conversations are listed so you can reopen one with its turns intact, start a clean one, or delete one.
 
 ## Recitation check
 
 Everything runs in the browser on the Web Speech API (`SpeechRecognition`, `ar-SA`); no audio is uploaded. `src/hooks/useSmartRecitationEngine.js` owns recognition restarts and the similarity threshold, `src/hooks/useVoiceCorrection.js` does the normalisation, word-level diff and mastery score, and `src/hooks/useVoiceRecognition.js` wraps the raw API. Chrome or Safari on a device with a microphone is required for the check; everything else works without it.
+
+## Assistant and chat history
+
+The assistant lives in `src/components/ChatAssistant.jsx`. Each answer is stored by the backend against the signed-in user (`GET /api/ai/chat/conversations`, `GET /api/ai/chat/conversations/:id`, `DELETE /api/ai/chat/conversations/:id`), and a conversation keeps its newest 200 turns. Opening the sheet shows the recent conversations; picking one redraws its turns, and the next question continues it. Starting a new conversation clears the sheet and the next answer opens a fresh record. The list carries a title and a timestamp only, never message bodies.
 
 ## Stack
 
