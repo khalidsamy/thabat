@@ -17,7 +17,7 @@ export const QURAN_VERSES = [
   {
     arabic: "﴿كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ مُبَارَكٌ لِّيَدَّبَّرُوا آيَاتِهِ﴾",
     reference: "سورة ص — الآية 29",
-    english: "\"[This is] a blessed Book which We have revealed to you, [O Muhammad], that they might reflect upon its verses.\""
+    english: "\"This is a blessed Book which We have revealed to you, [O Muhammad], that they might reflect upon its verses.\""
   },
   {
     arabic: "﴿وَرَتِّلِ الْقُرْآنَ تَرْتِيلاً﴾",
