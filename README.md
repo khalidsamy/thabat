@@ -22,7 +22,7 @@ Everything runs in the browser on the Web Speech API (`SpeechRecognition`, `ar-S
 
 ## Assistant and chat history
 
-The assistant lives in `src/components/ChatAssistant.jsx`. Each answer is stored by the backend against the signed-in user (`GET /api/ai/chat/conversations`, `GET /api/ai/chat/conversations/:id`, `DELETE /api/ai/chat/conversations/:id`), and a conversation keeps its newest 200 turns. Opening the sheet shows the recent conversations; picking one redraws its turns, and the next question continues it. Starting a new conversation clears the sheet and the next answer opens a fresh record. The list carries a title and a timestamp only, never message bodies.
+The assistant lives in `src/components/ChatAssistant.jsx`. The account snapshot it shows the model travels in its own `context` field beside the question, so what gets stored, titled and shown back is the question alone. Each answer is stored by the backend against the signed-in user (`GET /api/ai/chat/conversations`, `GET /api/ai/chat/conversations/:id`, `DELETE /api/ai/chat/conversations/:id`), and a conversation keeps its newest 200 turns. Opening the sheet shows the recent conversations; picking one redraws its turns, and the next question continues it. Starting a new conversation clears the sheet and the next answer opens a fresh record. The list carries a title and a timestamp only, never message bodies, and the date uses Latin digits in both languages like the rest of the app.
 
 ## Stack
 

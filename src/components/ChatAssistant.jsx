@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, Loader2, Send, X, Sparkles, History, Plus, ChevronLeft } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import api from '../services/api';
 import { useTr } from '../i18n/tr';
 
@@ -18,6 +19,10 @@ import { useTr } from '../i18n/tr';
  */
 const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
   const tr = useTr();
+  const { i18n } = useTranslation();
+  // Thabat writes numerals in Latin digits in both languages, so the date uses
+  // a Latin-numbering locale rather than the browser's Arabic-Indic default.
+  const dateLocale = (i18n.language || 'ar').startsWith('ar') ? 'ar-EG-u-nu-latn' : 'en-GB';
   const [isOpen, setIsOpen] = useState(false);
   const greeting = tr(
     'Peace be upon you. I am your assistant in Thabat. Ask me about your portion, why you are on a surah, or how to split today between new memorisation and review.',
@@ -83,8 +88,9 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
   const sendText = async (text, context) => {
     const clean = (text || '').trim();
     if (!clean || isLoading) return;
+    // The account snapshot travels beside the question, not inside it: what the
+    // user asked is what gets stored, titled and shown back to them.
     const facts = context || accountContext;
-    const payload = facts ? `${clean}\n\n(سياق من حسابي: ${facts})` : clean;
 
     setMessages((prev) => [...prev, { role: 'user', parts: [{ text: clean }] }]);
     setInput('');
@@ -92,7 +98,8 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
 
     try {
       const res = await api.post('/ai/chat', {
-        message: payload,
+        message: clean,
+        context: facts || undefined,
         conversationId,
         history: messages.map((m) => ({ role: m.role, parts: m.parts })),
       });
@@ -245,7 +252,7 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
                 <span className="w-full truncate text-sm font-semibold text-foreground">{c.title}</span>
                 <span className="w-full truncate text-2xs leading-[1.85] text-[color:var(--theme-text-muted)]">{c.preview}</span>
                 <span className="text-2xs leading-[1.85] text-[color:var(--theme-text-muted)]">
-                  {c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) : ''}
+                  {c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleDateString(dateLocale, { day: 'numeric', month: 'short' }) : ''}
                   {' · '}
                   {c.messageCount} {tr('turns', 'رسالة')}
                 </span>
