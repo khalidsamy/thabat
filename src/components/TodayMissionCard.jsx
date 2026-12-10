@@ -103,8 +103,8 @@ const TodayMissionCard = ({ mission, itemVariants, history = [] }) => {
                   }`}>
                     {task.tag}
                   </p>
-                  <h4 className="text-xl font-black text-foreground truncate mb-1">{task.title}</h4>
-                  <p className="text-sm text-[color:var(--theme-text-muted)] leading-relaxed truncate">{task.description}</p>
+                  <h4 className="mb-1 text-xl font-black leading-snug text-foreground break-words">{task.title}</h4>
+                  <p className="text-sm leading-relaxed text-[color:var(--theme-text-muted)] break-words">{task.description}</p>
                 </div>
               </div>
 

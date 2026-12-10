@@ -79,7 +79,7 @@ const HifzStreaks = ({ streak = 0, isCompletedToday = false, wasActiveYesterday 
         <div className="relative mt-auto">
             <button
                 onClick={onVisualize}
-                className="w-full bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-white font-black py-4 rounded-3xl shadow-xl shadow-black/20 hover:bg-slate-800 transition-all flex items-center justify-center gap-2 active:scale-95"
+                className="w-full bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] text-foreground font-black py-4 rounded-3xl shadow-sm hover:bg-[color:var(--theme-surface)] transition-all flex items-center justify-center gap-2 active:scale-95"
             >
                 <span>{t('dashboard.visualize') || tr('Visualize', 'تصوّر')}</span>
             </button>
