@@ -1,7 +1,7 @@
 import React, { useContext, useState } from 'react';
 import { LogOut, Globe, UserCircle2, BookMarked, Brain, GitMerge, Headphones, Settings, Heart } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
 import HeartMessage from './HeartMessage';
@@ -12,6 +12,16 @@ const Navbar = () => {
   const { t, i18n } = useTranslation();
   const { user, logout } = useContext(AuthContext);
   const [isHeartOpen, setIsHeartOpen] = useState(false);
+  const [isSignOutOpen, setIsSignOutOpen] = useState(false);
+  const navigate = useNavigate();
+
+  // Signing out clears the token and the cached user, then lands on the login
+  // screen so the next person can sign in with a different account.
+  const confirmSignOut = () => {
+    setIsSignOutOpen(false);
+    logout();
+    navigate('/login', { replace: true });
+  };
 
   const menuItems = [
     { path: '/dashboard/errors', icon: BookMarked, label: t('nav.errors'), color: 'text-red-500' },
@@ -95,9 +105,10 @@ const Navbar = () => {
 
             <button
               type="button"
-              onClick={logout}
-              className="hidden h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-rose-500/10 hover:text-rose-600 lg:flex"
-              aria-label={t('navbar.logout')}
+              onClick={() => setIsSignOutOpen(true)}
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-rose-500/10 hover:text-rose-600"
+              aria-label={t('navbar.logout') || 'تسجيل الخروج'}
+              title={t('navbar.logout') || 'تسجيل الخروج'}
             >
               <LogOut className="h-5 w-5 rtl:rotate-180" />
             </button>
@@ -107,6 +118,44 @@ const Navbar = () => {
       </div>
 
       <HeartMessage isOpen={isHeartOpen} onClose={() => setIsHeartOpen(false)} />
+
+      {isSignOutOpen && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/40 px-6"
+          role="dialog"
+          aria-modal="true"
+          aria-label={t('navbar.logout') || 'تسجيل الخروج'}
+          onClick={() => setIsSignOutOpen(false)}
+        >
+          <div
+            className="w-full max-w-xs rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] p-5 text-center shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <p className="text-sm font-bold text-foreground">
+              {i18n.language === 'ar' ? 'تسجيل الخروج من الحساب؟' : 'Sign out of this account?'}
+            </p>
+            <p className="mt-1 text-xs leading-[1.8] text-[color:var(--theme-text-muted)]">
+              {i18n.language === 'ar' ? 'هترجع لشاشة الدخول وتقدر تدخل بحساب تاني.' : 'You will go back to the login screen and can sign in with another account.'}
+            </p>
+            <div className="mt-4 flex gap-2">
+              <button
+                type="button"
+                onClick={confirmSignOut}
+                className="h-11 flex-1 rounded-xl bg-rose-600 text-sm font-bold text-white"
+              >
+                {i18n.language === 'ar' ? 'خروج' : 'Sign out'}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsSignOutOpen(false)}
+                className="h-11 flex-1 rounded-xl border border-[color:var(--theme-border)] text-sm font-bold text-foreground"
+              >
+                {i18n.language === 'ar' ? 'إلغاء' : 'Cancel'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
