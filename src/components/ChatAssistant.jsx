@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Loader2, Send, X, Sparkles } from 'lucide-react';
+import { Bot, Loader2, Send, X, Sparkles, History, Plus, ChevronLeft } from 'lucide-react';
 import api from '../services/api';
 import { useTr } from '../i18n/tr';
 
@@ -19,20 +19,17 @@ import { useTr } from '../i18n/tr';
 const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
   const tr = useTr();
   const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState([
-    {
-      role: 'model',
-      parts: [
-        {
-          text: tr(
-            'Peace be upon you. I am your assistant in Thabat. Ask me about your portion, why you are on a surah, or how to split today between new memorisation and review.',
-            'السلام عليكم. أنا مساعدك في ثبات. اسألني عن وردك، أو ليه إنت في سورة معينة، أو إزاي تقسم النهاردة بين الحفظ والمراجعة.'
-          ),
-        },
-      ],
-    },
-  ]);
+  const greeting = tr(
+    'Peace be upon you. I am your assistant in Thabat. Ask me about your portion, why you are on a surah, or how to split today between new memorisation and review.',
+    'السلام عليكم. أنا مساعدك في ثبات. اسألني عن وردك، أو ليه إنت في سورة معينة، أو إزاي تقسم النهاردة بين الحفظ والمراجعة.'
+  );
+  const [messages, setMessages] = useState([{ role: 'model', parts: [{ text: greeting }] }]);
   const [input, setInput] = useState('');
+  // History: the conversation on screen, the list, and whether the list is showing.
+  const [conversationId, setConversationId] = useState(null);
+  const [conversations, setConversations] = useState([]);
+  const [showHistory, setShowHistory] = useState(false);
+  const [historyLoading, setHistoryLoading] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [mounted, setMounted] = useState(false);
   const messagesEndRef = useRef(null);
@@ -96,9 +93,11 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
     try {
       const res = await api.post('/ai/chat', {
         message: payload,
+        conversationId,
         history: messages.map((m) => ({ role: m.role, parts: m.parts })),
       });
       if (res.data.success) {
+        if (res.data.conversationId) setConversationId(res.data.conversationId);
         setMessages((prev) => [...prev, { role: 'model', parts: [{ text: res.data.reply }] }]);
       }
     } catch (err) {
@@ -137,6 +136,45 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, isLoading]);
 
+  const openHistory = async () => {
+    setShowHistory(true);
+    setHistoryLoading(true);
+    try {
+      const res = await api.get('/ai/chat/conversations');
+      setConversations(res.data?.conversations || []);
+    } catch (err) {
+      console.error('History Error:', err);
+      setConversations([]);
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  const openConversation = async (id) => {
+    setHistoryLoading(true);
+    try {
+      const res = await api.get(`/ai/chat/conversations/${id}`);
+      const loaded = res.data?.conversation?.messages || [];
+      setConversationId(id);
+      setMessages(
+        loaded.length
+          ? loaded.map((m) => ({ role: m.role, parts: [{ text: m.text }] }))
+          : [{ role: 'model', parts: [{ text: greeting }] }]
+      );
+      setShowHistory(false);
+    } catch (err) {
+      console.error('Open conversation failed:', err);
+    } finally {
+      setHistoryLoading(false);
+    }
+  };
+
+  const startNewConversation = () => {
+    setConversationId(null);
+    setMessages([{ role: 'model', parts: [{ text: greeting }] }]);
+    setShowHistory(false);
+  };
+
   if (!mounted) return null;
 
   const body = (
@@ -153,18 +191,68 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
             </p>
           </div>
         </div>
-        {!inline && (
+        <div className="flex items-center gap-1">
           <button
             type="button"
-            onClick={() => setIsOpen(false)}
-            aria-label={tr('Close', 'إغلاق')}
-            className="flex h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
+            onClick={showHistory ? () => setShowHistory(false) : openHistory}
+            aria-label={tr('Past conversations', 'المحادثات السابقة')}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
           >
-            <X className="h-5 w-5" />
+            {showHistory ? <ChevronLeft className="h-4 w-4 rtl:rotate-180" /> : <History className="h-4 w-4" />}
           </button>
-        )}
+          <button
+            type="button"
+            onClick={startNewConversation}
+            aria-label={tr('New conversation', 'محادثة جديدة')}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+          {!inline && (
+            <button
+              type="button"
+              onClick={() => setIsOpen(false)}
+              aria-label={tr('Close', 'إغلاق')}
+              className="flex h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+          )}
+        </div>
       </div>
 
+      {showHistory ? (
+        <div className={`overflow-y-auto px-2 py-2 ${inline ? 'max-h-[22rem]' : 'flex-1'}`}>
+          {historyLoading && (
+            <div className="flex items-center gap-2 px-2 py-3 text-xs text-[color:var(--theme-text-muted)]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              {tr('Loading...', 'جاري التحميل...')}
+            </div>
+          )}
+          {!historyLoading && conversations.length === 0 && (
+            <p className="px-2 py-6 text-center text-xs text-[color:var(--theme-text-muted)]">
+              {tr('No past conversations yet.', 'مفيش محادثات قديمة لسه.')}
+            </p>
+          )}
+          {!historyLoading &&
+            conversations.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                onClick={() => openConversation(c.id)}
+                className="flex w-full flex-col items-start gap-0.5 rounded-xl px-3 py-2.5 text-start hover:bg-[color:var(--theme-surface-muted)]"
+              >
+                <span className="w-full truncate text-sm font-semibold text-foreground">{c.title}</span>
+                <span className="w-full truncate text-2xs text-[color:var(--theme-text-muted)]">{c.preview}</span>
+                <span className="text-2xs text-[color:var(--theme-text-muted)]">
+                  {c.lastMessageAt ? new Date(c.lastMessageAt).toLocaleDateString('ar-EG', { day: 'numeric', month: 'short' }) : ''}
+                  {' · '}
+                  {c.messageCount} {tr('turns', 'رسالة')}
+                </span>
+              </button>
+            ))}
+        </div>
+      ) : (
       <div className={`space-y-4 overflow-y-auto px-4 py-4 ${inline ? 'max-h-[22rem]' : 'flex-1'}`}>
         {messages.map((m, idx) => (
           <div key={idx} className={`flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}`}>
@@ -189,6 +277,7 @@ const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
         )}
         <div ref={messagesEndRef} />
       </div>
+      )}
 
       {inline && messages.length <= 1 && (
         <div className="flex flex-wrap gap-2 px-4 pb-3">
