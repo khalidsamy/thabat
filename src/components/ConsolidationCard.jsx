@@ -45,7 +45,7 @@ const ConsolidationCard = () => {
       </div>
       <p className="mb-4 text-sm leading-relaxed text-[color:var(--theme-text-muted)]">
         {tr('One recitation of each page, on days 1, 2, 4, 7 and 14. This sits beside your daily target, not inside it.',
-            'تسميع واحد للصفحة في اليوم 1 و2 و4 و7 و14. ده جنب هدفك اليومي، مش بدلًا منه.')}
+            'تسميع واحد للصفحة في اليوم 1 و2 و4 و7 و14، إلى جانب هدفك اليومي لا بدلًا منه.')}
       </p>
 
       <ul className="space-y-3">

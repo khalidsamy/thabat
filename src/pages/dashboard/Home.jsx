@@ -180,6 +180,9 @@ const Home = (props) => {
           {/* Main Mission Control */}
           <TodayMissionCard mission={mission} itemVariants={itemVariants} history={progress?.history} />
 
+          {/* The consolidation ladder sits beside the mission, never inside it */}
+          <ConsolidationCard />
+
           {/* Row 1 — 8/4: wide motivation card + compact target tracker */}
           <DashboardLayout.Item cols={8}>
             <DailyMotivationCard dailyVerse={dailyVerse} itemVariants={itemVariants} />
