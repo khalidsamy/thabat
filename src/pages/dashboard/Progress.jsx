@@ -10,6 +10,7 @@ import HifzProgress from '../../components/HifzProgress';
 import { REVISION_PLANS, planLabelOf } from '../../utils/RevisionEngine';
 import { AlertCircle, History, ShieldAlert, FileText, Download } from 'lucide-react';
 import ExamModal from '../../components/ExamModal';
+import { pagesLabel } from '../../utils/arabicNumber';
 import { useState } from 'react';
 import { generateProgressReport } from '../../utils/ReportGenerator';
 import { useToast } from '../../context/ToastContext';
