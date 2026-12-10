@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Home, Mic, Headphones, TrendingUp, MoreHorizontal, X,
   BookOpen, BookMarked, GitMerge, MessageCircle, UserCircle, Settings,
-  LogOut, Sparkles, Globe,
+  LogOut, Sparkles, Globe, Info,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { useTr } from '../../i18n/tr';
@@ -34,6 +34,7 @@ const SECONDARY = [
   { path: '/dashboard/community', icon: MessageCircle, key: 'nav.community', fallback: 'المجتمع' },
   { path: '/dashboard/profile', icon: UserCircle, key: 'nav.profile', fallback: 'الملف الشخصي' },
   { path: '/dashboard/settings', icon: Settings, key: 'nav.settings', fallback: 'الإعدادات' },
+  { path: '/about', icon: Info, key: null, fallback: 'عن ثبات', fallbackEn: 'About Thabat' },
 ];
 
 const MobileTabBar = () => {

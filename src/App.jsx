@@ -10,6 +10,7 @@ import { AuthContext } from './context/AuthContext';
 
 // Pages
 import Register from './pages/Register';
+import About from './pages/About';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/dashboard/Home';
@@ -48,6 +49,7 @@ function App() {
               <Routes>
               {/* Global Root Transition Logic */}
                 <Route path="/" element={<RootRedirect />} />
+                <Route path="/about" element={<About />} />
 
               {/* Public Routes with standalone layout */}
                 <Route

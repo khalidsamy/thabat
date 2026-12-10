@@ -1,91 +1,81 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Bot, Loader2, Send, X } from 'lucide-react';
+import { Bot, Loader2, Send, X, Sparkles } from 'lucide-react';
 import api from '../services/api';
 import { useTr } from '../i18n/tr';
 
 /**
- * Thabat assistant (the coach panel).
- * Opened from the phone tab bar's "More" sheet or the desktop sidebar; it renders
- * as a bottom sheet on a phone and a side panel on desktop.
+ * Thabat assistant.
+ *
+ * Two shapes, one conversation:
+ *  - inline (the dashboard): its own section on the page, open and readable
+ *    without a tap, with nothing that looks like the page's other controls.
+ *  - sheet (the tab bar): the same conversation in a bottom sheet on a phone
+ *    and a side panel on desktop.
+ *
+ * It listens for `thabat:assistant-open` so any entry point can open it and
+ * hand it a question without reaching into its state.
  */
-const ChatAssistant = () => {
+const ChatAssistant = ({ inline = false, progress = {}, user = {} }) => {
   const tr = useTr();
-  // --- STATE ---
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     {
       role: 'model',
-      parts: [{ text: "السلام عليكم يا حامل القرآن، أنا مساعدك الذكي في ثبات. كيف أساعدك في وردك اليوم؟" }]
-    }
+      parts: [
+        {
+          text: tr(
+            'Peace be upon you. I am your assistant in Thabat. Ask me about your portion, why you are on a surah, or how to split today between new memorisation and review.',
+            'السلام عليكم. أنا مساعدك في ثبات. اسألني عن وردك، أو ليه إنت في سورة معينة، أو إزاي تقسم النهاردة بين الحفظ والمراجعة.'
+          ),
+        },
+      ],
+    },
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [mounted, setMounted] = useState(false);
   const messagesEndRef = useRef(null);
+  // A question handed over by an entry point, sent as soon as the panel opens.
+  const pendingQuestionRef = useRef(null);
 
-  // --- EFFECTS ---
+  const surah = progress?.currentSurahName || user?.currentTargetSurah || '';
+  const pagesPerDay = user?.dailyTarget || progress?.dailyTarget || '';
+  const streak = progress?.streak || 0;
+  const mastery = progress?.masteryPercent || 0;
+  // The facts travel with the question so an answer is about this person's
+  // portion. The assistant never guesses at progress it was not given.
+  const accountContext = [
+    surah ? `السورة الحالية: ${surah}` : null,
+    mastery ? `نسبة الإتقان: ${mastery}%` : null,
+    pagesPerDay ? `الورد اليومي: ${pagesPerDay} صفحة` : null,
+    streak ? `سلسلة الأيام: ${streak}` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
+
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // The assistant is opened from the tab bar and from the dashboard card, so it
-  // listens for one event instead of every caller reaching into its state.
   useEffect(() => {
-    const open = () => setIsOpen(true);
+    if (inline || isOpen) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [messages, isOpen, inline]);
+
+  useEffect(() => {
+    const open = (event) => {
+      if (!inline) setIsOpen(true);
+      const question = event?.detail?.question;
+      if (question) pendingQuestionRef.current = { question, context: event?.detail?.context };
+    };
     window.addEventListener('thabat:assistant-open', open);
     return () => window.removeEventListener('thabat:assistant-open', open);
-  }, []);
+  }, [inline]);
 
   useEffect(() => {
-    if (isOpen) {
-      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-    }
-  }, [messages, isOpen]);
-
-  // --- HANDLERS ---
-  const handleSendMessage = async (e) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading) return;
-
-    const userMessage = { role: 'user', parts: [{ text: input }] };
-    setMessages(prev => [...prev, userMessage]);
-    setInput('');
-    setIsLoading(true);
-
-    try {
-      const res = await api.post('/ai/chat', {
-        message: input,
-        history: messages.map(m => ({ 
-           role: m.role, 
-           parts: m.parts 
-        }))
-      });
-
-      if (res.data.success) {
-        setMessages(prev => [...prev, { role: 'model', parts: [{ text: res.data.reply }] }]);
-      }
-    } catch (err) {
-      console.error("Chat Error:", err);
-      setMessages(prev => [...prev, { 
-        role: 'model', 
-        parts: [{ text: "عذراً، واجهت مشكلة في الاتصال. يرجى المحاولة لاحقاً." }] 
-      }]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  // Opened from the phone tab bar's "More" sheet or the desktop sidebar.
-  // No floating launcher: the assistant is a panel, not another button on the page.
-  useEffect(() => {
-    const open = () => setIsOpen(true);
-    window.addEventListener('thabat:open-assistant', open);
-    return () => window.removeEventListener('thabat:open-assistant', open);
-  }, []);
-
-  useEffect(() => {
-    if (!isOpen) return undefined;
+    if (!isOpen || isLoading) return undefined;
     const onKey = (event) => {
       if (event.key === 'Escape') setIsOpen(false);
     };
@@ -93,7 +83,166 @@ const ChatAssistant = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, [isOpen]);
 
+  const sendText = async (text, context) => {
+    const clean = (text || '').trim();
+    if (!clean || isLoading) return;
+    const facts = context || accountContext;
+    const payload = facts ? `${clean}\n\n(سياق من حسابي: ${facts})` : clean;
+
+    setMessages((prev) => [...prev, { role: 'user', parts: [{ text: clean }] }]);
+    setInput('');
+    setIsLoading(true);
+
+    try {
+      const res = await api.post('/ai/chat', {
+        message: payload,
+        history: messages.map((m) => ({ role: m.role, parts: m.parts })),
+      });
+      if (res.data.success) {
+        setMessages((prev) => [...prev, { role: 'model', parts: [{ text: res.data.reply }] }]);
+      }
+    } catch (err) {
+      console.error('Chat Error:', err);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'model',
+          parts: [
+            {
+              text: tr(
+                'I could not reach the server just now. Try again in a moment.',
+                'مش قادر أوصل للسيرفر دلوقتي. جرّب تاني بعد لحظة.'
+              ),
+            },
+          ],
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleSendMessage = (event) => {
+    event.preventDefault();
+    sendText(input);
+  };
+
+  useEffect(() => {
+    if (!isOpen || isLoading) return;
+    const pending = pendingQuestionRef.current;
+    if (!pending) return;
+    pendingQuestionRef.current = null;
+    sendText(pending.question, pending.context);
+    // sendText is recreated per render by design; the ref guard keeps this to one send.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, isLoading]);
+
   if (!mounted) return null;
+
+  const body = (
+    <>
+      <div className="flex items-center justify-between border-b border-[color:var(--theme-border)] px-4 py-3">
+        <div className="flex items-center gap-2.5">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--theme-accent-soft)]">
+            <Bot className="h-4 w-4 text-[color:var(--theme-accent)]" />
+          </span>
+          <div>
+            <p className="text-sm font-bold text-foreground">{tr('Thabat assistant', 'مساعد ثبات')}</p>
+            <p className="text-2xs text-[color:var(--theme-text-muted)]">
+              {tr('Knows your portion and your plan', 'عارف وردك وخطتك')}
+            </p>
+          </div>
+        </div>
+        {!inline && (
+          <button
+            type="button"
+            onClick={() => setIsOpen(false)}
+            aria-label={tr('Close', 'إغلاق')}
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        )}
+      </div>
+
+      <div className={`space-y-4 overflow-y-auto px-4 py-4 ${inline ? 'max-h-[22rem]' : 'flex-1'}`}>
+        {messages.map((m, idx) => (
+          <div key={idx} className={`flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}`}>
+            <div
+              className={`max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
+                m.role === 'user'
+                  ? 'bg-[color:var(--theme-accent-fill)] text-white'
+                  : 'bg-[color:var(--theme-surface-muted)] text-foreground'
+              }`}
+            >
+              {m.parts[0].text}
+            </div>
+          </div>
+        ))}
+        {isLoading && (
+          <div className="flex justify-end">
+            <div className="flex items-center gap-2 rounded-xl bg-[color:var(--theme-surface-muted)] px-3 py-2 text-xs text-[color:var(--theme-text-muted)]">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              {tr('Thinking...', 'جاري التفكير...')}
+            </div>
+          </div>
+        )}
+        <div ref={messagesEndRef} />
+      </div>
+
+      {inline && messages.length <= 1 && (
+        <div className="flex flex-wrap gap-2 px-4 pb-3">
+          {[
+            { label: tr('Why this surah?', 'ليه السورة دي؟'), question: tr('Why am I on this surah now, and is it the right next step for me?', 'ليه أنا في السورة دي دلوقتي، وهل دي الخطوة الصح ليّا؟') },
+            { label: tr('Plan my day', 'رتّب لي يومي'), question: tr('Look at my portion and tell me how to split today between new memorisation and review.', 'بص على وردي وقوللي أقسم النهاردة إزاي بين الحفظ الجديد والمراجعة.') },
+          ].map((starter) => (
+            <button
+              key={starter.label}
+              type="button"
+              onClick={() => sendText(starter.question)}
+              className="flex items-center gap-1.5 rounded-xl border border-[color:var(--theme-border)] px-3 py-1.5 text-xs font-semibold text-[color:var(--theme-accent)]"
+            >
+              <Sparkles className="h-3 w-3" />
+              {starter.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <form onSubmit={handleSendMessage} className="border-t border-[color:var(--theme-border)] p-3">
+        <div className="flex items-center gap-2 rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-input)] px-3">
+          <input
+            type="text"
+            aria-label={tr('Ask the assistant', 'اسأل المساعد')}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder={tr('Ask about your portion, an ayah or your plan...', 'اسأل عن وردك أو آية أو خطتك...')}
+            className="min-w-0 flex-1 bg-transparent py-3 text-sm text-foreground outline-none placeholder:text-[color:var(--theme-text-muted)]"
+          />
+          <button
+            type="submit"
+            disabled={!input.trim() || isLoading}
+            aria-label={tr('Send', 'إرسال')}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[color:var(--theme-accent)] disabled:opacity-40"
+          >
+            <Send className="h-4 w-4 -scale-x-100" />
+          </button>
+        </div>
+      </form>
+    </>
+  );
+
+  if (inline) {
+    return (
+      <section
+        aria-label={tr('Assistant', 'المساعد')}
+        dir={tr('ltr', 'rtl') === 'rtl' ? 'rtl' : 'ltr'}
+        className="flex flex-col overflow-hidden rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)]"
+      >
+        {body}
+      </section>
+    );
+  }
 
   return (
     <AnimatePresence>
@@ -119,69 +268,7 @@ const ChatAssistant = () => {
             className="fixed inset-x-0 bottom-0 z-[var(--z-assistant)] flex h-[78dvh] flex-col overflow-hidden rounded-t-2xl border-t border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] md:inset-x-auto md:bottom-4 md:end-4 md:h-[34rem] md:w-[24rem] md:rounded-2xl md:border"
             dir={tr('ltr', 'rtl') === 'rtl' ? 'rtl' : 'ltr'}
           >
-            <div className="flex items-center justify-between border-b border-[color:var(--theme-border)] px-4 py-3">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[color:var(--theme-accent-soft)]">
-                  <Bot className="h-4 w-4 text-[color:var(--theme-accent)]" />
-                </span>
-                <div>
-                  <p className="text-sm font-bold text-foreground">{tr('Thabat assistant', 'مساعد ثبات')}</p>
-                  <p className="text-2xs text-[color:var(--theme-text-muted)]">{tr('Online', 'متصل الآن')}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label={tr('Close', 'إغلاق')}
-                className="flex h-11 w-11 items-center justify-center rounded-xl text-[color:var(--theme-text-muted)] hover:bg-[color:var(--theme-surface-muted)]"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
-              {messages.map((m, idx) => (
-                <div key={idx} className={`flex ${m.role === 'user' ? 'justify-start' : 'justify-end'}`}>
-                  <div className={`max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed ${
-                    m.role === 'user'
-                      ? 'bg-[color:var(--theme-accent)] text-[color:var(--theme-background)]'
-                      : 'bg-[color:var(--theme-surface-muted)] text-foreground'
-                  }`}>
-                    {m.parts[0].text}
-                  </div>
-                </div>
-              ))}
-              {isLoading && (
-                <div className="flex justify-end">
-                  <div className="flex items-center gap-2 rounded-xl bg-[color:var(--theme-surface-muted)] px-3 py-2 text-xs text-[color:var(--theme-text-muted)]">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    {tr('Thinking...', 'جاري التفكير...')}
-                  </div>
-                </div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-
-            <form onSubmit={handleSendMessage} className="border-t border-[color:var(--theme-border)] p-3">
-              <div className="flex items-center gap-2 rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-input)] px-3">
-                <input
-                  type="text"
-                  aria-label={tr('Ask the assistant', 'اسأل المساعد')}
-                  value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder={tr('Ask about your portion, an ayah or your plan...', 'اسأل عن وردك أو آية أو خطتك...')}
-                  className="min-w-0 flex-1 bg-transparent py-3 text-sm text-foreground outline-none placeholder:text-[color:var(--theme-text-muted)]"
-                />
-                <button
-                  type="submit"
-                  disabled={!input.trim() || isLoading}
-                  aria-label={tr('Send', 'إرسال')}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg text-[color:var(--theme-accent)] disabled:opacity-40"
-                >
-                  <Send className="h-4 w-4 -scale-x-100" />
-                </button>
-              </div>
-            </form>
+            {body}
           </motion.div>
         </>
       )}

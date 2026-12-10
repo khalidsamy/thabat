@@ -10,6 +10,7 @@ import MasteryHeatmap from '../../components/MasteryHeatmap';
 import HifzStreaks from '../../components/HifzStreaks';
 import SetupWizard from '../../components/SetupWizard';
 import TodayMissionCard from '../../components/TodayMissionCard';
+import ChatAssistant from '../../components/ChatAssistant';
 import CatchUpModal from '../../components/CatchUpModal';
 import SuccessCelebration from '../../components/SuccessCelebration';
 import { generateTodayMission } from '../../utils/DailyTaskGenerator';
@@ -143,6 +144,7 @@ const Home = (props) => {
           >
             {mobileView === 'focus' ? (
               <>
+                <ChatAssistant inline progress={progress} user={user} />
                 <TodayMissionCard mission={mission} itemVariants={itemVariants} history={progress?.history} />
                 <DailyMotivationCard dailyVerse={dailyVerse} itemVariants={itemVariants} />
                 <TargetSurahCard
