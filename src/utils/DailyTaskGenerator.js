@@ -77,7 +77,7 @@ export const generateTodayMission = (user, progress) => {
     
     mission.part2 = {
       title: mission.isCatchUp ? trNow('Double Hifz (Catch-up)', 'حفظ مضاعف (تعويض)') : trNow('New Hifz', 'الحفظ الجديد (الورد الجديد)'),
-      description: trNow(`Memorize ${dailyPages} page(s) starting from Page ${currentPage}`, `احفظ ${dailyPages} صفحة بدءًا من الصفحة ${currentPage}`),
+      description: trNow(`Memorize ${dailyPages} page(s) starting from Page ${currentPage}`, `احفظ ${pagesLabel(dailyPages, { accusative: true })} بدءًا من الصفحة ${currentPage}`),
       tag: mission.isCatchUp ? trNow('Enhanced Goal', 'هدف مضاعف') : trNow(`${dailyPages} Page/Day`, `${pagesLabel(dailyPages)} يوميًا`),
       completed: progress.doneToday >= dailyPages,
       type: 'NEW',
