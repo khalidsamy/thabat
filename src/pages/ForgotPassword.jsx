@@ -90,12 +90,17 @@ const ForgotPassword = () => {
           <h1 className="text-xl font-black text-foreground uppercase tracking-tight">
             {tr('Forgot your password?', 'نسيت كلمة السر؟')}
           </h1>
-          <p className="mt-2 text-xs font-bold text-slate-500 text-center leading-relaxed">
-            {tr(
-              'We send a link and a code. Use either one to set a new password.',
-              'سنرسل لك رابطًا وكودًا. استخدم أيًّا منهما لاختيار كلمة سر جديدة.',
-            )}
-          </p>
+          {/* The promise only appears where a send can actually happen. When the
+              shop cannot send, the screen shows the state alone, so nobody reads
+              a promise and its opposite in the same breath. */}
+          {step === 'ask' && (
+            <p className="mt-2 text-xs font-bold text-slate-500 text-center leading-relaxed">
+              {tr(
+                'If there is an account with that email, we send a link and a code.',
+                'إن كان هناك حساب بهذا البريد، سنرسل رابطًا وكودًا.',
+              )}
+            </p>
+          )}
         </div>
 
         {step === 'ask' && (
