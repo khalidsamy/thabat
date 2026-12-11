@@ -30,7 +30,7 @@ const ForgotPassword = () => {
     event.preventDefault();
     setError('');
     if (!email.trim()) {
-      setError(tr('Enter the email on your account.', 'اكتب الإيميل اللي على حسابك.'));
+      setError(tr('Enter the email on your account.', 'اكتب البريد الإلكتروني المسجل في حسابك.'));
       return;
     }
     setBusy(true);
@@ -40,7 +40,7 @@ const ForgotPassword = () => {
       else if (data?.status === 'no_account') setStep('no_account');
       else setStep('cannot');
     } catch (err) {
-      setError(err?.response?.data?.message || tr('Could not send the message. Try again.', 'مش قادر أبعت الرسالة. جرّب تاني.'));
+      setError(err?.response?.data?.message || tr('Could not send the message. Try again.', 'لم نتمكن من إرسال الرسالة. حاول مرة أخرى.'));
     } finally {
       setBusy(false);
     }
@@ -50,11 +50,11 @@ const ForgotPassword = () => {
     event.preventDefault();
     setError('');
     if (password.length < 6) {
-      setError(tr('Use at least 6 characters.', 'استخدم 6 حروف على الأقل.'));
+      setError(tr('Use at least 6 characters.', 'استخدم 6 أحرف على الأقل.'));
       return;
     }
     if (password !== confirm) {
-      setError(tr('The two passwords are not the same.', 'كلمتين السر مش زي بعض.'));
+      setError(tr('The two passwords are not the same.', 'كلمتا السر غير متطابقتين.'));
       return;
     }
     setBusy(true);
@@ -68,8 +68,8 @@ const ForgotPassword = () => {
     } catch (err) {
       setError(
         err?.response?.status === 429
-          ? tr('Too many tries. Ask for a new code.', 'محاولات كتير. اطلب كود جديد.')
-          : tr('That code is wrong or has expired.', 'الكود غلط أو انتهت صلاحيته.'),
+          ? tr('Too many tries. Ask for a new code.', 'محاولات كثيرة. اطلب كودًا جديدًا.')
+          : tr('That code is wrong or has expired.', 'الكود غير صحيح أو انتهت صلاحيته.'),
       );
     } finally {
       setBusy(false);
@@ -93,7 +93,7 @@ const ForgotPassword = () => {
           <p className="mt-2 text-xs font-bold text-slate-500 text-center leading-relaxed">
             {tr(
               'We send a link and a code. Use either one to set a new password.',
-              'هنبعتلك لينك وكود. استخدم أي واحد فيهم تختار كلمة سر جديدة.',
+              'سنرسل لك رابطًا وكودًا. استخدم أيًّا منهما لاختيار كلمة سر جديدة.',
             )}
           </p>
         </div>
@@ -117,7 +117,7 @@ const ForgotPassword = () => {
               disabled={busy}
               className="h-12 w-full rounded-xl bg-emerald-600 text-white font-black text-sm uppercase tracking-widest disabled:opacity-60"
             >
-              {busy ? tr('Sending...', 'بيبعت...') : tr('Send me a link', 'ابعتلي لينك')}
+              {busy ? tr('Sending...', 'جارٍ الإرسال...') : tr('Send me a link', 'أرسل لي رابطًا')}
             </button>
           </form>
         )}
@@ -125,12 +125,12 @@ const ForgotPassword = () => {
         {step === 'code' && (
           <form onSubmit={change} className="space-y-4">
             <p className="text-xs font-bold text-emerald-600 text-center">
-              {tr('Check your email. The code works for 10 minutes.', 'شوف إيميلك. الكود شغّال 10 دقايق.')}
+              {tr('Check your email. The code works for 10 minutes.', 'افتح بريدك الإلكتروني. الكود صالح لمدة 10 دقائق.')}
             </p>
             <p className="text-[11px] font-bold text-slate-500 text-center leading-relaxed">
               {tr(
                 'If it has not arrived in a minute or two, look in your spam folder.',
-                'لو مجاش في دقيقة أو دقيقتين، بص في الـ spam.',
+                'إن لم يصلك خلال دقيقة أو دقيقتين، فتحقق من مجلد البريد غير المرغوب فيه (spam).',
               )}
             </p>
             <div className="relative">
@@ -169,7 +169,7 @@ const ForgotPassword = () => {
               disabled={busy}
               className="h-12 w-full rounded-xl bg-emerald-600 text-white font-black text-sm uppercase tracking-widest disabled:opacity-60"
             >
-              {busy ? tr('Saving...', 'بيحفظ...') : tr('Save the new password', 'احفظ كلمة السر')}
+              {busy ? tr('Saving...', 'جارٍ الحفظ...') : tr('Save the new password', 'احفظ كلمة السر')}
             </button>
           </form>
         )}
@@ -178,7 +178,7 @@ const ForgotPassword = () => {
           <p className="text-sm font-bold text-slate-500 text-center leading-relaxed">
             {tr(
               'There is no account with that email. Check the spelling, or create one.',
-              'مفيش حساب بالإيميل ده. راجع الكتابة، أو اعمل حساب جديد.',
+              'لا يوجد حساب بهذا البريد الإلكتروني. تحقق من الكتابة، أو أنشئ حسابًا جديدًا.',
             )}
           </p>
         )}
@@ -187,14 +187,14 @@ const ForgotPassword = () => {
           <p className="text-sm font-bold text-slate-500 text-center leading-relaxed">
             {tr(
               'We cannot send email right now. Nothing was changed, and your password still works.',
-              'مش قادرين نبعت إيميل دلوقتي. مفيش حاجة اتغيرت، وكلمة سرك شغالة زي ما هي.',
+              'لا نستطيع إرسال البريد الآن. لم يتغير شيء، وكلمة السر الحالية ما زالت تعمل.',
             )}
           </p>
         )}
 
         <div className="mt-6 text-center">
           <Link to="/login" className="text-xs font-black text-emerald-600 uppercase tracking-widest">
-            {tr('Back to sign in', 'رجوع لتسجيل الدخول')}
+            {tr('Back to sign in', 'العودة لتسجيل الدخول')}
           </Link>
         </div>
       </div>

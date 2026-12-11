@@ -27,15 +27,15 @@ const ResetPassword = () => {
     event.preventDefault();
     setError('');
     if (!token) {
-      setError(tr('This link is missing its token. Ask for a new one.', 'اللينك ناقصه الرمز. اطلب واحد جديد.'));
+      setError(tr('This link is missing its token. Ask for a new one.', 'الرابط لا يحتوي على الرمز. اطلب رابطًا جديدًا.'));
       return;
     }
     if (password.length < 6) {
-      setError(tr('Use at least 6 characters.', 'استخدم 6 حروف على الأقل.'));
+      setError(tr('Use at least 6 characters.', 'استخدم 6 أحرف على الأقل.'));
       return;
     }
     if (password !== confirm) {
-      setError(tr('The two passwords are not the same.', 'كلمتين السر مش زي بعض.'));
+      setError(tr('The two passwords are not the same.', 'كلمتا السر غير متطابقتين.'));
       return;
     }
     setBusy(true);
@@ -45,8 +45,8 @@ const ResetPassword = () => {
     } catch (err) {
       setError(
         err?.response?.status === 429
-          ? tr('Too many tries. Ask for a new link.', 'محاولات كتير. اطلب لينك جديد.')
-          : tr('That link is wrong or has expired. Ask for a new one.', 'اللينك غلط أو انتهت صلاحيته. اطلب واحد جديد.'),
+          ? tr('Too many tries. Ask for a new link.', 'محاولات كثيرة. اطلب رابطًا جديدًا.')
+          : tr('That link is wrong or has expired. Ask for a new one.', 'الرابط غير صحيح أو انتهت صلاحيته. اطلب رابطًا جديدًا.'),
       );
     } finally {
       setBusy(false);
@@ -65,10 +65,10 @@ const ResetPassword = () => {
             <KeyRound className="h-6 w-6 text-emerald-500" />
           </div>
           <h1 className="text-xl font-black text-foreground uppercase tracking-tight">
-            {tr('Choose a new password', 'اختار كلمة سر جديدة')}
+            {tr('Choose a new password', 'اختر كلمة سر جديدة')}
           </h1>
           <p className="mt-2 text-xs font-bold text-slate-500 text-center">
-            {tr('Six characters or more.', '6 حروف أو أكتر.')}
+            {tr('Six characters or more.', '6 أحرف أو أكثر.')}
           </p>
         </div>
 
@@ -98,13 +98,13 @@ const ResetPassword = () => {
             disabled={busy}
             className="h-12 w-full rounded-xl bg-emerald-600 text-white font-black text-sm uppercase tracking-widest disabled:opacity-60"
           >
-            {busy ? tr('Saving...', 'بيحفظ...') : tr('Save the new password', 'احفظ كلمة السر')}
+            {busy ? tr('Saving...', 'جارٍ الحفظ...') : tr('Save the new password', 'احفظ كلمة السر')}
           </button>
         </form>
 
         <div className="mt-6 text-center">
           <Link to="/forgot-password" className="text-xs font-black text-emerald-600 uppercase tracking-widest">
-            {tr('Need a new link?', 'محتاج لينك جديد؟')}
+            {tr('Need a new link?', 'تحتاج رابطًا جديدًا؟')}
           </Link>
         </div>
       </div>
