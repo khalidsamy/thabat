@@ -177,6 +177,13 @@ const Login = () => {
               />
             </div>
 
+            <div className="text-end">
+              <Link to="/forgot-password"
+                className="text-[11px] font-black text-emerald-600 hover:text-emerald-500 uppercase tracking-widest underline underline-offset-4 decoration-2 decoration-emerald-500/40">
+                {tr('Forgot your password?', 'نسيت كلمة السر؟')}
+              </Link>
+            </div>
+
             <div className="pt-2">
               <Button type="submit" isLoading={isLoading} disabled={isLoading} className="h-12 w-full bg-white text-zinc-950 hover:bg-slate-100 font-black text-base rounded-xl shadow-xl shadow-black/20 active:scale-95 transition-all uppercase tracking-widest">
                 {isLoading ? t('auth.saving') : t('auth.sign_in')}

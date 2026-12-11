@@ -12,6 +12,8 @@ import { AuthContext } from './context/AuthContext';
 import Register from './pages/Register';
 import About from './pages/About';
 import Login from './pages/Login';
+import ForgotPassword from './pages/ForgotPassword';
+import ResetPassword from './pages/ResetPassword';
 import Dashboard from './pages/Dashboard';
 import Home from './pages/dashboard/Home';
 const Progress = lazy(() => import('./pages/dashboard/Progress'));
@@ -71,6 +73,24 @@ function App() {
                         <Login />
                       </AnimatedPage>
                     </PublicOnlyRoute>
+                  }
+                />
+
+                <Route
+                  path="/forgot-password"
+                  element={
+                    <AnimatedPage>
+                      <ForgotPassword />
+                    </AnimatedPage>
+                  }
+                />
+
+                <Route
+                  path="/reset-password"
+                  element={
+                    <AnimatedPage>
+                      <ResetPassword />
+                    </AnimatedPage>
                   }
                 />
 
