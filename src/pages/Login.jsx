@@ -8,6 +8,7 @@ import { useToast } from '../context/ToastContext';
 import Input from '../components/Input';
 import Button from '../components/Button';
 import LanguageSwitch from '../components/LanguageSwitch';
+import GithubMark from '../components/GithubMark';
 import { useTr } from '../i18n/tr';
 import { useContext } from 'react';
 
@@ -197,6 +198,25 @@ const Login = () => {
         <p className="text-center text-zinc-700 font-bold text-[10px] mt-6 tracking-[0.4em] uppercase">
           ثَبِّتْنَا عَلَى حِفْظِ كِتَابِكَ
         </p>
+
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-bold text-[color:var(--theme-text-muted)]">
+          <Link
+            to="/about"
+            className="underline decoration-2 underline-offset-4 hover:text-foreground"
+          >
+            {tr('About Thabat', 'عن ثبات')}
+          </Link>
+          <span aria-hidden="true" className="text-[color:var(--theme-text-soft)]">·</span>
+          <a
+            href="https://github.com/khalidsamy"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="inline-flex items-center gap-1.5 hover:text-foreground"
+          >
+            <GithubMark className="h-3.5 w-3.5" />
+            {tr('Built by Khalid Samy', 'صنعه خالد سامي')}
+          </a>
+        </div>
       </div>
     </div>
   );

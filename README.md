@@ -85,3 +85,10 @@ Deploys go out from Vercel on push. The five heaviest routes are imported eagerl
 
 - Frontend: [khalidsamy/thabat](https://github.com/khalidsamy/thabat)
 - Backend: [khalidsamy/thabat-backend](https://github.com/khalidsamy/thabat-backend)
+
+## 11 Dec 2026 - About page and the builder credit
+
+`/about` was already public; it now answers the four things a stranger asks: what Thabat is, who
+it is for, what it does, and why it costs nothing. It also carries a language switch and a credit
+block linking to github.com/khalidsamy. The sign-in screen, which is where a signed-out visitor
+lands, has a footer with the same two links. No auth, API or signed-in screen changed.

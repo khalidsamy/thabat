@@ -4,11 +4,13 @@ import {
   Mic, Headphones, TrendingUp, GitMerge, Sparkles, Target, ArrowRight,
 } from 'lucide-react';
 import { useTr } from '../i18n/tr';
+import LanguageSwitch from '../components/LanguageSwitch';
+import GithubMark from '../components/GithubMark';
 
 /**
  * About. Written from what the app actually does, screen by screen, so a
- * stranger understands it in a minute. No claims about results, no numbers we
- * cannot back.
+ * stranger understands it in a minute: what it is, who it is for, what it does
+ * and why it costs nothing. No claims about results, no numbers we cannot back.
  */
 const About = () => {
   const tr = useTr();
@@ -67,20 +69,31 @@ const About = () => {
   return (
     <div className="min-h-dvh bg-background">
       <div className="mx-auto w-full max-w-2xl px-5 py-10">
-        <header className="flex items-center gap-3">
-          <img src="/ThabatLogo.png" alt="Thabat" className="h-12 w-12 rounded-xl object-contain" />
-          <div>
-            <h1 className="text-2xl font-black text-foreground">{tr('Thabat', 'ثبات')}</h1>
-            <p className="text-xs font-bold text-[color:var(--theme-text-muted)]">
-              {tr('A companion for memorising the Quran', 'رفيقك في حفظ القرآن')}
-            </p>
-          </div>
-        </header>
+        <div className="flex items-start justify-between gap-3">
+          <header className="flex items-center gap-3">
+            <img src="/ThabatLogo.png" alt="Thabat" className="h-12 w-12 rounded-xl object-contain" />
+            <div>
+              <h1 className="text-2xl font-black text-foreground">{tr('Thabat', 'ثبات')}</h1>
+              <p className="text-xs font-bold text-[color:var(--theme-text-muted)]">
+                {tr('A companion for memorising the Quran', 'رفيقك في حفظ القرآن')}
+              </p>
+            </div>
+          </header>
+          <LanguageSwitch />
+        </div>
 
         <p className="mt-6 text-base leading-relaxed text-[color:var(--theme-text-soft)]">
           {tr(
             'Thabat is a memorisation companion. It plans your day, listens to your recitation and shows you where it slipped, keeps track of the verses that confuse you, and holds the whole portion in one place so you always know what comes next.',
             'ثبات رفيق في الحفظ. بيرتّب يومك، ويسمع تسميعك ويوريك غلطت فين، ويسجّل الآيات اللي بتتلخبط فيها، ويحفظ لك وردك كله في مكان واحد عشان تعرف دايمًا الخطوة الجاية.'
+          )}
+        </p>
+
+        <h2 className="mt-10 text-lg font-black text-foreground">{tr('Who it is for', 'لمين ثبات')}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[color:var(--theme-text-soft)]">
+          {tr(
+            'Anyone memorising the Quran, at any level: a page a week or a juz a month, on your own or inside a circle. If you have a portion to keep and no one holding the plan and the record with you, this is that.',
+            'لأي حد بيحفظ القرآن، مبتدئ أو متقدم: صفحة في الأسبوع أو جزء في الشهر، لوحدك أو جوه حلقة. لو عندك ورد عايز تحافظ عليه ومحتاج حد يمسك لك الخطة والسجل، فده مكانه.'
           )}
         </p>
 
@@ -111,6 +124,35 @@ const About = () => {
           <li>{tr('3. Recite it out loud and check the result word by word.', '3. سمّع بصوتك وشوف النتيجة كلمة بكلمة.')}</li>
           <li>{tr('4. Log anything that confused you so it comes back in review.', '4. سجّل أي حاجة لخبطتك عشان ترجع في المراجعة.')}</li>
         </ol>
+
+        <h2 className="mt-10 text-lg font-black text-foreground">{tr('Why it is free', 'ليه ببلاش')}</h2>
+        <p className="mt-3 text-sm leading-relaxed text-[color:var(--theme-text-soft)]">
+          {tr(
+            'Thabat costs nothing: no subscription, no ads, and nothing useful held back until you pay. The correction, the tracking and the assistant are all open to every account. One person who is memorising built it and carries what it costs to run, so nobody memorising has to pay to keep their portion in order.',
+            'ثبات ببلاش: مفيش اشتراك، ومفيش إعلانات، ومفيش حاجة مفيدة مقفولة لحد ما تدفع. التسميع والمتابعة والمساعد متاحين لكل حساب. واحد بيحفظ هو اللي عمله، وهو شايل تكلفة تشغيله، عشان محدش بيحفظ يدفع عشان يمسك ورده.'
+          )}
+        </p>
+
+        <section className="mt-10 rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] p-4">
+          <p className="text-xs font-black tracking-wide text-[color:var(--theme-text-muted)]">
+            {tr('BUILT BY', 'صنعه')}
+          </p>
+          <a
+            href="https://github.com/khalidsamy"
+            target="_blank"
+            rel="noreferrer noopener"
+            className="mt-2 inline-flex items-center gap-2 text-sm font-bold text-foreground hover:text-[color:var(--theme-accent)]"
+          >
+            <GithubMark className="h-4 w-4" />
+            {tr('Khalid Samy on GitHub', 'خالد سامي على GitHub')}
+          </a>
+          <p className="mt-2 text-xs leading-relaxed text-[color:var(--theme-text-muted)]">
+            {tr(
+              'The code for the app is public: github.com/khalidsamy',
+              'كود التطبيق متاح للاطلاع: github.com/khalidsamy'
+            )}
+          </p>
+        </section>
 
         <p className="mt-10 text-xs leading-relaxed text-[color:var(--theme-text-muted)]">
           {tr(
