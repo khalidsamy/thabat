@@ -127,6 +127,12 @@ const ForgotPassword = () => {
             <p className="text-xs font-bold text-emerald-600 text-center">
               {tr('Check your email. The code works for 10 minutes.', 'شوف إيميلك. الكود شغّال 10 دقايق.')}
             </p>
+            <p className="text-[11px] font-bold text-slate-500 text-center leading-relaxed">
+              {tr(
+                'If it has not arrived in a minute or two, look in your spam folder.',
+                'لو مجاش في دقيقة أو دقيقتين، بص في الـ spam.',
+              )}
+            </p>
             <div className="relative">
               <KeyRound className="absolute top-1/2 -translate-y-1/2 start-3 h-4 w-4 text-slate-500" />
               <input
