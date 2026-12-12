@@ -194,14 +194,14 @@ const MutashabihatReview = () => {
               <GitMerge className="h-5 w-5 text-teal-200" />
               <div>
                 <p className="text-teal-100/70 text-sm font-black uppercase tracking-tighter">{tr('Mutashabih Group', 'مجموعة متشابهة')}</p>
-                <p className="text-foreground font-extrabold text-lg">
+                <p className="text-teal-50 font-extrabold text-lg">
                   {current.verses.length} Similar Verses
                 </p>
               </div>
             </div>
             <div className="text-right">
-              <p className="text-teal-200/50 text-[10px] font-black uppercase">Reviews: {current.srs.totalReviews}</p>
-              <p className="text-teal-200/50 text-[10px] font-black uppercase">Level {level}/5</p>
+              <p className="text-teal-50 text-[10px] font-black uppercase">Reviews: {current.srs.totalReviews}</p>
+              <p className="text-teal-50 text-[10px] font-black uppercase">Level {level}/5</p>
             </div>
           </div>
 
@@ -295,13 +295,13 @@ const MutashabihatReview = () => {
             <button
               onClick={() => handleReview(-1)}
               disabled={isSubmitting}
-              className="flex flex-col items-center justify-center gap-1.5 py-5 px-2 bg-rose-950/20 hover:bg-rose-950/30 border-2 border-rose-900 text-rose-400 font-bold rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-50"
+              className="flex flex-col items-center justify-center gap-1.5 py-5 px-2 bg-rose-950/20 hover:bg-rose-950/30 border-2 border-rose-900 text-[color:var(--theme-rose-ink)] font-bold rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-50"
             >
               <span className="text-2xl">🔴</span>
-              <span className="text-[10px] uppercase font-black text-rose-400 text-center leading-tight">
+              <span className="text-[10px] uppercase font-black text-[color:var(--theme-rose-ink)] text-center leading-tight">
                 Confused
               </span>
-              <span className="text-[9px] text-rose-500/50 font-bold uppercase" dir="rtl">أخطأت</span>
+              <span className="text-[9px] text-[color:var(--theme-rose-ink)] font-bold uppercase" dir="rtl">أخطأت</span>
             </button>
 
             <button
@@ -313,19 +313,19 @@ const MutashabihatReview = () => {
               <span className="text-[10px] uppercase font-black text-[color:var(--theme-amber-ink)] text-center leading-tight">
                 Unsure
               </span>
-              <span className="text-[9px] text-amber-500/50 font-bold uppercase" dir="rtl">متردد</span>
+              <span className="text-[9px] text-[color:var(--theme-amber-ink)] font-bold uppercase" dir="rtl">متردد</span>
             </button>
 
             <button
               onClick={() => handleReview(1)}
               disabled={isSubmitting}
-              className="flex flex-col items-center justify-center gap-1.5 py-5 px-2 bg-emerald-950/20 hover:bg-emerald-950/30 border-2 border-emerald-900 text-emerald-400 font-bold rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-50"
+              className="flex flex-col items-center justify-center gap-1.5 py-5 px-2 bg-emerald-950/20 hover:bg-emerald-950/30 border-2 border-emerald-900 text-[color:var(--theme-accent)] font-bold rounded-2xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.97] disabled:opacity-50"
             >
               <span className="text-2xl">🟢</span>
-              <span className="text-[10px] uppercase font-black text-emerald-400 text-center leading-tight">
+              <span className="text-[10px] uppercase font-black text-[color:var(--theme-accent)] text-center leading-tight">
                 Mastered
               </span>
-              <span className="text-[9px] text-emerald-500/50 font-bold uppercase" dir="rtl">أتقنت</span>
+              <span className="text-[9px] text-[color:var(--theme-accent)] font-bold uppercase" dir="rtl">أتقنت</span>
             </button>
           </div>
         </div>

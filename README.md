@@ -46,7 +46,7 @@ Every colour comes from a token, and every token has a light and a dark value, s
 - Text on a themed surface uses `text-foreground`, `text-[color:var(--theme-text-muted)]` or `text-[color:var(--theme-text-soft)]`. Never a fixed `text-white` or `text-slate-500`, which only work in one mode.
 - Fills use `bg-[color:var(--theme-surface-muted)]`, `bg-[color:var(--theme-inset)]` or `bg-[color:var(--theme-accent-soft)]` instead of `bg-white/5` and friends.
 
-The screens were checked with a contrast audit at 390 wide in both themes: dashboard, recite, listen, progress, community and profile. Text that belongs to a permanently dark panel is the exception, because it is designed for one mode only.
+The screens were checked with a contrast audit at 390 wide in both themes: dashboard, recite, listen, progress, community, profile and the mutashabihat review. Text that belongs to a permanently dark panel is the exception, because it is designed for one mode only.
 
 The green family in `src/index.css` maps to `--theme-accent`, which is the ink colour and is bright in dark mode. Anything that fills a button and puts white text on it uses `--theme-accent-fill` instead, a green dark enough to carry white in both modes. The same idea covers the secondary accents: `--theme-amber-ink`, `--theme-teal-ink` and `--theme-rose-ink` are the readable versions of amber, teal and rose on each theme's surface, and `--theme-teal-fill` is the teal equivalent of the fill.
 
