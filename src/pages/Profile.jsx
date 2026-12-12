@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useContext, useCallback } from 'react';
 import { useOutletContext } from 'react-router-dom';
-import { User, Lock, Mail, Save, KeyRound, CheckCircle, CalendarCheck, Download, Sparkles as SparklesIcon, Trophy as TrophyIcon, FileText } from 'lucide-react';
+import { User, Lock, Mail, Save, KeyRound, CheckCircle, CalendarCheck, Download, Sparkles as SparklesIcon, Trophy as TrophyIcon, FileText, Trash2, AlertTriangle } from 'lucide-react';
 import api from '../services/api';
 import { AuthContext } from '../context/AuthContext';
 import { useToast } from '../context/ToastContext';
@@ -14,7 +14,7 @@ import { useTr } from '../i18n/tr';
 
 const Profile = () => {
   const tr = useTr();
-  const { user: authUser, updateUser } = useContext(AuthContext);
+  const { user: authUser, updateUser, login, logout } = useContext(AuthContext);
   const context = useOutletContext() || {};
   const { progress, user: contextUser } = context;
   const user = contextUser || authUser;
@@ -45,6 +45,9 @@ const Profile = () => {
   const [email, setEmail] = useState(user?.email || '');
   const [revisionIntensity, setRevisionIntensity] = useState(user?.revisionIntensity || 'HIZB');
   const [isSavingProfile, setIsSavingProfile] = useState(false);
+  const [deletePassword, setDeletePassword] = useState('');
+  const [deleteConfirmed, setDeleteConfirmed] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
 
   const [passwords, setPasswords] = useState({
     currentPassword: '',
@@ -116,6 +119,9 @@ const Profile = () => {
       const res = await api.put('/user/password', { currentPassword, newPassword });
       if (res.data.success) {
         showSuccess(tr('Password changed successfully!', 'تم تغيير كلمة المرور بنجاح!'));
+        // Every other device was signed out by the change. This one keeps the
+        // session it already had by taking the fresh token in the response.
+        if (res.data.token) login(res.data.token, user);
         setPasswords({ currentPassword: '', newPassword: '', confirmPassword: '' });
       }
     } catch (err) {
@@ -127,6 +133,37 @@ const Profile = () => {
 
   const handlePasswordInput = (e) => {
     setPasswords({ ...passwords, [e.target.name]: e.target.value });
+  };
+
+  const handleDeleteAccount = async (e) => {
+    e.preventDefault();
+
+    if (!deletePassword) {
+      showError(tr('Enter your password to confirm.', 'اكتب كلمة المرور للتأكيد.'));
+      return;
+    }
+
+    if (!deleteConfirmed) {
+      showError(tr(
+        'Tick the box to confirm you understand this cannot be undone.',
+        'علّم على المربع لتأكيد إنك فاهم إن الخطوة دي مش بترجع.',
+      ));
+      return;
+    }
+
+    setIsDeleting(true);
+    try {
+      const res = await api.delete('/user/account', { data: { password: deletePassword } });
+      if (res.data.success) {
+        showSuccess(tr('Your account has been deleted.', 'تم حذف حسابك.'));
+        logout();
+        window.location.assign('/login');
+      }
+    } catch (err) {
+      showError(err.response?.data?.message || err.message);
+    } finally {
+      setIsDeleting(false);
+    }
   };
 
   return (
@@ -460,6 +497,65 @@ const Profile = () => {
                 <KeyRound className="h-5 w-5 me-3" />
                 {isChangingPassword ? tr('Changing...', 'جارٍ التغيير...') : tr('Change Password', 'تغيير كلمة المرور')}
               </Button>
+            </div>
+          </form>
+        </div>
+
+        {/* Delete account */}
+        <div className="bg-[color:var(--theme-surface-raised)] rounded-2xl border border-[color:var(--theme-rose-ink)] overflow-hidden transition-all duration-300 mt-4">
+
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-[color:var(--theme-border)] bg-rose-900/10">
+            <div className="p-3 bg-rose-900/40 rounded-2xl">
+              <AlertTriangle className="h-6 w-6 text-[color:var(--theme-rose-ink)]" />
+            </div>
+            <div>
+              <h2 className="text-lg font-black text-foreground uppercase tracking-tight">{tr('Delete account', 'حذف الحساب')}</h2>
+              <p className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Removes your account and everything in it', 'بيمسح حسابك وكل حاجة جوّاه')}</p>
+            </div>
+          </div>
+
+          <form onSubmit={handleDeleteAccount} className="px-4 py-5 space-y-4">
+            <p className="text-sm text-[color:var(--theme-text-muted)] leading-relaxed">
+              {tr(
+                'Your progress, your recitations, your saved mistakes and your conversations with the assistant are deleted with the account. Nothing is kept and nothing can be restored afterwards.',
+                'تقدّمك وتسميعك وأخطاؤك المحفوظة ومحادثاتك مع المساعد بيتمسحوا مع الحساب. مفيش حاجة بتتحفظ ومفيش حاجة بترجع بعد كده.',
+              )}
+            </p>
+
+            <Input
+              label={tr('Your password', 'كلمة المرور')}
+              id="deletePassword"
+              name="deletePassword"
+              type="password"
+              required
+              placeholder={tr('Enter your password', 'اكتب كلمة المرور')}
+              value={deletePassword}
+              onChange={(e) => setDeletePassword(e.target.value)}
+              icon={<Lock className="h-5 w-5" />}
+              className="h-14 font-bold"
+            />
+
+            <label className="flex items-start gap-3 text-sm text-[color:var(--theme-text-muted)]">
+              <input
+                type="checkbox"
+                checked={deleteConfirmed}
+                onChange={(e) => setDeleteConfirmed(e.target.checked)}
+                className="mt-1 h-4 w-4 accent-rose-600"
+              />
+              <span>{tr('I understand this cannot be undone.', 'فاهم إن الخطوة دي مش بترجع.')}</span>
+            </label>
+
+            <div className="pt-2">
+              <button
+                type="submit"
+                disabled={isDeleting}
+                className="h-14 px-8 rounded-2xl font-black border border-[color:var(--theme-rose-ink)] text-[color:var(--theme-rose-ink)] transition-all active:scale-95 disabled:opacity-60"
+              >
+                <span className="inline-flex items-center gap-3">
+                  <Trash2 className="h-5 w-5" />
+                  {isDeleting ? tr('Deleting...', 'جارٍ الحذف...') : tr('Delete my account', 'احذف حسابي')}
+                </span>
+              </button>
             </div>
           </form>
         </div>
