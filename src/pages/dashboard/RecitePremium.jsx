@@ -279,8 +279,8 @@ const RecitePremium = (props) => {
                 </div>
                 <div className="space-y-4">
                   <div className="relative">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[color:var(--theme-text-muted)]" />
-                    <input type="text" value={surahSearch} onChange={e => setSurahSearch(e.target.value)} placeholder={isArabic ? 'ابحث عن سورة...' : 'Search Surah'} className="surface-input h-11 w-full rounded-xl pl-10 pr-3 text-sm outline-none" />
+                    <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-[color:var(--theme-text-muted)]" />
+                    <input type="text" value={surahSearch} onChange={e => setSurahSearch(e.target.value)} placeholder={isArabic ? 'ابحث عن سورة...' : 'Search Surah'} className="surface-input h-11 w-full rounded-xl ps-10 pe-3 text-sm outline-none" />
                   </div>
                   <select dir="ltr" aria-label={tr('Select Surah', 'اختر سورة')} value={selectedSurah} onChange={e => setSelectedSurah(Number(e.target.value))} className="surface-input h-12 w-full rounded-xl px-3 font-bold outline-none">
                     {filteredSurahs.map(s => <option key={s.number} value={s.number} dir={isArabic ? 'rtl' : 'ltr'}>{s.number}. {isArabic ? (s.name || s.englishName) : s.englishName}</option>)}

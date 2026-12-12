@@ -275,11 +275,11 @@ const Recite = (props) => {
             </h3>
             <div className="space-y-4">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
+                <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-zinc-500" />
                 <input
                   type="text" placeholder="ابحث عن السورة..." value={surahSearch}
                   onChange={e => setSurahSearch(e.target.value)}
-                  className="w-full h-11 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-xl pl-10 pr-3 text-sm text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
+                  className="w-full h-11 bg-[color:var(--theme-surface-muted)] border border-[color:var(--theme-border)] rounded-xl ps-10 pe-3 text-sm text-foreground focus:ring-2 focus:ring-emerald-500/40 outline-none"
                   dir="rtl"
                 />
               </div>

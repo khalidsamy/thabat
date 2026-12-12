@@ -92,3 +92,10 @@ Deploys go out from Vercel on push. The five heaviest routes are imported eagerl
 it is for, what it does, and why it costs nothing. It also carries a language switch and a credit
 block linking to github.com/khalidsamy. The sign-in screen, which is where a signed-out visitor
 lands, has a footer with the same two links. No auth, API or signed-in screen changed.
+
+## 12 Dec 2026 - inputs keep their padding when a caller passes a className
+
+`Input` spread the caller's props after its own `className`, so any caller that passed a
+className replaced the whole class list and lost `ps-11`/`pe-11`. On the settings screen that put
+the lock and the eye over the text. The component now merges the caller's className, and the two
+search fields in the recite screens use logical `start`/`ps`/`pe` instead of physical left/right.

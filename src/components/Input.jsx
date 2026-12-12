@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 
-const Input = ({ label, id, error, icon, type = 'text', ...props }) => {
+const Input = ({ label, id, error, icon, type = 'text', className = '', ...props }) => {
   const [showPassword, setShowPassword] = useState(false);
   const isPassword = type === 'password';
   const currentType = isPassword ? (showPassword ? 'text' : 'password') : type;
@@ -34,6 +34,7 @@ const Input = ({ label, id, error, icon, type = 'text', ...props }) => {
             ${error 
               ? 'border-destructive focus:ring-4 focus:ring-destructive/20 focus:border-destructive' 
               : 'border-gray-200 focus:ring-4 focus:ring-primary/10 focus:border-primary'}
+            ${className}
           `}
           {...props}
         />
