@@ -1,5 +1,6 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Check, ClipboardList, MonitorCog, Moon, SunMedium } from 'lucide-react';
+import { ArrowDown01, ArrowUp10, Check, ClipboardList, MonitorCog, Moon, SunMedium } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useOutletContext } from 'react-router-dom';
 import api from '../services/api';
@@ -27,12 +28,61 @@ const OPTIONS = [
   },
 ];
 
+// Where new memorisation starts. The assistant reads this too, so it is a
+// setting a person can change themselves rather than something only setup sets.
+const PATH_OPTIONS = [
+  {
+    id: 'START_FROM_BEGINNING',
+    title: 'From the beginning',
+    titleAr: 'من البداية',
+    body: 'You start at the front of the mushaf: Al-Fatiha, then Al-Baqarah, with the pages going up.',
+    bodyAr: 'تبدأ من أول المصحف: الفاتحة ثم البقرة، والصفحات تصعد.',
+    icon: ArrowDown01,
+  },
+  {
+    id: 'START_FROM_END',
+    title: 'From the end',
+    titleAr: 'من الآخر',
+    body: 'You start at the back of the mushaf: An-Nas, then Al-Falaq, then Al-Ikhlas, through Juz Amma.',
+    bodyAr: 'تبدأ من آخر المصحف: الناس ثم الفلق ثم الإخلاص، في جزء عم.',
+    icon: ArrowUp10,
+  },
+];
+
 const Settings = () => {
   const tr = useTr();
   const { theme, setTheme } = useTheme();
   const context = useOutletContext() || {};
-  const { progress, refreshData } = context;
+  const { progress, refreshData, user } = context;
   const { showSuccess, showError } = useToast();
+
+  const [direction, setDirection] = useState(user?.hifzDirection || null);
+  const [savingDirection, setSavingDirection] = useState(false);
+
+  // The stored value is the truth; the cached user in context can be older.
+  useEffect(() => {
+    let alive = true;
+    api.get('/user/profile')
+      .then((res) => { if (alive) setDirection(res.data?.user?.hifzDirection || null); })
+      .catch(() => {});
+    return () => { alive = false; };
+  }, []);
+
+  const handleSetDirection = async (id) => {
+    if (id === direction || savingDirection) return;
+    setSavingDirection(true);
+    try {
+      const res = await api.patch('/user/profile', { hifzDirection: id });
+      if (res.data?.success) {
+        setDirection(id);
+        showSuccess(tr('Memorisation path updated.', 'تم تحديث مسار الحفظ.'));
+      }
+    } catch (err) {
+      showError(err.message);
+    } finally {
+      setSavingDirection(false);
+    }
+  };
 
   const STRATEGY_OPTIONS = Object.values(REVISION_PLANS).concat([{ id: 'NONE', label: 'No Plan', labelAr: 'بدون خطة', pages: 0 }]);
 
@@ -107,6 +157,69 @@ const Settings = () => {
                     <div className="space-y-1">
                       <h3 className="text-lg font-black text-foreground">{tr(option.title, option.titleAr)}</h3>
                       <p className="text-sm text-[color:var(--theme-text-muted)]">{tr(option.subtitle, option.subtitleAr)}</p>
+                    </div>
+                  </div>
+                  <div className={`theme-option-check ${isActive ? 'theme-option-check--active' : ''}`}>
+                    <Check className="h-4 w-4" />
+                  </div>
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
+      </motion.section>
+
+
+      <motion.section
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.34, delay: 0.08 }}
+        className="glass-card p-6 sm:p-8"
+      >
+        <div className="mb-6 space-y-2">
+          <p className="eyebrow">{tr('Memorisation path', 'مسار الحفظ')}</p>
+          <h2 className="text-xl font-black text-foreground">{tr('Where do you start?', 'من أين تبدأ الحفظ؟')}</h2>
+          <p className="max-w-xl text-sm text-[color:var(--theme-text-muted)]">
+            {tr(
+              'The app and the assistant use this to know where your new memorisation begins. You can change it any time, and the assistant follows your choice on its next answer.',
+              'التطبيق والمساعد يستخدمان هذا الاختيار ليعرفا من أين يبدأ حفظك الجديد. تقدر تغيّره في أي وقت، والمساعد يمشي على اختيارك من رسالته الجاية.'
+            )}
+          </p>
+        </div>
+
+        {!direction && (
+          <p className="mb-4 rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-muted)] px-4 py-3 text-sm font-semibold text-[color:var(--theme-text-soft)]">
+            {tr(
+              'You have not set a path yet. Pick one so the assistant knows where you start.',
+              'لسه محددتش مسارك. اختر واحد عشان المساعد يعرف من أين تبدأ.'
+            )}
+          </p>
+        )}
+
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {PATH_OPTIONS.map((option) => {
+            const Icon = option.icon;
+            const isActive = direction === option.id;
+
+            return (
+              <motion.button
+                key={option.id}
+                type="button"
+                whileHover={{ y: -3 }}
+                whileTap={{ scale: 0.98 }}
+                disabled={savingDirection}
+                onClick={() => handleSetDirection(option.id)}
+                aria-pressed={isActive}
+                className={`theme-option-card ${isActive ? 'theme-option-card--active' : ''} disabled:opacity-60`}
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-4 text-start">
+                    <div className="theme-option-icon">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div className="space-y-1">
+                      <h3 className="text-lg font-black text-foreground">{tr(option.title, option.titleAr)}</h3>
+                      <p className="text-sm text-[color:var(--theme-text-muted)]">{tr(option.body, option.bodyAr)}</p>
                     </div>
                   </div>
                   <div className={`theme-option-check ${isActive ? 'theme-option-check--active' : ''}`}>

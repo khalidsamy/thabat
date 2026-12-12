@@ -99,3 +99,9 @@ lands, has a footer with the same two links. No auth, API or signed-in screen ch
 className replaced the whole class list and lost `ps-11`/`pe-11`. On the settings screen that put
 the lock and the eye over the text. The component now merges the caller's className, and the two
 search fields in the recite screens use logical `start`/`ps`/`pe` instead of physical left/right.
+
+## 12 Dec 2026 - the memorisation path is a setting, not just a setup step
+
+Settings now carries the two paths (من البداية / من الآخر), shows which one is set, and says
+plainly when none is. It writes through `PATCH /user/profile`, which stores `hifzDirection`, so a
+person whose assistant reads the wrong plan can fix it themselves instead of being stuck.
