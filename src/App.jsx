@@ -30,6 +30,7 @@ const Settings = lazy(() => import('./pages/Settings'));
 import ErrorBoundary from './components/ErrorBoundary';
 import Splash from './components/Splash';
 import AppStatusBanners from './components/AppStatusBanners';
+import ReminderCatchUp from './components/ReminderCatchUp';
 import HardRedirect from './components/HardRedirect';
 
 // Auth Guards
@@ -47,6 +48,7 @@ function App() {
             <div className="min-h-screen bg-background">
               <Toast />
               <AppStatusBanners />
+              <ReminderCatchUp />
               <RouteBoundary>
               <Routes>
               {/* Global Root Transition Logic */}

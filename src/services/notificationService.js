@@ -677,34 +677,11 @@ class NotificationService {
    * looking at, dismissed with one tap.
    */
   showInApp(title, body) {
-    if (typeof document === 'undefined') return false;
+    if (typeof window === 'undefined') return false;
     try {
-      document.getElementById('thabat-reminder-catchup')?.remove();
-      const ar = isArabicUi();
-      const box = document.createElement('div');
-      box.id = 'thabat-reminder-catchup';
-      box.setAttribute('role', 'status');
-      box.dir = ar ? 'rtl' : 'ltr';
-      box.style.cssText =
-        'position:fixed;z-index:9998;left:12px;right:12px;bottom:96px;max-width:520px;margin:0 auto;' +
-        'border-radius:16px;border:1px solid rgba(148,163,184,.35);background:#111c24;color:#e5eef2;' +
-        'padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.5 system-ui,sans-serif;';
-      const heading = document.createElement('p');
-      heading.textContent = title;
-      heading.style.cssText = 'margin:0 0 4px;font-weight:700;';
-      const text = document.createElement('p');
-      text.textContent = body;
-      text.style.cssText = 'margin:0;opacity:.85;';
-      const close = document.createElement('button');
-      close.type = 'button';
-      close.textContent = ar ? 'حسنًا' : 'OK';
-      close.style.cssText =
-        'margin-top:10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);' +
-        'background:transparent;color:inherit;padding:6px 14px;font:inherit;cursor:pointer;';
-      close.addEventListener('click', () => box.remove());
-      box.append(heading, text, close);
-      document.body.appendChild(box);
-      setTimeout(() => box.remove(), 60000);
+      // The banner is a React component with Tailwind classes; this only
+      // announces the reminder to it. No styles are built here.
+      window.dispatchEvent(new CustomEvent('thabat:reminder-catchup', { detail: { title, body } }));
       return true;
     } catch {
       return false;

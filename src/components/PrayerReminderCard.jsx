@@ -106,11 +106,11 @@ const PrayerReminderCard = () => {
       initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.34, delay: 0.12 }}
-      className="glass-card p-5 sm:p-8"
+      className="rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] p-5 sm:p-8"
     >
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div className="space-y-2">
-          <p className="eyebrow">{tr('Reminders', 'التذكير')}</p>
+          <p className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)]">{tr('Reminders', 'التذكير')}</p>
           <h2 className="text-xl font-black text-foreground">{tr('A reminder after a prayer', 'تذكير بعد الصلاة')}</h2>
           <p className="max-w-xl text-sm text-[color:var(--theme-text-muted)]">
             {tr(
@@ -136,8 +136,7 @@ const PrayerReminderCard = () => {
             aria-label={tr('Prayer reminders', 'تذكير الصلاة')}
             onClick={handleToggle}
             disabled={busy || permission === 'unsupported'}
-            style={{ minHeight: 0, minWidth: 0 }}
-            className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full border px-0.5 transition-colors disabled:opacity-50 ${
+            className={`relative inline-flex h-7 min-h-0 w-12 min-w-0 shrink-0 items-center rounded-full border px-0.5 transition-colors disabled:opacity-50 ${
               settings.enabled && permission !== 'denied'
                 ? 'border-[color:var(--theme-accent)] bg-[color:var(--theme-accent)]'
                 : 'border-[color:var(--theme-border-strong)] bg-[color:var(--theme-inset)]'
@@ -230,9 +229,9 @@ const PrayerReminderCard = () => {
 
             {showCities && (
               <label className="mt-3 block">
-                <span className="eyebrow">{tr('City', 'المدينة')}</span>
+                <span className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)]">{tr('City', 'المدينة')}</span>
                 <select
-                  className="surface-input mt-1 w-full px-3 py-2 text-sm text-foreground"
+                  className="mt-1 w-full rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-input)] px-3 py-2 text-sm text-foreground"
                   value={location?.cityId || ''}
                   onChange={(event) => handleCity(event.target.value)}
                 >
@@ -269,7 +268,7 @@ const PrayerReminderCard = () => {
 
           {/* Prayers */}
           <div>
-            <p className="eyebrow mb-2">{tr('Remind me after', 'ذكّرني بعد')}</p>
+            <p className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)] mb-2">{tr('Remind me after', 'ذكّرني بعد')}</p>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
               {PRAYERS.map((prayer) => {
                 const on = prayers[prayer.key];
@@ -304,9 +303,9 @@ const PrayerReminderCard = () => {
           {/* Offset and method */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
-              <span className="eyebrow">{tr('How long after', 'كم بعد الأذان')}</span>
+              <span className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)]">{tr('How long after', 'كم بعد الأذان')}</span>
               <select
-                className="surface-input mt-1 w-full px-3 py-2 text-sm text-foreground"
+                className="mt-1 w-full rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-input)] px-3 py-2 text-sm text-foreground"
                 value={offsetMinutes}
                 onChange={(event) =>
                   notificationService.updateSettings({ offsetMinutes: Number(event.target.value) })
@@ -320,9 +319,9 @@ const PrayerReminderCard = () => {
               </select>
             </label>
             <label className="block">
-              <span className="eyebrow">{tr('Calculation', 'طريقة الحساب')}</span>
+              <span className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)]">{tr('Calculation', 'طريقة الحساب')}</span>
               <select
-                className="surface-input mt-1 w-full px-3 py-2 text-sm text-foreground"
+                className="mt-1 w-full rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-input)] px-3 py-2 text-sm text-foreground"
                 value={method}
                 onChange={(event) => notificationService.updateSettings({ method: event.target.value })}
               >
@@ -338,7 +337,7 @@ const PrayerReminderCard = () => {
           {/* Today's times */}
           {times.length > 0 && (
             <div>
-              <p className="eyebrow mb-2">{tr("Today's times", 'مواقيت اليوم')}</p>
+              <p className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)] mb-2">{tr("Today's times", 'مواقيت اليوم')}</p>
               <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
                 {times.map((time) => (
                   <div
@@ -376,7 +375,7 @@ const PrayerReminderCard = () => {
           {/* The words, before they arrive */}
           {preview && (
             <div className="rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-inset)] p-3">
-              <p className="eyebrow mb-2">{tr('This is what will arrive', 'هكذا سيصلك التذكير')}</p>
+              <p className="text-[0.6875rem] font-bold tracking-[0.08em] text-[color:var(--theme-text-muted)] mb-2">{tr('This is what will arrive', 'هكذا سيصلك التذكير')}</p>
               <div className="rounded-xl border border-[color:var(--theme-border-strong)] bg-[color:var(--theme-surface-raised)] p-3">
                 <div className="mb-1 flex items-center gap-2">
                   <img src="/ThabatLogo.png" alt="" className="h-4 w-4 rounded" />
