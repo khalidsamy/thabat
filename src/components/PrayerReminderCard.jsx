@@ -256,6 +256,15 @@ const PrayerReminderCard = () => {
               </label>
             )}
 
+            {!location && (
+              <p className="mt-3 text-xs leading-relaxed text-amber-500">
+                {tr(
+                  'Reminders cannot be scheduled until a place is set. Use your location, or pick your city.',
+                  'لا يمكن جدولة التذكير قبل تحديد المكان. استخدم موقعك، أو اختر مدينتك.',
+                )}
+              </p>
+            )}
+
             {location && (
               <p className="mt-3 text-xs text-[color:var(--theme-text-muted)]">
                 {tr(
