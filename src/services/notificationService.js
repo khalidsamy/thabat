@@ -123,8 +123,10 @@ const normalizeSettings = (candidate) => {
         : null;
     return {
       version: 1,
-      // Reminders cannot be on without a place to compute times for.
-      enabled: Boolean(parsed.enabled) && Boolean(location),
+      // The switch records what the person asked for. A place is needed to
+      // compute anything, but tying the switch to it meant a first tap flipped
+      // straight back to off and the place prompt never appeared.
+      enabled: Boolean(parsed.enabled),
       enabledAt: Number.isFinite(Number(parsed.enabledAt)) ? Number(parsed.enabledAt) : null,
       prayers,
       offsetMinutes: clampInt(parsed.offsetMinutes, 0, 120, 15),
