@@ -21,7 +21,7 @@ const PrayerReminderCard = () => {
 
   useEffect(() => notificationService.subscribe(() => setSnap(notificationService.snapshot())), []);
 
-  const { settings, permission, times, next, preview, active, missedRecently } = snap;
+  const { settings, permission, times, next, preview, active, missedRecently, unavailable } = snap;
   const { prayers, location, offsetMinutes, method } = settings;
 
   const offsetLabel = (minutes) =>
@@ -343,6 +343,15 @@ const PrayerReminderCard = () => {
                 ))}
               </div>
             </div>
+          )}
+
+          {unavailable?.length > 0 && (
+            <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-[color:var(--theme-text-soft)]">
+              {tr(
+                `${unavailable.map((k) => PRAYERS.find((p) => p.key === k)?.en).join(' and ')} cannot be computed for this place on this date, so no reminder follows it here.`,
+                `لا يمكن حساب وقت ${unavailable.map((k) => PRAYERS.find((p) => p.key === k)?.ar).join(' و')} في هذا المكان في هذا التاريخ، فلا يصلك تذكير بعده.`,
+              )}
+            </p>
           )}
 
           {location?.zoneUnverified && (

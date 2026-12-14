@@ -235,6 +235,13 @@ class NotificationService {
       next = this.nextReminder();
     }
 
+    // A prayer the sun never reaches on this date (high latitude in summer) has
+    // no time to remind after. Saying so is better than a selected chip that
+    // silently does nothing.
+    const unavailable = location
+      ? PRAYERS.filter((p) => settings.prayers[p.key] && !times.some((t) => t.key === p.key)).map((p) => p.key)
+      : [];
+
     return {
       settings,
       permission,
@@ -243,6 +250,7 @@ class NotificationService {
       next,
       preview: next ? this.copyFor({ prayer: next.prayer }) : null,
       missedRecently: this.missedRecently(),
+      unavailable,
       active:
         settings.enabled &&
         permission === 'granted' &&
