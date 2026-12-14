@@ -84,7 +84,12 @@ const sunPosition = (jd) => {
   const e = 23.439 - 0.00000036 * d;
   const declination = arcsin(sin(e) * sin(l));
   const rightAscension = arctan2(cos(e) * sin(l), cos(l)) / 15;
-  const equation = q / 15 - fixHour(rightAscension);
+  let equation = q / 15 - fixHour(rightAscension);
+  // Into [-12, 12]. Around 20-22 March the sun's true longitude wraps past 360
+  // degrees a day before the mean longitude does, which otherwise leaves the
+  // equation near +23.9 h instead of -0.1 h and puts noon, and every prayer,
+  // a whole day early.
+  equation -= 24 * Math.round(equation / 24);
   return { declination, equation };
 };
 
@@ -133,6 +138,24 @@ const asrTime = (jd, latitude, factor) => {
  * numbers read as UTC yields the offset, DST included, from the browser's own
  * timezone data.
  */
+const formatters = new Map();
+
+const formatterFor = (timeZone, kind) => {
+  const key = `${kind}:${timeZone}`;
+  let formatter = formatters.get(key);
+  if (!formatter) {
+    const options =
+      kind === 'offset'
+        ? { timeZone, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }
+        : kind === 'date'
+          ? { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }
+          : { timeZone, hourCycle: 'h23', hour: '2-digit', minute: '2-digit' };
+    formatter = new Intl.DateTimeFormat('en-US', { ...options, calendar: 'gregory', numberingSystem: 'latn' });
+    formatters.set(key, formatter);
+  }
+  return formatter;
+};
+
 export const zoneOffsetHours = (instant, timeZone) => {
   const parts = new Intl.DateTimeFormat('en-US', {
     timeZone,
@@ -146,17 +169,15 @@ export const zoneOffsetHours = (instant, timeZone) => {
   }).formatToParts(instant);
   const get = (type) => Number(parts.find((p) => p.type === type)?.value);
   const asUtc = Date.UTC(get('year'), get('month') - 1, get('day'), get('hour'), get('minute'), get('second'));
-  return (asUtc - instant.getTime()) / 3600000;
+  // The instant carries milliseconds; the wall clock does not. Without flooring
+  // the difference comes back as 1.99996 for a two-hour zone.
+  const whole = instant.getTime() - (instant.getTime() % 1000);
+  return (asUtc - whole) / 3600000;
 };
 
 /** The civil date (year, month, day) at `instant` in `timeZone`. */
 export const civilDateAt = (instant, timeZone) => {
-  const parts = new Intl.DateTimeFormat('en-US', {
-    timeZone,
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(instant);
+  const parts = formatterFor(timeZone, 'date').formatToParts(instant);
   const get = (type) => Number(parts.find((p) => p.type === type)?.value);
   return { year: get('year'), month: get('month'), day: get('day') };
 };
@@ -167,12 +188,7 @@ export const dayKey = ({ year, month, day }) =>
 
 /** The wall clock at `instant` in `timeZone`, as HH:MM with Latin digits. */
 export const clockAt = (instant, timeZone) => {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone,
-    hourCycle: 'h23',
-    hour: '2-digit',
-    minute: '2-digit',
-  }).formatToParts(instant);
+  const parts = formatterFor(timeZone, 'clock').formatToParts(instant);
   const get = (type) => parts.find((p) => p.type === type)?.value || '00';
   return `${get('hour')}:${get('minute')}`;
 };
@@ -209,7 +225,8 @@ export const computePrayerTimes = ({
   // Solar hours are "hours of local apparent time at the longitude", so the
   // instant is UTC midnight plus that hour minus longitude/15. Nothing here
   // reads the device clock or its zone.
-  // Rounded to the whole minute, the convention every published timetable uses.
+  // Rounded to the nearest minute. Published timetables differ by a minute in
+  // each direction here; rounding up would put us consistently after them.
   // A reminder counts from the minute the person reads, so the instant and the
   // clock are the same number.
   const toInstant = (solarHour) => {

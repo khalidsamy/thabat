@@ -79,20 +79,29 @@ const clampInt = (value, min, max, fallback) => {
 };
 
 /** Read the stored settings, and repair anything that no longer makes sense. */
-const readSettings = () => {
+/** True when Intl can actually use this zone, so a bad string cannot throw later. */
+const validZone = (tz) => {
+  if (typeof tz !== 'string' || !tz) return false;
   try {
-    const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return { ...DEFAULT_SETTINGS };
-    const parsed = JSON.parse(raw);
-    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) {
-      return { ...DEFAULT_SETTINGS };
-    }
+    new Intl.DateTimeFormat('en-US', { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * One pure function that turns anything into usable settings. Storage, the
+ * settings card and the tests all go through it, so what is saved and what the
+ * engine runs on cannot drift apart.
+ */
+const normalizeSettings = (candidate) => {
+    const parsed = candidate && typeof candidate === 'object' ? candidate : {};
     const prayers = {};
     for (const { key } of PRAYERS) prayers[key] = Boolean(parsed.prayers?.[key]);
-    if (!Object.values(prayers).some(Boolean)) {
-      prayers.fajr = true;
-      prayers.maghrib = true;
-    }
+    // An empty selection is a real choice: the person turned every reminder off
+    // without turning the feature off. Filling it back in would give them two
+    // reminders they never asked for.
     const loc = parsed.location;
     const location =
       loc &&
@@ -100,7 +109,7 @@ const readSettings = () => {
       Number.isFinite(Number(loc.lon)) &&
       Math.abs(Number(loc.lat)) <= 90 &&
       Math.abs(Number(loc.lon)) <= 180 &&
-      typeof loc.tz === 'string'
+      validZone(loc.tz)
         ? {
             lat: Number(loc.lat),
             lon: Number(loc.lon),
@@ -109,6 +118,7 @@ const readSettings = () => {
             labelEn: String(loc.labelEn || ''),
             source: String(loc.source || 'city'),
             cityId: loc.cityId ? String(loc.cityId) : undefined,
+            zoneUnverified: Boolean(loc.zoneUnverified),
           }
         : null;
     return {
@@ -121,6 +131,17 @@ const readSettings = () => {
       method: PRAYER_METHODS[parsed.method] ? parsed.method : DEFAULT_METHOD,
       location,
     };
+};
+
+const readSettings = () => {
+  try {
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if (!raw) return { ...DEFAULT_SETTINGS };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || parsed.version !== 1) {
+      return { ...DEFAULT_SETTINGS };
+    }
+    return normalizeSettings(parsed);
   } catch {
     return { ...DEFAULT_SETTINGS };
   }
@@ -249,7 +270,6 @@ class NotificationService {
       times,
       next,
       preview: next ? this.copyFor({ prayer: next.prayer }) : null,
-      missedRecently: this.missedRecently(),
       unavailable,
       active:
         settings.enabled &&
@@ -257,20 +277,6 @@ class NotificationService {
         Boolean(location) &&
         Object.values(settings.prayers).some(Boolean),
     };
-  }
-
-  /**
-   * How many reminders never reached the person in the last week because the app
-   * was closed. Saying the number out loud is more honest than implying the
-   * feature always arrives.
-   */
-  missedRecently() {
-    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
-    let count = 0;
-    for (const value of Object.values(readLog())) {
-      if (value?.state === 'missed' && Number(value.at) >= cutoff) count += 1;
-    }
-    return count;
   }
 
   /** Every reminder this engine would fire for today and tomorrow, in order. */
@@ -298,12 +304,15 @@ class NotificationService {
         // immediately, which would turn the scheduler into a busy loop.
         if (!Number.isFinite(base)) continue;
         const at = new Date(base + settings.offsetMinutes * 60000);
-        // An offset that pushes the reminder past midnight belongs to a
-        // different day than the prayer, and "today's wird" would then mean the
-        // wrong day. Such a reminder is not scheduled at all.
-        if (dayKey(civilDateAt(at, location.tz)) !== key) continue;
+        // The reminder must stay on the prayer's own day. An offset that pushes
+        // it past midnight would make "today's wird" mean a different day, so
+        // that combination is not scheduled. A prayer that itself falls after
+        // midnight (Isha at high latitude in summer) keeps its reminder.
+        const prayerDay = dayKey(civilDateAt(new Date(base), location.tz));
+        if (dayKey(civilDateAt(at, location.tz)) !== prayerDay) continue;
         out.push({
           key: `${key}:${prayer}`,
+          day: key,
           prayer,
           at,
           clock: clockAt(at, location.tz),
@@ -335,7 +344,7 @@ class NotificationService {
       for (const { key } of PRAYERS) prayers[key] = Boolean(patch.prayers[key]);
       next.prayers = prayers;
     }
-    this.settings = readSettingsFrom(next);
+    this.settings = normalizeSettings(next);
     writeSettings(this.settings);
     this.emit();
     this.restart();
@@ -482,50 +491,78 @@ class NotificationService {
     this.clearTimer();
     if (!this.started) return;
     const { enabled, location } = this.settings;
-    if (!enabled || !location || this.permission() !== 'granted') return;
+    if (!enabled || !location) return;
 
-    const now = Date.now();
-    const log = readLog();
     let next = null;
+    try {
+      const now = Date.now();
+      const log = readLog();
+      const enabledAt = this.settings.enabledAt || 0;
+      const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
 
-    const enabledAt = this.settings.enabledAt || 0;
-
-    for (const entry of this.schedule()) {
-      const at = entry.at.getTime();
-      if (!Number.isFinite(at)) continue;
-      if (at > now) {
-        next = entry;
-        break;
+      for (const entry of this.schedule()) {
+        const at = entry.at.getTime();
+        if (!Number.isFinite(at)) continue;
+        if (at > now) {
+          next = entry;
+          break;
+        }
+        if (log[entry.key]) continue;
+        // A reminder that passed before the feature was switched on was never
+        // promised, so it is not reported as missed either.
+        if (at < enabledAt) {
+          log[entry.key] = { state: 'before-enable', at };
+          writeLog(log);
+          continue;
+        }
+        if (now - at <= GRACE_MS) {
+          // The channel follows what the person can actually see. A reminder
+          // that fell while the screen was showing Thabat is a line in the app;
+          // one that fell while the tab was hidden still needs the system to
+          // surface it, even if it is a few minutes old.
+          const late = now - at;
+          this.deliver(entry, { late, inApp: late > ON_TIME_MS && !hidden });
+        } else {
+          log[entry.key] = { state: 'missed', at };
+          writeLog(log);
+        }
       }
-      if (log[entry.key]) continue;
-      // A reminder that passed before the feature was switched on was never
-      // promised, so it is not reported as missed either.
-      if (at < enabledAt) {
-        log[entry.key] = { state: 'before-enable', at };
-        writeLog(log);
-        continue;
+    } catch (error) {
+      // One bad zone or one thrown host callback must not end the chain: the
+      // timer is re-armed below whatever happened.
+      console.warn('Reminder tick failed:', error);
+    } finally {
+      let delay = MAX_SLEEP_MS;
+      if (next) {
+        delay = Math.max(1000, Math.min(next.at.getTime() - Date.now(), MAX_SLEEP_MS));
+        if (!Number.isFinite(delay)) delay = MAX_SLEEP_MS;
       }
-      if (now - at <= GRACE_MS) {
-        // A reminder we were awake for goes out as a notification. One that
-        // passed while the app was closed is a line on the screen instead: the
-        // person is already in the app, and an operating-system notification
-        // for something that happened an hour ago reads as a glitch.
-        const late = now - at;
-        this.deliver(entry, { late, inApp: late > ON_TIME_MS });
-      } else {
-        log[entry.key] = { state: 'missed', at };
-        writeLog(log);
+      if (this.needsRetry) {
+        this.needsRetry = false;
+        delay = Math.min(delay, 15000);
       }
-    }
-
-    // The catch-up above is the only path for a reminder that passed while the
-    // app was closed; everything older than the grace window stays quiet.
-    if (next) {
-      const delay = Math.max(1000, Math.min(next.at.getTime() - Date.now(), MAX_SLEEP_MS));
       this.timer = setTimeout(() => this.tick(), delay);
-    } else {
-      this.timer = setTimeout(() => this.tick(), MAX_SLEEP_MS);
+      this.emitChanged();
     }
+  }
+
+  /**
+   * Tell the card something changed, and only then. A re-render every minute for
+   * an unchanged card is noise.
+   */
+  emitChanged() {
+    const snapshot = this.snapshot();
+    const signature = JSON.stringify({
+      enabled: snapshot.settings.enabled,
+      permission: snapshot.permission,
+      location: snapshot.settings.location,
+      prayers: snapshot.settings.prayers,
+      offset: snapshot.settings.offsetMinutes,
+      method: snapshot.settings.method,
+      next: snapshot.next?.at || null,
+    });
+    if (signature === this.lastSignature) return;
+    this.lastSignature = signature;
     this.emit();
   }
 
@@ -534,6 +571,14 @@ class NotificationService {
    * person what will arrive before it arrives.
    */
   copyFor({ prayer, late = 0, test = false } = {}) {
+    // Arabic counts minutes by case: one is دقيقة واحدة, two is دقيقتين, three to
+    // ten take the plural, eleven and up go back to the singular.
+    const minutesAr = (n) => {
+      if (n === 1) return 'دقيقة واحدة';
+      if (n === 2) return 'دقيقتين';
+      if (n >= 3 && n <= 10) return `${n} دقائق`;
+      return `${n} دقيقة`;
+    };
     const ar = isArabicUi();
     const meta = PRAYERS.find((p) => p.key === prayer);
     const name = ar ? meta?.ar : meta?.en;
@@ -560,8 +605,8 @@ class NotificationService {
       body:
         offset > 0
           ? ar
-            ? `مضى ${offset} دقيقة على صلاة ${name}. ابدأ ورد اليوم ليبقى حفظك ثابتًا.`
-            : `${offset} minutes have passed since ${name}. Start today's wird to keep your memorisation steady.`
+            ? `مضت ${minutesAr(offset)} على صلاة ${name}. ابدأ ورد اليوم ليبقى حفظك ثابتًا.`
+            : `${offset} ${offset === 1 ? 'minute has' : 'minutes have'} passed since ${name}. Start today's wird to keep your memorisation steady.`
           : ar
             ? `حان وقت صلاة ${name}. ابدأ ورد اليوم ليبقى حفظك ثابتًا.`
             : `${name} has begun. Start today's wird to keep your memorisation steady.`,
@@ -574,19 +619,31 @@ class NotificationService {
     this.firing.add(dedupe);
     try {
       const log = readLog();
-      if (!test && log[entry.key]) return;
-      if (this.permission() !== 'granted') {
+      if (!test && log[entry.key]) return 'skipped';
+      if (this.permission() !== 'granted' && !inApp) {
         if (!test) {
           log[entry.key] = { state: 'no-permission', at: Date.now() };
           writeLog(log);
         }
-        return;
+        return 'no-permission';
       }
-      // Already done for today: the reminder has nothing to add.
-      if (!test && this.isDoneToday?.()) {
-        log[entry.key] = { state: 'already-done', at: Date.now() };
-        writeLog(log);
-        return;
+      // Already done for today: the reminder has nothing to add. `undefined`
+      // means the host does not know yet (its data has not loaded), and an
+      // unknown is not a reason to nag: leave the reminder unlogged and let the
+      // next tick ask again.
+      if (!test) {
+        const done = this.isDoneToday?.(entry.day);
+        if (done === true) {
+          log[entry.key] = { state: 'already-done', at: Date.now() };
+          writeLog(log);
+          return 'already-done';
+        }
+        if (done === undefined) {
+          // The host has not loaded its data yet. Ask again shortly instead of
+          // waiting a full minute or, worse, guessing.
+          this.needsRetry = true;
+          return 'unknown';
+        }
       }
 
       const ar = isArabicUi();
@@ -607,7 +664,8 @@ class NotificationService {
         log[entry.key] = { state: shown ? (inApp ? 'caught-up' : 'fired') : 'failed', at: Date.now() };
         writeLog(log);
       }
-      this.emit();
+      this.emitChanged();
+      return shown ? 'shown' : 'failed';
     } finally {
       this.firing.delete(dedupe);
     }
@@ -694,18 +752,10 @@ class NotificationService {
   }
 
   async sendTest() {
-    await this.deliver({ key: 'test', prayer: null }, { test: true });
-  }
-}
-
-/** Same validation as readSettings, applied to an object instead of storage. */
-function readSettingsFrom(candidate) {
-  try {
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...candidate, version: 1 }));
-    const normalized = readSettings();
-    return normalized;
-  } catch {
-    return { ...DEFAULT_SETTINGS };
+    if (this.permission() === 'unsupported') return { ok: false, reason: 'unsupported' };
+    if (this.permission() !== 'granted') return { ok: false, reason: 'denied' };
+    const result = await this.deliver({ key: 'test', day: null, prayer: null }, { test: true });
+    return result === 'shown' ? { ok: true } : { ok: false, reason: 'not-shown' };
   }
 }
 

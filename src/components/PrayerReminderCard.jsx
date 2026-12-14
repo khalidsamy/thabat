@@ -21,8 +21,9 @@ const PrayerReminderCard = () => {
 
   useEffect(() => notificationService.subscribe(() => setSnap(notificationService.snapshot())), []);
 
-  const { settings, permission, times, next, preview, active, missedRecently, unavailable } = snap;
+  const { settings, permission, times, next, preview, active, unavailable } = snap;
   const { prayers, location, offsetMinutes, method } = settings;
+  const noneChosen = !PRAYERS.some((p) => prayers[p.key]);
 
   const offsetLabel = (minutes) =>
     minutes === 0 ? tr('At the prayer', 'مع الأذان') : tr(`${minutes} minutes after`, `بعد ${minutes} دقيقة`);
@@ -95,9 +96,9 @@ const PrayerReminderCard = () => {
   };
 
   const togglePrayer = (key) => {
-    const nextPrayers = { ...prayers, [key]: !prayers[key] };
-    if (!Object.values(nextPrayers).some(Boolean)) return; // at least one must stay on
-    notificationService.updateSettings({ prayers: nextPrayers });
+    // Clearing the last one is allowed: it means "no reminders", and filling it
+    // back in would give the person a reminder they did not choose.
+    notificationService.updateSettings({ prayers: { ...prayers, [key]: !prayers[key] } });
   };
 
   return (
@@ -291,6 +292,15 @@ const PrayerReminderCard = () => {
             </div>
           </div>
 
+          {noneChosen && (
+            <p className="rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-inset)] px-4 py-3 text-xs leading-relaxed text-[color:var(--theme-text-soft)]">
+              {tr(
+                'No prayer is selected, so no reminder is scheduled. Pick at least one above.',
+                'لم تُحدَّد أي صلاة، لذلك لا يوجد تذكير مجدول. اختر صلاة واحدة على الأقل أعلاه.',
+              )}
+            </p>
+          )}
+
           {/* Offset and method */}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <label className="block">
@@ -359,15 +369,6 @@ const PrayerReminderCard = () => {
               {tr(
                 'This location has no known city near it, so the times are shown in your device timezone. Check that the phone clock is set to local time.',
                 'لا توجد مدينة معروفة قريبة من هذا الموقع، لذلك تُعرض المواقيت بتوقيت جهازك. تأكد أن ساعة الهاتف مضبوطة على التوقيت المحلي.',
-              )}
-            </p>
-          )}
-
-          {missedRecently > 0 && (
-            <p className="rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-inset)] px-4 py-3 text-xs leading-relaxed text-[color:var(--theme-text-soft)]">
-              {tr(
-                `${missedRecently} reminder(s) did not reach you in the last 7 days because Thabat was closed.`,
-                `${missedRecently} تذكيرات لم تصلك في آخر 7 أيام لأن ثبات كان مغلقًا.`,
               )}
             </p>
           )}

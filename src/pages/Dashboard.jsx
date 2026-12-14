@@ -157,7 +157,9 @@ const Dashboard = () => {
     notificationService.start({
       isDoneToday: () => {
         const prog = progressRef.current;
-        if (!prog) return false;
+        // Not loaded yet is not "not done": an unknown answer makes the engine
+        // wait for the next tick instead of nagging someone who already logged.
+        if (!prog) return undefined;
         if (prog.revisionCompletedToday) return true;
         const target = Math.max(1, Number(prog.dailyTarget) || 1);
         return Number(prog.doneToday) >= target;
