@@ -100,6 +100,36 @@ className replaced the whole class list and lost `ps-11`/`pe-11`. On the setting
 the lock and the eye over the text. The component now merges the caller's className, and the two
 search fields in the recite screens use logical `start`/`ps`/`pe` instead of physical left/right.
 
+## 14 Dec 2026 - reminders tied to prayer times
+
+A reminder can now be anchored to a prayer instead of a fixed hour. It is off
+until someone turns it on in Settings, and when it is on it arrives a chosen
+number of minutes after a prayer they picked (Fajr and Maghrib, 15 minutes, by
+default), never before the prayer, and it stays quiet once the day's wird is
+logged.
+
+- **Times are computed on the device** (`src/utils/prayerTimes.js`), not fetched
+  from an API: the standard solar equations, defaulting to the Egyptian General
+  Authority method, so it works offline and the coordinates never leave the
+  phone. `npm run verify:prayer-times` checks the result against Aladhan's
+  published timings for 35 city-dates; every Egyptian and Riyadh value is within
+  one minute. High latitude is reported, not solved: London's June Fajr and Isha
+  do not exist there.
+- **The instant never depends on the phone's timezone.** Each time is built from
+  UTC midnight plus the solar hour minus longitude/15, and both the clock shown
+  and the civil day come from the place's own IANA zone through `Intl`, so
+  Egypt's DST is handled by the browser's timezone data.
+- **A missed reminder is not fired late.** Inside a 60-minute grace window it
+  arrives once as a catch-up when the app reopens; older ones are recorded as
+  missed and stay silent, so a phone that was off across a prayer gets no stale
+  burst.
+- **Location is asked for only when the person turns reminders on**, with a
+  27-city Egyptian list and regional cities as the fallback when the browser
+  refuses it.
+- **What it cannot do:** deliver anything while Thabat is closed. There is no
+  push service, so a reminder arrives only while the app is open, or installed
+  and still running. The Settings card says this in plain Arabic.
+
 ## 12 Dec 2026 - the memorisation path is a setting, not just a setup step
 
 Settings now carries the two paths (من البداية / من الآخر), shows which one is set, and says

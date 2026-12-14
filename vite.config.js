@@ -44,6 +44,9 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         skipWaiting: true,
         clientsClaim: true,
+        // Handles the tap on a reminder notification: without it a tap only
+        // dismisses the bubble instead of opening the dashboard.
+        importScripts: ['push-sw.js'],
       }
     })
   ],
