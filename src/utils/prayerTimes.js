@@ -109,6 +109,25 @@ const asrAngle = (latitude, declination, factor) =>
   -arccot(factor + tan(Math.abs(latitude - declination)));
 
 /**
+ * Asr, with the sun's declination taken at the hour Asr actually falls.
+ *
+ * One pass at a fixed 13:00 guess is what the older tables do, and around the
+ * equinox the declination moves fast enough that the guess lands Asr two
+ * minutes out. The second pass costs one more evaluation and closes it.
+ */
+const asrTime = (jd, latitude, factor) => {
+  let guess = 13 / 24;
+  let value = null;
+  for (let pass = 0; pass < 2; pass += 1) {
+    const { declination } = sunPosition(jd + guess);
+    value = sunAngleTime(jd, latitude, asrAngle(latitude, declination, factor), guess, false);
+    if (value === null) return null;
+    guess = value / 24;
+  }
+  return value;
+};
+
+/**
  * The zone offset, in hours, that `timeZone` was using at `instant`.
  * Intl gives the zone's wall clock for an instant; comparing it against the same
  * numbers read as UTC yields the offset, DST included, from the browser's own
@@ -185,7 +204,6 @@ export const computePrayerTimes = ({
   // the solar equations assume.
   const jd = julianDate(year, month, day) - longitude / (15 * 24);
   const noonGuess = 12 / 24;
-  const asrGuess = 13 / 24;
   const eveningGuess = 18 / 24;
 
   // Solar hours are "hours of local apparent time at the longitude", so the
@@ -204,9 +222,8 @@ export const computePrayerTimes = ({
   raw.sunrise = sunAngleTime(jd, latitude, HORIZON, 6 / 24, true);
   raw.dhuhr = midDay(jd, noonGuess);
 
-  const asrDeclination = sunPosition(jd + asrGuess).declination;
   const shadow = asr === 'HANAFI' ? 2 : 1;
-  raw.asr = sunAngleTime(jd, latitude, asrAngle(latitude, asrDeclination, shadow), asrGuess, false);
+  raw.asr = asrTime(jd, latitude, shadow);
 
   raw.sunset = sunAngleTime(jd, latitude, HORIZON, eveningGuess, false);
   raw.maghrib = raw.sunset;

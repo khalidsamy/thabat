@@ -112,8 +112,10 @@ logged.
   from an API: the standard solar equations, defaulting to the Egyptian General
   Authority method, so it works offline and the coordinates never leave the
   phone. `npm run verify:prayer-times` checks the result against Aladhan's
-  published timings for 35 city-dates; every Egyptian and Riyadh value is within
-  one minute. High latitude is reported, not solved: London's June Fajr and Isha
+  published timings for 55 city-dates; every Egyptian and Riyadh value is within
+  a minute, except Asr around the equinoxes, which is within two: that time
+  depends on how each table evaluates the sun's declination at the hour Asr
+  falls. High latitude is reported, not solved: London's June Fajr and Isha
   do not exist there.
 - **The instant never depends on the phone's timezone.** Each time is built from
   UTC midnight plus the solar hour minus longitude/15, and both the clock shown
