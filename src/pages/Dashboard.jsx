@@ -1,4 +1,4 @@
-import { useState, useEffect, useContext, useCallback, useMemo } from 'react';
+import { useState, useEffect, useContext, useCallback, useMemo, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, Outlet } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -28,6 +28,10 @@ const Dashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [dailyVerse, setDailyVerse] = useState(null);
   const [isMindMapOpen, setIsMindMapOpen] = useState(false);
+  // The reminder engine asks this whether today's portion is already logged, so
+  // a reminder never nags someone who has finished. A ref keeps the getter
+  // stable while progress refreshes underneath it.
+  const progressRef = useRef(null);
   const [pagesInput, setPagesInput] = useState('');
   const [isUpdating, setIsUpdating] = useState(false);
   const [isTogglingSunnah, setIsTogglingSunnah] = useState(false);
@@ -122,15 +126,8 @@ const Dashboard = () => {
         console.warn('RevisionEngine calculation failure:', revErr);
       }
 
-      // Sheikh Alaa's Proactive Reminders logic
-      const isAr = authUser?.language === 'ar' || i18n?.language === 'ar';
-      if (notificationService && typeof notificationService.checkAndRemind === 'function') {
-        try {
-          notificationService.checkAndRemind(prog, isAr);
-        } catch (notifErr) {
-          console.warn('NotificationService error:', notifErr);
-        }
-      }
+      // The reminder engine reads this to stay quiet once the day is done.
+      progressRef.current = prog;
     }
  
     if (QURAN_VERSES && Array.isArray(QURAN_VERSES) && QURAN_VERSES.length > 0) {
@@ -138,13 +135,6 @@ const Dashboard = () => {
       setDailyVerse(randomVerse);
     }
  
-    if (notificationService && typeof notificationService.requestPermission === 'function') {
-      try {
-        notificationService.requestPermission();
-      } catch (permErr) {
-        console.warn('Permission request error:', permErr);
-      }
-    }
   } catch (err) {
     console.error('loadInitialData unexpected error detail:', {
       message: err?.message,
@@ -155,9 +145,28 @@ const Dashboard = () => {
   } finally {
     setIsLoading(false);
   }
-}, [authUser, i18n?.language]); // Use .language for stable dependency
+// The fetch no longer depends on the language: the reminder engine reads the
+// language itself when it fires, and nothing else here is language-specific.
+}, [authUser]);
 
   useEffect(() => { loadInitialData(); }, [loadInitialData]);
+
+  // Reminders run for the whole signed-in shell, not just the home screen, and
+  // they stay off until the person turns them on in Settings.
+  useEffect(() => {
+    notificationService.start({
+      isDoneToday: () => {
+        const prog = progressRef.current;
+        // Not loaded yet is not "not done": an unknown answer makes the engine
+        // wait for the next tick instead of nagging someone who already logged.
+        if (!prog) return undefined;
+        if (prog.revisionCompletedToday) return true;
+        const target = Math.max(1, Number(prog.dailyTarget) || 1);
+        return Number(prog.doneToday) >= target;
+      },
+    });
+    return () => notificationService.stop();
+  }, []);
 
   useEffect(() => {
     if (!isLoading) {

@@ -8,6 +8,7 @@ import { useToast } from '../context/ToastContext';
 import { REVISION_PLANS } from '../utils/RevisionEngine';
 import { useTr } from '../i18n/tr';
 import { pagesLabel } from '../utils/arabicNumber';
+import PrayerReminderCard from '../components/PrayerReminderCard';
 
 const OPTIONS = [
   {
@@ -282,6 +283,8 @@ const Settings = () => {
           })}
         </div>
       </motion.section>
+
+      <PrayerReminderCard />
     </div>
   );
 };

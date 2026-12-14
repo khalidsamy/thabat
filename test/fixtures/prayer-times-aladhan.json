@@ -1,0 +1,886 @@
+{
+ "source": "https://api.aladhan.com/v1/timings/{DD-MM-YYYY}?latitude=..&longitude=..&method=..&timezonestring=..",
+ "fetched_at": "2026-12-14",
+ "cases": [
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "14-12-2026",
+   "timings": {
+    "Fajr": "05:10",
+    "Sunrise": "06:43",
+    "Dhuhr": "11:50",
+    "Asr": "14:38",
+    "Maghrib": "16:57",
+    "Isha": "18:20"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "23-04-2026",
+   "timings": {
+    "Fajr": "03:47",
+    "Sunrise": "05:20",
+    "Dhuhr": "11:53",
+    "Asr": "15:29",
+    "Maghrib": "18:27",
+    "Isha": "19:50"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "24-04-2026",
+   "timings": {
+    "Fajr": "04:46",
+    "Sunrise": "06:19",
+    "Dhuhr": "12:53",
+    "Asr": "16:29",
+    "Maghrib": "19:28",
+    "Isha": "20:51"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "29-10-2026",
+   "timings": {
+    "Fajr": "05:39",
+    "Sunrise": "07:07",
+    "Dhuhr": "12:39",
+    "Asr": "15:48",
+    "Maghrib": "18:11",
+    "Isha": "19:29"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "30-10-2026",
+   "timings": {
+    "Fajr": "04:40",
+    "Sunrise": "06:07",
+    "Dhuhr": "11:39",
+    "Asr": "14:47",
+    "Maghrib": "17:10",
+    "Isha": "18:28"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "21-06-2026",
+   "timings": {
+    "Fajr": "04:08",
+    "Sunrise": "05:54",
+    "Dhuhr": "12:57",
+    "Asr": "16:32",
+    "Maghrib": "19:59",
+    "Isha": "21:33"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "01-01-2027",
+   "timings": {
+    "Fajr": "05:18",
+    "Sunrise": "06:51",
+    "Dhuhr": "11:58",
+    "Asr": "14:47",
+    "Maghrib": "17:06",
+    "Isha": "18:29"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "14-12-2026",
+   "timings": {
+    "Fajr": "05:17",
+    "Sunrise": "06:51",
+    "Dhuhr": "11:55",
+    "Asr": "14:41",
+    "Maghrib": "16:59",
+    "Isha": "18:23"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "23-04-2026",
+   "timings": {
+    "Fajr": "03:50",
+    "Sunrise": "05:24",
+    "Dhuhr": "11:59",
+    "Asr": "15:35",
+    "Maghrib": "18:34",
+    "Isha": "19:58"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "24-04-2026",
+   "timings": {
+    "Fajr": "04:48",
+    "Sunrise": "06:23",
+    "Dhuhr": "12:58",
+    "Asr": "16:35",
+    "Maghrib": "19:35",
+    "Isha": "20:59"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "29-10-2026",
+   "timings": {
+    "Fajr": "05:45",
+    "Sunrise": "07:13",
+    "Dhuhr": "12:44",
+    "Asr": "15:52",
+    "Maghrib": "18:14",
+    "Isha": "19:34"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "30-10-2026",
+   "timings": {
+    "Fajr": "04:45",
+    "Sunrise": "06:14",
+    "Dhuhr": "11:44",
+    "Asr": "14:51",
+    "Maghrib": "17:13",
+    "Isha": "18:33"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "21-06-2026",
+   "timings": {
+    "Fajr": "04:08",
+    "Sunrise": "05:57",
+    "Dhuhr": "13:02",
+    "Asr": "16:41",
+    "Maghrib": "20:07",
+    "Isha": "21:43"
+   }
+  },
+  {
+   "city": "alexandria",
+   "latitude": 31.2001,
+   "longitude": 29.9187,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "01-01-2027",
+   "timings": {
+    "Fajr": "05:25",
+    "Sunrise": "06:59",
+    "Dhuhr": "12:04",
+    "Asr": "14:50",
+    "Maghrib": "17:09",
+    "Isha": "18:33"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "14-12-2026",
+   "timings": {
+    "Fajr": "04:55",
+    "Sunrise": "06:23",
+    "Dhuhr": "11:43",
+    "Asr": "14:43",
+    "Maghrib": "17:03",
+    "Isha": "18:21"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "23-04-2026",
+   "timings": {
+    "Fajr": "03:54",
+    "Sunrise": "05:20",
+    "Dhuhr": "11:47",
+    "Asr": "15:13",
+    "Maghrib": "18:14",
+    "Isha": "19:31"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "24-04-2026",
+   "timings": {
+    "Fajr": "04:53",
+    "Sunrise": "06:19",
+    "Dhuhr": "12:47",
+    "Asr": "16:13",
+    "Maghrib": "19:14",
+    "Isha": "20:31"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "29-10-2026",
+   "timings": {
+    "Fajr": "05:30",
+    "Sunrise": "06:53",
+    "Dhuhr": "12:32",
+    "Asr": "15:47",
+    "Maghrib": "18:11",
+    "Isha": "19:25"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "30-10-2026",
+   "timings": {
+    "Fajr": "04:30",
+    "Sunrise": "05:53",
+    "Dhuhr": "11:32",
+    "Asr": "14:47",
+    "Maghrib": "17:10",
+    "Isha": "18:25"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "21-06-2026",
+   "timings": {
+    "Fajr": "04:25",
+    "Sunrise": "06:01",
+    "Dhuhr": "12:50",
+    "Asr": "16:09",
+    "Maghrib": "19:39",
+    "Isha": "21:05"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "01-01-2027",
+   "timings": {
+    "Fajr": "05:04",
+    "Sunrise": "06:31",
+    "Dhuhr": "11:52",
+    "Asr": "14:52",
+    "Maghrib": "17:12",
+    "Isha": "18:31"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "14-12-2026",
+   "timings": {
+    "Fajr": "05:06",
+    "Sunrise": "06:29",
+    "Dhuhr": "11:48",
+    "Asr": "14:47",
+    "Maghrib": "17:06",
+    "Isha": "18:36"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "23-04-2026",
+   "timings": {
+    "Fajr": "04:02",
+    "Sunrise": "05:24",
+    "Dhuhr": "11:52",
+    "Asr": "15:19",
+    "Maghrib": "18:19",
+    "Isha": "19:49"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "24-04-2026",
+   "timings": {
+    "Fajr": "04:01",
+    "Sunrise": "05:24",
+    "Dhuhr": "11:51",
+    "Asr": "15:19",
+    "Maghrib": "18:20",
+    "Isha": "19:50"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "29-10-2026",
+   "timings": {
+    "Fajr": "04:39",
+    "Sunrise": "05:58",
+    "Dhuhr": "11:37",
+    "Asr": "14:52",
+    "Maghrib": "17:15",
+    "Isha": "18:45"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "30-10-2026",
+   "timings": {
+    "Fajr": "04:40",
+    "Sunrise": "05:59",
+    "Dhuhr": "11:37",
+    "Asr": "14:51",
+    "Maghrib": "17:15",
+    "Isha": "18:45"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "21-06-2026",
+   "timings": {
+    "Fajr": "03:33",
+    "Sunrise": "05:05",
+    "Dhuhr": "11:55",
+    "Asr": "15:16",
+    "Maghrib": "18:45",
+    "Isha": "20:15"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "01-01-2027",
+   "timings": {
+    "Fajr": "05:14",
+    "Sunrise": "06:38",
+    "Dhuhr": "11:57",
+    "Asr": "14:56",
+    "Maghrib": "17:16",
+    "Isha": "18:46"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "14-12-2026",
+   "timings": {
+    "Fajr": "05:55",
+    "Sunrise": "07:59",
+    "Dhuhr": "11:55",
+    "Asr": "13:36",
+    "Maghrib": "15:51",
+    "Isha": "17:49"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "23-04-2026",
+   "timings": {
+    "Fajr": "03:31",
+    "Sunrise": "05:48",
+    "Dhuhr": "12:59",
+    "Asr": "16:54",
+    "Maghrib": "20:10",
+    "Isha": "22:19"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "24-04-2026",
+   "timings": {
+    "Fajr": "03:28",
+    "Sunrise": "05:46",
+    "Dhuhr": "12:59",
+    "Asr": "16:54",
+    "Maghrib": "20:12",
+    "Isha": "22:21"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "29-10-2026",
+   "timings": {
+    "Fajr": "04:56",
+    "Sunrise": "06:49",
+    "Dhuhr": "11:44",
+    "Asr": "14:13",
+    "Maghrib": "16:39",
+    "Isha": "18:25"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "30-10-2026",
+   "timings": {
+    "Fajr": "04:57",
+    "Sunrise": "06:50",
+    "Dhuhr": "11:44",
+    "Asr": "14:11",
+    "Maghrib": "16:37",
+    "Isha": "18:24"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "21-06-2026",
+   "timings": {
+    "Fajr": "02:31",
+    "Sunrise": "04:43",
+    "Dhuhr": "13:02",
+    "Asr": "17:25",
+    "Maghrib": "21:22",
+    "Isha": "23:27"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "01-01-2027",
+   "timings": {
+    "Fajr": "06:03",
+    "Sunrise": "08:06",
+    "Dhuhr": "12:04",
+    "Asr": "13:44",
+    "Maghrib": "16:02",
+    "Isha": "17:59"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "20-03-2027",
+   "timings": {
+    "Fajr": "04:33",
+    "Sunrise": "05:59",
+    "Dhuhr": "12:03",
+    "Asr": "15:29",
+    "Maghrib": "18:06",
+    "Isha": "19:24"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "21-03-2027",
+   "timings": {
+    "Fajr": "04:31",
+    "Sunrise": "05:58",
+    "Dhuhr": "12:02",
+    "Asr": "15:29",
+    "Maghrib": "18:07",
+    "Isha": "19:24"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "22-09-2026",
+   "timings": {
+    "Fajr": "05:16",
+    "Sunrise": "06:43",
+    "Dhuhr": "12:48",
+    "Asr": "16:16",
+    "Maghrib": "18:52",
+    "Isha": "20:09"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "23-09-2026",
+   "timings": {
+    "Fajr": "05:17",
+    "Sunrise": "06:44",
+    "Dhuhr": "12:47",
+    "Asr": "16:16",
+    "Maghrib": "18:51",
+    "Isha": "20:08"
+   }
+  },
+  {
+   "city": "cairo",
+   "latitude": 30.0444,
+   "longitude": 31.2357,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "11-08-2026",
+   "timings": {
+    "Fajr": "04:45",
+    "Sunrise": "06:20",
+    "Dhuhr": "13:00",
+    "Asr": "16:38",
+    "Maghrib": "19:40",
+    "Isha": "21:05"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "20-03-2027",
+   "timings": {
+    "Fajr": "04:31",
+    "Sunrise": "05:53",
+    "Dhuhr": "11:56",
+    "Asr": "15:21",
+    "Maghrib": "17:59",
+    "Isha": "19:13"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "21-03-2027",
+   "timings": {
+    "Fajr": "04:30",
+    "Sunrise": "05:52",
+    "Dhuhr": "11:56",
+    "Asr": "15:21",
+    "Maghrib": "18:00",
+    "Isha": "19:13"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "22-09-2026",
+   "timings": {
+    "Fajr": "05:15",
+    "Sunrise": "06:37",
+    "Dhuhr": "12:41",
+    "Asr": "16:08",
+    "Maghrib": "18:45",
+    "Isha": "19:58"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "23-09-2026",
+   "timings": {
+    "Fajr": "05:15",
+    "Sunrise": "06:37",
+    "Dhuhr": "12:41",
+    "Asr": "16:08",
+    "Maghrib": "18:44",
+    "Isha": "19:57"
+   }
+  },
+  {
+   "city": "aswan",
+   "latitude": 24.0889,
+   "longitude": 32.8998,
+   "timeZone": "Africa/Cairo",
+   "method": 5,
+   "date": "11-08-2026",
+   "timings": {
+    "Fajr": "04:53",
+    "Sunrise": "06:22",
+    "Dhuhr": "12:54",
+    "Asr": "16:21",
+    "Maghrib": "19:25",
+    "Isha": "20:44"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "20-03-2027",
+   "timings": {
+    "Fajr": "04:40",
+    "Sunrise": "05:58",
+    "Dhuhr": "12:01",
+    "Asr": "15:26",
+    "Maghrib": "18:04",
+    "Isha": "19:34"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "21-03-2027",
+   "timings": {
+    "Fajr": "04:39",
+    "Sunrise": "05:57",
+    "Dhuhr": "12:01",
+    "Asr": "15:26",
+    "Maghrib": "18:05",
+    "Isha": "19:35"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "22-09-2026",
+   "timings": {
+    "Fajr": "04:24",
+    "Sunrise": "05:42",
+    "Dhuhr": "11:46",
+    "Asr": "15:13",
+    "Maghrib": "17:50",
+    "Isha": "19:20"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "23-09-2026",
+   "timings": {
+    "Fajr": "04:24",
+    "Sunrise": "05:42",
+    "Dhuhr": "11:46",
+    "Asr": "15:13",
+    "Maghrib": "17:49",
+    "Isha": "19:19"
+   }
+  },
+  {
+   "city": "riyadh",
+   "latitude": 24.7136,
+   "longitude": 46.6753,
+   "timeZone": "Asia/Riyadh",
+   "method": 4,
+   "date": "11-08-2026",
+   "timings": {
+    "Fajr": "04:02",
+    "Sunrise": "05:26",
+    "Dhuhr": "11:59",
+    "Asr": "15:27",
+    "Maghrib": "18:31",
+    "Isha": "20:01"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "20-03-2027",
+   "timings": {
+    "Fajr": "04:11",
+    "Sunrise": "06:04",
+    "Dhuhr": "12:08",
+    "Asr": "15:23",
+    "Maghrib": "18:13",
+    "Isha": "20:00"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "21-03-2027",
+   "timings": {
+    "Fajr": "04:08",
+    "Sunrise": "06:02",
+    "Dhuhr": "12:08",
+    "Asr": "15:25",
+    "Maghrib": "18:15",
+    "Isha": "20:02"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "22-09-2026",
+   "timings": {
+    "Fajr": "04:52",
+    "Sunrise": "06:46",
+    "Dhuhr": "12:53",
+    "Asr": "16:13",
+    "Maghrib": "18:59",
+    "Isha": "20:46"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "23-09-2026",
+   "timings": {
+    "Fajr": "04:54",
+    "Sunrise": "06:48",
+    "Dhuhr": "12:53",
+    "Asr": "16:12",
+    "Maghrib": "18:57",
+    "Isha": "20:43"
+   }
+  },
+  {
+   "city": "london",
+   "latitude": 51.5074,
+   "longitude": -0.1278,
+   "timeZone": "Europe/London",
+   "method": 3,
+   "date": "11-08-2026",
+   "timings": {
+    "Fajr": "03:10",
+    "Sunrise": "05:40",
+    "Dhuhr": "13:06",
+    "Asr": "17:09",
+    "Maghrib": "20:31",
+    "Isha": "22:48"
+   }
+  }
+ ]
+}
