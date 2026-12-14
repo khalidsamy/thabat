@@ -21,6 +21,7 @@ import {
   civilDateAt,
   clockAt,
   dayKey,
+  zoneOffsetHours,
   DEFAULT_METHOD,
   PRAYER_METHODS,
 } from '../utils/prayerTimes';
@@ -32,6 +33,9 @@ const LOG_KEY = 'thabat_reminder_log_v1';
 // A reminder that arrives this late is no longer a nudge, it is noise: after
 // the grace window the missed one is recorded as missed and stays quiet.
 const GRACE_MS = 60 * 60 * 1000;
+// Within this window the engine was running when the reminder fell due, so it
+// is delivered as a notification rather than as a catch-up line in the app.
+const ON_TIME_MS = 90 * 1000;
 // Never sleep longer than this between checks, so a clock change, a timezone
 // change or a long background stall cannot leave a stale timer in charge.
 const MAX_SLEEP_MS = 60 * 1000;
@@ -51,6 +55,9 @@ export const OFFSET_CHOICES = [0, 5, 10, 15, 30, 45, 60];
 const DEFAULT_SETTINGS = {
   version: 1,
   enabled: false,
+  // When reminders were switched on. A reminder that fell before this moment is
+  // not "missed": it was never promised.
+  enabledAt: null,
   prayers: { fajr: true, dhuhr: false, asr: false, maghrib: true, isha: false },
   offsetMinutes: 15,
   method: DEFAULT_METHOD,
@@ -108,6 +115,7 @@ const readSettings = () => {
       version: 1,
       // Reminders cannot be on without a place to compute times for.
       enabled: Boolean(parsed.enabled) && Boolean(location),
+      enabledAt: Number.isFinite(Number(parsed.enabledAt)) ? Number(parsed.enabledAt) : null,
       prayers,
       offsetMinutes: clampInt(parsed.offsetMinutes, 0, 120, 15),
       method: PRAYER_METHODS[parsed.method] ? parsed.method : DEFAULT_METHOD,
@@ -234,12 +242,27 @@ class NotificationService {
       times,
       next,
       preview: next ? this.copyFor({ prayer: next.prayer }) : null,
+      missedRecently: this.missedRecently(),
       active:
         settings.enabled &&
         permission === 'granted' &&
         Boolean(location) &&
         Object.values(settings.prayers).some(Boolean),
     };
+  }
+
+  /**
+   * How many reminders never reached the person in the last week because the app
+   * was closed. Saying the number out loud is more honest than implying the
+   * feature always arrives.
+   */
+  missedRecently() {
+    const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    let count = 0;
+    for (const value of Object.values(readLog())) {
+      if (value?.state === 'missed' && Number(value.at) >= cutoff) count += 1;
+    }
+    return count;
   }
 
   /** Every reminder this engine would fire for today and tomorrow, in order. */
@@ -261,7 +284,16 @@ class NotificationService {
       });
       for (const { key: prayer } of PRAYERS) {
         if (!settings.prayers[prayer] || !times[prayer]) continue;
-        const at = new Date(times[prayer].instant.getTime() + settings.offsetMinutes * 60000);
+        const base = times[prayer].instant.getTime();
+        // A time the sun never reaches comes back missing, and anything
+        // non-finite must never reach the timer: setTimeout(fn, NaN) fires
+        // immediately, which would turn the scheduler into a busy loop.
+        if (!Number.isFinite(base)) continue;
+        const at = new Date(base + settings.offsetMinutes * 60000);
+        // An offset that pushes the reminder past midnight belongs to a
+        // different day than the prayer, and "today's wird" would then mean the
+        // wrong day. Such a reminder is not scheduled at all.
+        if (dayKey(civilDateAt(at, location.tz)) !== key) continue;
         out.push({
           key: `${key}:${prayer}`,
           prayer,
@@ -288,6 +320,8 @@ class NotificationService {
 
   updateSettings(patch) {
     const next = { ...this.settings, ...patch };
+    if (patch.enabled === true && !this.settings.enabled) next.enabledAt = Date.now();
+    if (patch.enabled === false) next.enabledAt = null;
     if (patch.prayers) {
       const prayers = {};
       for (const { key } of PRAYERS) prayers[key] = Boolean(patch.prayers[key]);
@@ -333,24 +367,40 @@ class NotificationService {
     return new Promise((resolve) => {
       navigator.geolocation.getCurrentPosition(
         (position) => {
-          const lat = position.coords.latitude;
-          const lon = position.coords.longitude;
+          // 0.1 degrees is about 11 km: far more than a prayer time needs, and
+          // it keeps a precise position from being stored on the device.
+          const lat = Math.round(position.coords.latitude * 10) / 10;
+          const lon = Math.round(position.coords.longitude * 10) / 10;
           const near = nearestCity(lat, lon);
           const deviceZone =
             (typeof Intl !== 'undefined' && Intl.DateTimeFormat().resolvedOptions().timeZone) || 'UTC';
           const city = near?.city || null;
+          // A GPS fix carries no timezone. A known place near it does. Without
+          // one, the device zone is only trusted when it is plausible for the
+          // longitude: a phone set to the wrong zone would otherwise put the
+          // times an hour or more away from the clock the person reads.
+          let zoneUnverified = false;
+          let zone = city ? city.tz : deviceZone;
+          if (!city) {
+            try {
+              const solar = lon / 15;
+              const offset = zoneOffsetHours(new Date(), deviceZone);
+              if (Math.abs(offset - solar) > 5) zoneUnverified = true;
+            } catch {
+              zoneUnverified = true;
+            }
+          }
           resolve({
             ok: true,
             location: {
               lat,
               lon,
-              // A known place near the fix gives a clock that is right even when
-              // the phone's own timezone was set by hand.
-              tz: city ? city.tz : deviceZone,
+              tz: zone,
               labelAr: city ? `قريب من ${city.ar}` : 'موقعك الحالي',
               labelEn: city ? `Near ${city.en}` : 'Your location',
               source: city ? 'gps-near-city' : 'gps',
               cityId: city ? city.id : undefined,
+              zoneUnverified,
             },
           });
         },
@@ -430,15 +480,30 @@ class NotificationService {
     const log = readLog();
     let next = null;
 
+    const enabledAt = this.settings.enabledAt || 0;
+
     for (const entry of this.schedule()) {
       const at = entry.at.getTime();
+      if (!Number.isFinite(at)) continue;
       if (at > now) {
         next = entry;
         break;
       }
       if (log[entry.key]) continue;
+      // A reminder that passed before the feature was switched on was never
+      // promised, so it is not reported as missed either.
+      if (at < enabledAt) {
+        log[entry.key] = { state: 'before-enable', at };
+        writeLog(log);
+        continue;
+      }
       if (now - at <= GRACE_MS) {
-        this.deliver(entry, { late: now - at });
+        // A reminder we were awake for goes out as a notification. One that
+        // passed while the app was closed is a line on the screen instead: the
+        // person is already in the app, and an operating-system notification
+        // for something that happened an hour ago reads as a glitch.
+        const late = now - at;
+        this.deliver(entry, { late, inApp: late > ON_TIME_MS });
       } else {
         log[entry.key] = { state: 'missed', at };
         writeLog(log);
@@ -495,7 +560,7 @@ class NotificationService {
     };
   }
 
-  async deliver(entry, { late = 0, test = false } = {}) {
+  async deliver(entry, { late = 0, test = false, inApp = false } = {}) {
     const dedupe = test ? `test-${Date.now()}` : entry.key;
     if (this.firing.has(dedupe)) return;
     this.firing.add(dedupe);
@@ -529,14 +594,54 @@ class NotificationService {
         data: { url: '/dashboard' },
       };
 
-      const shown = await this.show(title, options);
+      const shown = inApp ? this.showInApp(title, body) : await this.show(title, options);
       if (!test) {
-        log[entry.key] = { state: shown ? 'fired' : 'failed', at: Date.now() };
+        log[entry.key] = { state: shown ? (inApp ? 'caught-up' : 'fired') : 'failed', at: Date.now() };
         writeLog(log);
       }
       this.emit();
     } finally {
       this.firing.delete(dedupe);
+    }
+  }
+
+  /**
+   * A catch-up line inside the app, for a reminder that passed while the app was
+   * closed. Same words as a notification, on the screen the person is already
+   * looking at, dismissed with one tap.
+   */
+  showInApp(title, body) {
+    if (typeof document === 'undefined') return false;
+    try {
+      document.getElementById('thabat-reminder-catchup')?.remove();
+      const ar = isArabicUi();
+      const box = document.createElement('div');
+      box.id = 'thabat-reminder-catchup';
+      box.setAttribute('role', 'status');
+      box.dir = ar ? 'rtl' : 'ltr';
+      box.style.cssText =
+        'position:fixed;z-index:9998;left:12px;right:12px;bottom:96px;max-width:520px;margin:0 auto;' +
+        'border-radius:16px;border:1px solid rgba(148,163,184,.35);background:#111c24;color:#e5eef2;' +
+        'padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.35);font:14px/1.5 system-ui,sans-serif;';
+      const heading = document.createElement('p');
+      heading.textContent = title;
+      heading.style.cssText = 'margin:0 0 4px;font-weight:700;';
+      const text = document.createElement('p');
+      text.textContent = body;
+      text.style.cssText = 'margin:0;opacity:.85;';
+      const close = document.createElement('button');
+      close.type = 'button';
+      close.textContent = ar ? 'حسنًا' : 'OK';
+      close.style.cssText =
+        'margin-top:10px;border-radius:10px;border:1px solid rgba(148,163,184,.35);' +
+        'background:transparent;color:inherit;padding:6px 14px;font:inherit;cursor:pointer;';
+      close.addEventListener('click', () => box.remove());
+      box.append(heading, text, close);
+      document.body.appendChild(box);
+      setTimeout(() => box.remove(), 60000);
+      return true;
+    } catch {
+      return false;
     }
   }
 

@@ -21,7 +21,7 @@ const PrayerReminderCard = () => {
 
   useEffect(() => notificationService.subscribe(() => setSnap(notificationService.snapshot())), []);
 
-  const { settings, permission, times, next, preview, active } = snap;
+  const { settings, permission, times, next, preview, active, missedRecently } = snap;
   const { prayers, location, offsetMinutes, method } = settings;
 
   const offsetLabel = (minutes) =>
@@ -345,6 +345,24 @@ const PrayerReminderCard = () => {
             </div>
           )}
 
+          {location?.zoneUnverified && (
+            <p className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-3 text-xs leading-relaxed text-[color:var(--theme-text-soft)]">
+              {tr(
+                'This location has no known city near it, so the times are shown in your device timezone. Check that the phone clock is set to local time.',
+                'لا توجد مدينة معروفة قريبة من هذا الموقع، لذلك تُعرض المواقيت بتوقيت جهازك. تأكد أن ساعة الهاتف مضبوطة على التوقيت المحلي.',
+              )}
+            </p>
+          )}
+
+          {missedRecently > 0 && (
+            <p className="rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-inset)] px-4 py-3 text-xs leading-relaxed text-[color:var(--theme-text-soft)]">
+              {tr(
+                `${missedRecently} reminder(s) did not reach you in the last 7 days because Thabat was closed.`,
+                `${missedRecently} تذكيرات لم تصلك في آخر 7 أيام لأن ثبات كان مغلقًا.`,
+              )}
+            </p>
+          )}
+
           {/* The words, before they arrive */}
           {preview && (
             <div className="rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-inset)] p-3">
@@ -388,7 +406,7 @@ const PrayerReminderCard = () => {
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-[color:var(--theme-border-strong)] px-3 py-2 text-xs font-bold text-foreground disabled:opacity-50"
             >
               <Send className="h-3.5 w-3.5" aria-hidden="true" />
-              {tr('Send a test notification', 'إرسال إشعار تجريبي')}
+              {tr('Send a test now', 'إرسال تجربة الآن')}
             </button>
           </div>
 
@@ -396,8 +414,8 @@ const PrayerReminderCard = () => {
             <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>
               {tr(
-                'In this version a reminder arrives while Thabat is open, or installed on the home screen and still running in the background. If the app is closed completely, nothing arrives.',
-                'في هذه النسخة يصل التذكير وثبات مفتوح، أو مثبَّت على الشاشة الرئيسية ويعمل في الخلفية. إذا أُغلق التطبيق تمامًا فلن يصلك إشعار.',
+                'A reminder arrives while Thabat is open on your screen. Once the app is closed, nothing arrives, and the test button below only proves what happens while you are looking at it. Delivering reminders to a closed app needs a push service, which this version does not have.',
+                'يصل التذكير وثبات مفتوح على شاشتك. بعد إغلاق التطبيق لا يصلك شيء، وزر التجربة أدناه لا يثبت إلا ما يحدث أمامك الآن. إيصال التذكير إلى تطبيق مغلق يحتاج خدمة إشعارات خارجية، وهذه النسخة لا تملكها.',
               )}
             </span>
           </p>
