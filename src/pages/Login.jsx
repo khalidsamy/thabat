@@ -214,6 +214,13 @@ const Login = () => {
             {tr('About Thabat', 'عن ثبات')}
           </Link>
           <span aria-hidden="true" className="text-[color:var(--theme-text-soft)]">·</span>
+          <Link
+            to="/suggest"
+            className="underline decoration-2 underline-offset-4 hover:text-foreground"
+          >
+            {tr('Have a suggestion?', 'عندك اقتراح؟')}
+          </Link>
+          <span aria-hidden="true" className="text-[color:var(--theme-text-soft)]">·</span>
           <a
             href="https://github.com/khalidsamy"
             target="_blank"

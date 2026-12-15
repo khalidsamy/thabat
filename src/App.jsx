@@ -11,6 +11,7 @@ import { AuthContext } from './context/AuthContext';
 // Pages
 import Register from './pages/Register';
 import About from './pages/About';
+import Suggest from './pages/Suggest';
 import Login from './pages/Login';
 import ForgotPassword from './pages/ForgotPassword';
 import ResetPassword from './pages/ResetPassword';
@@ -54,6 +55,9 @@ function App() {
               {/* Global Root Transition Logic */}
                 <Route path="/" element={<RootRedirect />} />
                 <Route path="/about" element={<About />} />
+                {/* The box is public: it works signed in and signed out, and says
+                    which of the two it is doing. */}
+                <Route path="/suggest" element={<Suggest />} />
 
               {/* Public Routes with standalone layout */}
                 <Route

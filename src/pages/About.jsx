@@ -154,6 +154,25 @@ const About = () => {
           </p>
         </section>
 
+        <section className="mt-10 rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-raised)] p-4">
+          <p className="text-xs font-black tracking-wide text-[color:var(--theme-text-muted)]">
+            {tr('SOMETHING MISSING?', 'ناقص حاجة؟')}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-[color:var(--theme-text-soft)]">
+            {tr(
+              'If a screen gets in your way, a line reads wrong, or you want a feature that is not here, write it in the box. It reaches Khalid directly and he reads every one.',
+              'لو شاشة بتعطّلك، أو سطر مكتوب غلط، أو عايز ميزة مش موجودة، اكتبها في الصندوق. بتوصل لخالد على طول وبيقرا كل واحدة.'
+            )}
+          </p>
+          <Link
+            to="/suggest"
+            className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-[color:var(--theme-accent)]"
+          >
+            {tr('Write a suggestion', 'اكتب اقتراح')}
+            <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+          </Link>
+        </section>
+
         <p className="mt-10 text-xs leading-relaxed text-[color:var(--theme-text-muted)]">
           {tr(
             'Thabat does not promise a result and does not judge your memorisation. It keeps the plan, the record and the mistakes in order, and the memorising stays yours.',

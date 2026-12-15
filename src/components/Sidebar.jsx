@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { Home, TrendingUp, Mic, Headphones, MessageCircle, BookOpen, User, Settings, LogOut, Sparkles } from 'lucide-react';
+import { Home, TrendingUp, Mic, Headphones, MessageCircle, BookOpen, User, Settings, LogOut, Sparkles, Lightbulb } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { AuthContext } from '../context/AuthContext';
@@ -28,6 +28,7 @@ const Sidebar = () => {
   const openAssistant = () => window.dispatchEvent(new CustomEvent('thabat:open-assistant'));
 
   const secondaryItems = [
+    { path: '/suggest', icon: Lightbulb, label: t('nav.suggestions') },
     { path: '/dashboard/errors', icon: TrendingUp, label: t('nav.errors') },
     { path: '/dashboard/profile', icon: User, label: t('nav.profile') },
     { path: '/dashboard/settings', icon: Settings, label: t('nav.settings') || 'Settings' },

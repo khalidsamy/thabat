@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import {
   Home, Mic, Headphones, TrendingUp, MoreHorizontal, X,
   BookOpen, BookMarked, GitMerge, MessageCircle, UserCircle, Settings,
-  LogOut, Sparkles, Globe, Info,
+  LogOut, Sparkles, Globe, Info, Lightbulb,
 } from 'lucide-react';
 import { AuthContext } from '../../context/AuthContext';
 import { useTr } from '../../i18n/tr';
@@ -28,6 +28,7 @@ const PRIMARY = [
 ];
 
 const SECONDARY = [
+  { path: '/suggest', icon: Lightbulb, key: 'nav.suggestions', fallback: 'اقتراح' },
   { path: '/dashboard/review-session', icon: BookOpen, key: 'nav.review_sessions', fallback: 'جلسة المراجعة' },
   { path: '/dashboard/errors', icon: BookMarked, key: 'nav.errors', fallback: 'الأخطاء' },
   { path: '/dashboard/mutashabihat', icon: GitMerge, key: 'nav.mutashabihat', fallback: 'المتشابهات' },
