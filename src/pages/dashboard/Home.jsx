@@ -10,6 +10,7 @@ import MasteryHeatmap from '../../components/MasteryHeatmap';
 import HifzStreaks from '../../components/HifzStreaks';
 import SetupWizard from '../../components/SetupWizard';
 import TodayMissionCard from '../../components/TodayMissionCard';
+import WirdCard from '../../components/WirdCard';
 import ChatAssistant from '../../components/ChatAssistant';
 import CatchUpModal from '../../components/CatchUpModal';
 import ConsolidationCard from '../../components/ConsolidationCard';
@@ -147,6 +148,12 @@ const Home = (props) => {
               <>
                 <ChatAssistant inline progress={progress} user={user} />
                 <TodayMissionCard mission={mission} itemVariants={itemVariants} history={progress?.history} />
+
+          {/* The three tiers of the day, from the same ladder */}
+          <DashboardLayout.Item cols={12}>
+            <WirdCard progress={progress} user={user} />
+          </DashboardLayout.Item>
+                <WirdCard progress={progress} user={user} />
                 <ConsolidationCard />
                 <DailyMotivationCard dailyVerse={dailyVerse} itemVariants={itemVariants} />
                 <TargetSurahCard

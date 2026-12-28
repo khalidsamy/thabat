@@ -125,6 +125,13 @@ const About = () => {
           <li>{tr('4. Log anything that confused you so it comes back in review.', '4. سجّل أي حاجة لخبطتك عشان ترجع في المراجعة.')}</li>
         </ol>
 
+        <p className="mt-4 rounded-2xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] p-4 text-xs leading-relaxed text-[color:var(--theme-text-muted)]">
+          {tr(
+            'About the recitation check: the recording goes from your device to Thabat\'s server and on to Cloudflare\'s speech recognition, to be turned into text and compared with the written text of the mushaf, word by word. Thabat does not write the recording to any storage and does not keep it after the check, and Cloudflare states that standard inference keeps no input after processing and trains no model on it. If the server cannot be reached, the check falls back to the browser and the app says so: the audio then goes to the browser\'s own speech service, not to Thabat, and that fallback is less accurate.',
+            'عن التسميع: التسجيل بيروح من جهازك لخادم ثبات، ومنه لخدمة التعرّف على الكلام في Cloudflare، عشان يتحوّل لنص ويتقارن بالنص المكتوب في المصحف كلمة بكلمة. ثبات مش بيكتب التسجيل على أي تخزين ومش بيحتفظ بيه بعد التحقق، وCloudflare بتقول إن الاستخدام العادي مش بيحتفظ بالمدخلات بعد المعالجة ومش بيدرّب عليها موديلات. ولو الخادم مش متاح، التسميع بيرجع لمحرك المتصفح والتطبيق بيقول ده: الصوت وقتها بيروح لخدمة التعرّف بتاعة المتصفح نفسه، مش لثبات، ودقته أقل.'
+          )}
+        </p>
+
         <h2 className="mt-10 text-lg font-black text-foreground">{tr('Why it is free', 'ليه ببلاش')}</h2>
         <p className="mt-3 text-sm leading-relaxed text-[color:var(--theme-text-soft)]">
           {tr(
