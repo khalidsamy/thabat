@@ -153,7 +153,6 @@ const Home = (props) => {
           <DashboardLayout.Item cols={12}>
             <WirdCard progress={progress} user={user} />
           </DashboardLayout.Item>
-                <WirdCard progress={progress} user={user} />
                 <ConsolidationCard />
                 <DailyMotivationCard dailyVerse={dailyVerse} itemVariants={itemVariants} />
                 <TargetSurahCard
