@@ -27,6 +27,7 @@ const ErrorLog = lazy(() => import('./pages/ErrorLog'));
 import ReviewSession from './pages/ReviewSession';
 const MutashabihatLog = lazy(() => import('./pages/MutashabihatLog'));
 const MutashabihatReview = lazy(() => import('./pages/MutashabihatReview'));
+const MutashabihatDrill = lazy(() => import('./pages/MutashabihatDrill'));
 const Settings = lazy(() => import('./pages/Settings'));
 import ErrorBoundary from './components/ErrorBoundary';
 import Splash from './components/Splash';
@@ -115,6 +116,7 @@ function App() {
                     <Route path="review-session" element={<ReviewSession />} />
                     <Route path="mutashabihat" element={<MutashabihatLog />} />
                     <Route path="mutashabihat-review" element={<MutashabihatReview />} />
+                    <Route path="mutashabihat-drill" element={<MutashabihatDrill />} />
                     <Route path="profile" element={<Profile />} />
                     <Route path="settings" element={<Settings />} />
                   </Route>

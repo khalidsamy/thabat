@@ -18,7 +18,7 @@ API: https://thabat-backend-ifhu.onrender.com/api (separate repo: [thabat-backen
 
 ## Recitation check
 
-Everything runs in the browser on the Web Speech API (`SpeechRecognition`, `ar-SA`); no audio is uploaded. `src/hooks/useSmartRecitationEngine.js` owns recognition restarts and the similarity threshold, `src/hooks/useVoiceCorrection.js` does the normalisation, word-level diff and mastery score, and `src/hooks/useVoiceRecognition.js` wraps the raw API. Chrome or Safari on a device with a microphone is required for the check; everything else works without it.
+The real check runs on the server: the browser records the ayah and posts it to `POST /api/ai/recite`, which transcribes it (Cloudflare Workers AI, `@cf/openai/whisper-large-v3-turbo`), aligns it word by word against the Uthmani text of the range and answers with a verdict per word (`correct`, `unsure`, `wrong`), a score and counts. The recording does leave the device, so nothing on screen claims otherwise: the About page and the recitation screen say where it goes and what is kept. A browser-only fallback on the Web Speech API (`SpeechRecognition`, `ar-SA`) stays available when the server cannot be reached, and the screen says which engine is running. `src/hooks/useVoiceCorrection.js` holds the browser normalisation and diff, `src/hooks/useRecitationCheck.js` owns the recording and upload, and the aligner itself is in the backend (`src/utils/reciteAlign.js`).
 
 ## Assistant and chat history
 
@@ -137,3 +137,19 @@ logged.
 Settings now carries the two paths (من البداية / من الآخر), shows which one is set, and says
 plainly when none is. It writes through `PATCH /user/profile`, which stores `hifzDirection`, so a
 person whose assistant reads the wrong plan can fix it themselves instead of being stuck.
+
+## 28 Dec 2026 - ready for the 1 Jan package: the wird, the report, the drill
+
+Three of the gaps the competitor study named, all frontend only, no backend change.
+
+**ورد اليوم (the wird).** `src/components/WirdCard.jsx` shows the day as three tiers drawn from the one scheduler the app already had: سبق (the new lesson, one page, stopped when the revision backlog passes twice the daily capacity), سبقي (the pages the consolidation ladder says are due) and منزل (the older memorised portion, rotating, sized by what is memorised: nothing under a juz, then memorised / cycle pages a day with a cycle of 20 to 30 days). The plan is computed in `src/utils/wirdPlan.js`. A tier is done when today's passing sessions covered its pages, whichever screen the session started from.
+
+**Session record.** `src/utils/sessionRecord.js` writes every finished session (tier, surah, range, mushaf pages, score, verdict, counts, the words that were wrong or unsure) to the browser, per account, as soon as the check answers. It is the data the wird completion and the sheikh report both read. The free backend has no session endpoint yet, so this is the local half of a record that belongs on the server later; the shape is already the one a server record would have.
+
+**A report for the sheikh.** `src/utils/sheikhReport.js` builds a short Arabic message: the date, whether the session was new or review, the surah and ayah range, the words the check stumbled on quoted from the verified text (never the speech engine's own transcription), the words it could not verify, and one line saying it is an automated check that does not replace the sheikh's hearing. `src/components/SheikhReportSheet.jsx` shows it with a WhatsApp share, a copy and the phone's share sheet, and it is a portal capped at 92vh so it clears the tab bar on a phone. It is available the moment a result lands, before the session is saved.
+
+**Page links work.** A `?page=` link, which the consolidation card already produced and the recitation screen ignored, now prefills the surah and ayah range from the mushaf page (`fetchPage` in `src/services/quranApi.js`), so "start the check" opens the passage it named.
+
+**تدريب المتشابهات (the drill).** `src/pages/MutashabihatDrill.jsx`, reached from a "تدرّب" button on the Mutashabihat page, asks which verse is the other half of a pair. Verses are referenced by surah and ayah and every option is compared with the verified text when the question opens; a verse that does not match is dropped rather than shown. The location is always pinned, the answer reveals both verses with the differing words marked, and the screen says plainly that multiple choice trains recognition, not recall.
+
+The numerals check (`npm run audit:numerals`) carries one documented exemption for `src/utils/sheikhReport.js`, which is message text rather than UI: ayah numbers in the forwarded message are Arabic-Indic on purpose. Every screen file is still checked.

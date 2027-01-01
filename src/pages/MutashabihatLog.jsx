@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { PlusCircle, Trash2, GitMerge, Loader2, Clock, Sparkles, ChevronDown, CheckCircle2 } from 'lucide-react';
 import api from '../services/api';
 import { useToast } from '../context/ToastContext';
+import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import { fetchAyahText as fetchAyahPreview, isAbortedRequest } from '../services/quranApi';
 import { useTr, trNow } from '../i18n/tr';
@@ -291,9 +292,17 @@ const MutashabihatLog = () => {
               <p className="text-xs font-bold text-[color:var(--theme-text-muted)] uppercase tracking-widest mt-1">{tr('Mutashabihat Tracker', 'متتبع المتشابهات')}</p>
             </div>
           </div>
-          <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-[color:var(--theme-surface-muted)] rounded-full border border-[color:var(--theme-border)]">
-             <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
-             <span className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest">{tr('Mastery System Active', 'نظام الإتقان مفعّل')}</span>
+          <div className="flex items-center gap-2">
+             <Link
+               to="/dashboard/mutashabihat-drill"
+               className="rounded-xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface-muted)] px-3 py-2 text-[11px] font-black text-foreground"
+             >
+               {tr('Drill', 'تدرّب')}
+             </Link>
+             <div className="hidden sm:flex items-center gap-2 px-4 py-2 bg-[color:var(--theme-surface-muted)] rounded-full border border-[color:var(--theme-border)]">
+               <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
+               <span className="text-[10px] font-black text-[color:var(--theme-text-muted)] uppercase tracking-widest">{tr('Mastery System Active', 'نظام الإتقان مفعّل')}</span>
+             </div>
           </div>
         </div>
 

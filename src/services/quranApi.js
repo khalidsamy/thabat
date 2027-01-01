@@ -34,6 +34,11 @@ export const fetchAyah = async (surahNumber, ayahNumber, edition = 'quran-uthman
   return extractPayload(response);
 };
 
+export const fetchPage = async (pageNumber, options = {}) => {
+  const response = await quranApi.get(`/page/${pageNumber}/quran-uthmani`, options);
+  return extractPayload(response);
+};
+
 export const fetchAyahText = async (surahNumber, ayahNumber, options = {}) => {
   const data = await fetchAyah(surahNumber, ayahNumber, undefined, options);
 

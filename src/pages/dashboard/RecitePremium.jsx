@@ -22,7 +22,10 @@ import { useTranslation } from 'react-i18next';
 import { useToast } from '../../context/ToastContext';
 import api from '../../services/api';
 import { recordConsolidationResult } from '../../services/consolidations';
-import { fetchAyah, fetchSurahList, isAbortedRequest } from '../../services/quranApi';
+import { fetchAyah, fetchPage, fetchSurahList, isAbortedRequest } from '../../services/quranApi';
+import { saveSession, sessionOwnerKey } from '../../utils/sessionRecord';
+import { buildSheikhReport } from '../../utils/sheikhReport';
+import SheikhReportSheet from '../../components/SheikhReportSheet';
 import { useTr } from '../../i18n/tr';
 
 /**
@@ -34,7 +37,7 @@ const RecitePremium = (props) => {
   const tr = useTr();
   // --- CONTEXT & HOOKS ---
   const context = useOutletContext() || {};
-  const { refreshData, isReciteLocked } = { ...context, ...props };
+  const { refreshData, isReciteLocked, user } = { ...context, ...props };
   const { i18n } = useTranslation();
   const { showError, showSuccess } = useToast();
   const isArabic = i18n.language === 'ar';
@@ -51,6 +54,15 @@ const RecitePremium = (props) => {
   const [isLoadingVerses, setIsLoadingVerses] = useState(false);
   const [sessionDone, setSessionDone] = useState(false);
   const [showSelectorOnMobile, setShowSelectorOnMobile] = useState(true);
+  const [reportText, setReportText] = useState('');
+  const [isReportOpen, setIsReportOpen] = useState(false);
+  const prefillRef = useRef(false);
+  // The tier the session was opened from: the wird card passes it, a ladder
+  // check is sabqi by definition, and anything else is a new lesson.
+  const sessionTier = useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('tier') || (params.get('consolidate') ? 'sabqi' : 'sabaq');
+  }, []);
 
   const surahRequestRef = useRef(null);
   const versesRequestRef = useRef(null);
@@ -81,6 +93,18 @@ const RecitePremium = (props) => {
     if (aligned && excess > 0 && excess <= 4) return tokens.slice(excess);
     return tokens;
   }, [targetVerses, check.result]);
+  // Which ayah each displayed word came from, walked exactly the way the
+  // display tokens are, so a stumble can be reported as an ayah number.
+  const wordAyahs = useMemo(() => {
+    const list = [];
+    targetVerses.forEach((verse) => {
+      (verse.text || '').split(/\s+/).filter(Boolean).forEach(() => list.push(verse.numberInSurah));
+    });
+    const aligned = check.result?.words?.length || 0;
+    const excess = list.length - aligned;
+    return aligned && excess > 0 && excess <= 4 ? list.slice(excess) : list;
+  }, [targetVerses, check.result]);
+
   const words = useBrowser
     ? browserEngine.matches
     : (check.result?.words || []).map((word, index) => ({
@@ -96,6 +120,59 @@ const RecitePremium = (props) => {
   const resetAnyEngine = () => (useBrowser ? browserEngine.resetCorrection() : check.reset());
 
   // --- HANDLERS ---
+
+  /**
+   * The session is written down the moment the server answers, not when the
+   * save button is pressed: the free backend can sleep, and the screen the
+   * person is looking at can re-render under them. The record and the report
+   * are theirs as soon as the check has a result.
+   */
+  const recordedRef = useRef(null);
+  const recordSession = useCallback((result) => {
+    if (!result || recordedRef.current === result) return;
+    recordedRef.current = result;
+    const surahData = surahs.find((s) => s.number === selectedSurah);
+    const surahName = surahData?.name || surahData?.englishName || '';
+
+    // Only the server engine points at a word precisely enough to name it, so
+    // the browser fallback reports the score and nothing it cannot vouch for.
+    const stumbles = (status) => (useBrowser ? [] : words
+      .map((word, index) => ({ ayah: wordAyahs[index], text: word.text, status: word.status }))
+      .filter((word) => word.status === status)
+      .map((word) => ({ ayah: word.ayah, text: word.text })));
+    const missed = stumbles('wrong');
+    const unsure = stumbles('unsure');
+
+    saveSession(sessionOwnerKey(user), {
+      tier: sessionTier,
+      surah: selectedSurah,
+      surahName,
+      from: ayahFrom,
+      to: ayahTo,
+      pages: [...new Set(targetVerses.map((verse) => verse.page).filter(Boolean))],
+      score: masteryScore,
+      verdict,
+      counts: result.counts || null,
+      missed,
+      unsure,
+      engine: useBrowser ? 'browser' : 'server',
+      consolidation: new URLSearchParams(window.location.search).get('consolidate') || null,
+    });
+
+    setReportText(buildSheikhReport({
+      surahName,
+      from: ayahFrom,
+      to: ayahTo,
+      tier: sessionTier,
+      missed,
+      unsure,
+      totalWords: words.length,
+    }));
+  }, [surahs, selectedSurah, words, wordAyahs, user, sessionTier, ayahFrom, ayahTo, masteryScore, verdict, targetVerses, useBrowser]);
+
+  useEffect(() => {
+    if (check.result) recordSession(check.result);
+  }, [check.result, recordSession]);
 
   /**
    * Analytics integration for error logging. 
@@ -144,26 +221,29 @@ const RecitePremium = (props) => {
    * Orchestrates the fetching of target verses and 'Rabt' (Connecting) verses.
    * If starting from midday, it fetches the preceding 5 ayahs to refresh context.
    */
-  const loadVerses = useCallback(async () => {
-    if (ayahTo < ayahFrom) return showError(isArabic ? 'نهاية الآيات لا يمكن أن تكون قبل بدايتها' : 'Invalid range.');
-    
+  const loadVerses = useCallback(async (range) => {
+    const surahNumber = Number(range?.surah ?? selectedSurah);
+    const from = Number(range?.from ?? ayahFrom);
+    const to = Number(range?.to ?? ayahTo);
+    if (to < from) return showError(isArabic ? 'نهاية الآيات لا يمكن أن تكون قبل بدايتها' : 'Invalid range.');
+
     const controller = new AbortController();
     versesRequestRef.current = controller;
     setIsLoadingVerses(true);
-    
+
     try {
       const fetchedAyahs = await Promise.all(
-        Array.from({ length: ayahTo - ayahFrom + 1 }, (_, i) =>
-          fetchAyah(selectedSurah, ayahFrom + i, 'quran-uthmani', { signal: controller.signal })
+        Array.from({ length: to - from + 1 }, (_, i) =>
+          fetchAyah(surahNumber, from + i, 'quran-uthmani', { signal: controller.signal })
         )
       );
 
-      // Prepend 'Rabt' review if user is starting deep into a Surah
-      if (ayahFrom > 1) {
-        const startPrev = Math.max(1, ayahFrom - 5);
+      // Prepend 'Rabt' review if the session starts deep into a surah.
+      if (from > 1) {
+        const startPrev = Math.max(1, from - 5);
         const prevAyahs = await Promise.all(
-          Array.from({ length: ayahFrom - startPrev }, (_, i) => 
-            fetchAyah(selectedSurah, startPrev + i, 'quran-uthmani', { signal: controller.signal })
+          Array.from({ length: from - startPrev }, (_, i) =>
+            fetchAyah(surahNumber, startPrev + i, 'quran-uthmani', { signal: controller.signal })
           )
         );
         setPreviousVerses(prevAyahs.map(a => ({ text: a.text, numberInSurah: a.numberInSurah })));
@@ -172,7 +252,9 @@ const RecitePremium = (props) => {
         setPreviousVerses([]);
       }
 
-      setTargetVerses(fetchedAyahs.map(a => ({ numberInSurah: a.numberInSurah, text: a.text, surah: a.surah })));
+      // The mushaf page comes back with each ayah. It is what the wird and the
+      // consolidation ladder count, so it travels with the target text.
+      setTargetVerses(fetchedAyahs.map(a => ({ numberInSurah: a.numberInSurah, text: a.text, surah: a.surah, page: a.page })));
       resetAnyEngine();
       setSessionDone(false);
       setShowSelectorOnMobile(false);
@@ -182,6 +264,38 @@ const RecitePremium = (props) => {
       setIsLoadingVerses(false);
     }
   }, [ayahFrom, ayahTo, selectedSurah, showError, isArabic]);
+
+  // A wird or ladder link carries the mushaf page. Turn it into a surah and an
+  // ayah range once the surah list has answered, so the check opens on the
+  // passage that was asked for instead of an empty form.
+  useEffect(() => {
+    if (prefillRef.current || surahs.length === 0) return undefined;
+    const page = Number(new URLSearchParams(window.location.search).get('page'));
+    prefillRef.current = true;
+    if (!Number.isInteger(page) || page < 1 || page > 604) return undefined;
+
+    let alive = true;
+    (async () => {
+      try {
+        const data = await fetchPage(page);
+        const ayahs = data?.ayahs || [];
+        if (!alive || !ayahs.length) return;
+        const surahNumber = ayahs[0]?.surah?.number || 1;
+        const sameSurah = ayahs.filter((ayah) => (ayah.surah?.number || 1) === surahNumber);
+        const from = sameSurah[0]?.numberInSurah || 1;
+        const to = sameSurah[sameSurah.length - 1]?.numberInSurah || from;
+        setSelectedSurah(surahNumber);
+        setAyahFrom(from);
+        setAyahTo(to);
+        loadVerses({ surah: surahNumber, from, to });
+      } catch (error) {
+        if (alive && !isAbortedRequest(error)) {
+          showError(tr('Failed to fetch verses.', 'تعذّر جلب الآيات.'));
+        }
+      }
+    })();
+    return () => { alive = false; };
+  }, [surahs, loadVerses, showError, tr]);
 
   const handleEndSession = useCallback(async () => {
     stopAnyEngine();
@@ -198,10 +312,11 @@ const RecitePremium = (props) => {
           : api.post('/progress/update', { pages: Math.max(1, Math.ceil(targetVerses.length / 2)) }),
         consolidateId ? recordConsolidationResult(consolidateId, masteryScore) : Promise.resolve(null),
       ]);
-      setSessionDone(true);
-      if (refreshData) refreshData();
     } catch {
       showError(tr('Failed to save session.', 'تعذّر حفظ الجلسة.'));
+    } finally {
+      setSessionDone(true);
+      if (refreshData) refreshData();
     }
   }, [masteryScore, selectedSurah, surahs, targetVerses, refreshData, showError]);
 
@@ -289,7 +404,7 @@ const RecitePremium = (props) => {
                     <div><label htmlFor="recitepremium-11717" className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] px-1">{isArabic ? 'من' : 'From'}</label><input id="recitepremium-11717" type="number" value={ayahFrom} onChange={e => setAyahFrom(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                     <div><label htmlFor="recitepremium-11994" className="text-[10px] font-black uppercase text-[color:var(--theme-text-muted)] px-1">{isArabic ? 'إلى' : 'To'}</label><input id="recitepremium-11994" type="number" value={ayahTo} onChange={e => setAyahTo(Number(e.target.value))} className="surface-input h-11 w-full rounded-xl text-center font-bold" /></div>
                   </div>
-                  <button onClick={loadVerses} disabled={isLoadingVerses} className="w-full h-12 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
+                  <button onClick={() => loadVerses()} disabled={isLoadingVerses} className="w-full h-12 bg-[color:var(--theme-accent-fill)] text-white rounded-2xl font-black flex items-center justify-center gap-2 active:scale-95 transition-all">
                     {isLoadingVerses ? <RefreshCw className="h-5 w-5 animate-spin" /> : <><Sparkles className="h-4 w-4" /> {isArabic ? 'تحميل الآيات' : 'Load Ayahs'}</>}
                   </button>
                 </div>
@@ -318,6 +433,14 @@ const RecitePremium = (props) => {
                onStop={() => (useBrowser ? browserEngine.stopListening() : check.stop())}
                onReset={() => (useBrowser ? browserEngine.resetCorrection() : check.reset())}
             />
+
+            <p className="mx-auto mt-3 max-w-sm text-center text-[11px] leading-relaxed text-[color:var(--theme-text-soft)]">
+              {useBrowser
+                ? tr('The check is running in the browser, so the audio goes to the browser\'s own speech service, not to Thabat. It is less accurate than the server.',
+                    'التسميع هنا من المتصفح، فالصوت بيروح لخدمة التعرّف بتاعة المتصفح نفسه، مش لثبات. دقته أقل من الخادم.')
+                : tr('The recording goes to Thabat\'s server and on to Cloudflare to be turned into text and compared word by word. Thabat does not keep it after the check, and Cloudflare keeps no input after standard inference.',
+                    'التسجيل بيروح لخادم ثبات ومنه لـCloudflare عشان يتحوّل لنص ويتقارن كلمة بكلمة. ثبات مش بيحتفظ بيه بعد التحقق، وCloudflare مش بتحتفظ بالمدخلات بعد المعالجة في الاستخدام العادي.')}
+            </p>
 
             {!isListening && words.length > 0 && (
               <motion.div
@@ -383,9 +506,14 @@ const RecitePremium = (props) => {
           <AnimatePresence>
             {masteryScore > 0 && !isListening && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center mt-4 sm:mt-8">
-                <button onClick={handleEndSession} className="bg-white text-black px-8 py-4 rounded-2xl font-black flex items-center gap-3 shadow-2xl hover:scale-105 active:scale-95 transition-all">
-                  <Trophy className="h-5 w-5 text-emerald-500" /> {isArabic ? 'حفظ الجلسة' : 'Save Session'}
-                </button>
+                <div className="flex flex-col items-center gap-3">
+                  <button onClick={handleEndSession} className="bg-white text-black px-8 py-4 rounded-2xl font-black flex items-center gap-3 shadow-2xl hover:scale-105 active:scale-95 transition-all">
+                    <Trophy className="h-5 w-5 text-emerald-500" /> {isArabic ? 'حفظ الجلسة' : 'Save Session'}
+                  </button>
+                  <button onClick={() => setIsReportOpen(true)} className="rounded-2xl border border-[color:var(--theme-border)] px-6 py-3 text-sm font-black text-foreground">
+                    {isArabic ? 'أرسل التقرير للشيخ' : 'Send the report to your sheikh'}
+                  </button>
+                </div>
               </motion.div>
             )}
           </AnimatePresence>
@@ -393,6 +521,7 @@ const RecitePremium = (props) => {
       </div>
 
       {/* --- MODALS --- */}
+      <SheikhReportSheet open={isReportOpen} onClose={() => setIsReportOpen(false)} text={reportText} />
       <AnimatePresence>
         {isLinkingReviewOpen && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="fixed inset-0 z-[120] flex items-center justify-center p-4 bg-black/95 backdrop-blur-md">
