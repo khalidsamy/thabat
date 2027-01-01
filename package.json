@@ -10,7 +10,6 @@
     "preview": "vite preview",
     "audit:contrast": "node scripts/audit-contrast.mjs",
     "audit:numerals": "node scripts/audit-numerals.mjs",
-    "audit:numerals": "node scripts/audit-numerals.mjs",
     "check:widths": "node scripts/width-check.mjs",
     "verify:prayer-times": "node scripts/verify-prayer-times.mjs"
   },
@@ -23,6 +22,7 @@
     "i18next": "^26.0.3",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.7.0",
+    "puppeteer-core": "^26.3.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "react-i18next": "^17.0.2",

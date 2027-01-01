@@ -186,6 +186,11 @@ const Home = (props) => {
           {/* Main Mission Control */}
           <TodayMissionCard mission={mission} itemVariants={itemVariants} history={progress?.history} />
 
+          {/* The three tiers of the day, in the same place the phone puts them */}
+          <DashboardLayout.Item cols={12}>
+            <WirdCard progress={progress} user={user} />
+          </DashboardLayout.Item>
+
           {/* The consolidation ladder sits beside the mission, never inside it */}
           <DashboardLayout.Item cols={12}>
             <ConsolidationCard />

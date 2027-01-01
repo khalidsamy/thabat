@@ -57,7 +57,10 @@ const WirdCard = ({ progress, user }) => {
   };
 
   const totalPages = wird.tiers.reduce((sum, tier) => sum + tier.pages.length, 0);
-  const doneCount = wird.tiers.filter((tier) => tier.done).length;
+  // The badge and the body read the same state: with nothing memorised there is
+  // no plan to be part-done, so the card shows the invitation and no counter.
+  const hasPlan = loaded && wird.memorised > 0;
+  const doneCount = hasPlan ? wird.tiers.filter((tier) => tier.done).length : 0;
 
   return (
     <section className="rounded-3xl border border-[color:var(--theme-border)] bg-[color:var(--theme-surface)] p-5">
@@ -68,9 +71,11 @@ const WirdCard = ({ progress, user }) => {
             {tr('Sabaq, sabqi and manzil, from the same ladder that keeps your pages.', 'سبق وسبقي ومنزل، من نفس السلّم اللي بيحفظ صفحاتك.')}
           </p>
         </div>
-        <span className="shrink-0 rounded-full border border-[color:var(--theme-border)] px-3 py-1 text-[11px] font-black text-[color:var(--theme-text-muted)]">
-          {arDigits(doneCount)} / {arDigits(wird.tiers.length)}
-        </span>
+        {hasPlan && (
+          <span className="shrink-0 rounded-full border border-[color:var(--theme-border)] px-3 py-1 text-[11px] font-black text-[color:var(--theme-text-muted)]">
+            {arDigits(doneCount)} / {arDigits(wird.tiers.length)}
+          </span>
+        )}
       </div>
 
       {!loaded && (
